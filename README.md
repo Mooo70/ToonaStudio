@@ -1,51 +1,64 @@
-# Toona Studio — AI 视频评测实验室 & 个人创作工程作品集
+# Toona Studio (v2.1 · Toona OS)
 
-> 面向 AI 创作 Agent 产品 / AI 视频内容 / 海外 AI 增长运营面试官与同行打造的公网交互式工作室站点。
+> 面向 **AI 创作 Agent 产品 / AI 视频内容制作 / 海外 AI 内容增长运营** 打造的桌面交互式个人作品集与创作工作室站点（中英双语 · 深浅主题切换）。
+>
+> 🌐 **在线体验**：[https://toonastudio.pages.dev](https://toonastudio.pages.dev)
 
-## 核心模块
+## 核心体验与模块
 
-1. **60 秒总览 Hero + 零隐私简历弹窗**：核心战绩一览、中英双语一键切换、不含手机号的网页简历（支持一键打印 / 另存为 PDF）。
-2. **AI 视频质量评测与 Badcase 对比实验室（6 大真实案例）**：
-   - `BC-01` 《bin剧情》四视图漂移与双胞胎 → 独立大头照 + 全身照双锚定
-   - `BC-02` 《蛙变》v8→v9 输出侧版权风控拦截 → 二分定位 + A/B 两段式改写
-   - `BC-03` 《扰民的奶蛙》v01→v10 参考视频串味与过审 → 资产严格解耦 + 去敏压缩
-   - `BC-04` 《奶蛙的祝福》色偏与画质提升 → 实测 12 色板 HSV 校色 + ESRGAN 3x + RIFE 30fps
-   - `BC-05` `ark-cli` 绿幕 MP4（yuv420）溢色 → 预设强制 `.mov`（yuv444p）
-   - `BC-06` `ark-cli` Seedream API 静默吞参数 → SHA-256 探针证伪法
-3. **10 维度 AI 视频质量在线评分器**：支持拖动 10 项指标实时诊断短板、生成迭代建议并一键复制 Obsidian Markdown 评测报告。
-4. **代表 AIGC 成片与复盘**：轻量化压缩本地直出播放（《奶蛙的祝福》《如果你是假的》《蛙变》《扰民的奶蛙》+《bin剧情》电影感关键帧画廊）。
-5. **自研 AI 工具系统 + SOP & 合规清单**：`ark-cli`、`Toona Android App`、`Watch to Action`、`D:\Skills` 技能生态与 6 步生产 SOP。
+1. **Toona OS 桌面交互体系**
+   - 类桌面多窗口管理（拖拽、层级切换、Dock 快捷启动、顶部状态栏）、WebGL `LightRays` 动态光束背景、中英双语与深浅模式无缝切换。
+2. **作品集中心（`PortfolioApp`）**
+   - **开源 AI 工具产品（2 项）**：完整呈现界面截图、架构拆解与工程亮点。
+     - **`ark-cli / Ark Studio`**：零第三方依赖的火山方舟本地出片控制台 + 无限画布（支持 Seedance / Seedream、余额体检、白模/绿幕预设与离线自检）。
+     - **`Toona` Android App**：Kotlin + Jetpack Compose + Chaquopy 内嵌 Python 的跨平台视频与图集下载器。
+   - **AIGC 视频 · 9:16 竖屏展区（6 个项目，共 15 条轻量化成片）**：支持**鼠标悬停静音自动预览**、多集视频合集醒目徽章与详情页一键切换连看：
+     - 《奶蛙的祝福》0 粉自然流量 400W+ 爆款
+     - `Meowlogy` 三奶猫原创短视频矩阵（**合集 · 6 条视频**）
+     - `NemoVideo · @meowgic.vibe` 海外 Reels 实战（**合集 · 5 条视频** + Milo / Luna 四视图资产）
+     - 《扰民的奶蛙》一镜到底 IP 换角仿拍
+     - 《Bureau of Wonders · 天空物业》30s 复古胶片梦核短片
+     - 《蛙变》8s A/B 两段式气球爆破变身短片
+3. **无限画布（`InfiniteCanvasApp`）**：支持缩放、平移自由浏览项目卡片与核心视觉资产。
+4. **站内 AI 助手（`AiAssistantApp`）**：按主题快速了解个人代表项目、AIGC 工作流、爆款复盘与技术栈。
+5. **经历与在线作品集 PDF（`ExperienceApp` / `AboutApp` / `PdfApp`）**：汇总海外内容运营、独立开源与自营 AIGC 矩阵实战，支持站内直接预览与下载同步版 `toona-portfolio.pdf`。
 
-## 本地运行
+## 技术栈
+
+- **前端框架**：React 19 + TypeScript 5.8 + Vite 6 + Tailwind CSS v4
+- **图标与视觉**：Lucide React + 自定义 WebGL `LightRays` / 粒子交互组件
+- **媒体管线**：FFmpeg 统一压制 `720×1280` H.264 + AAC + `faststart` 轻量化 MP4 与 WebP 封面海报
+- **部署托管**：Cloudflare Pages / Vercel（内置 `vercel.json`，`vite.config.ts` 兼容相对路径构建）
+
+## 目录结构（数据与 UI 解耦）
+
+```text
+├── public/
+│   ├── docs/toona-portfolio.pdf      # 站内同步预览与下载的作品集 PDF
+│   └── media/                        # 轻量化 MP4 成片、WebP 封面与产品截图
+└── src/
+    ├── data/osData.ts                # 唯一数据真相源（个人名片、作品/多集视频、经历、AI 问答）
+    ├── components/
+    │   ├── apps/                     # 桌面应用窗口（Portfolio / About / Experience / Canvas / AI / PDF）
+    │   └── os/                       # OS 外壳与动效（OSWindow / Dock / TopBar / LightRays / Lightbox）
+    └── App.tsx
+```
+
+> 新增作品、视频剧集或更新经历只需编辑 `src/data/osData.ts` 并放入对应轻量化媒体文件即可。
+
+## 本地运行与构建
 
 ```bash
 npm install
 npm run dev
 ```
 
-构建生产静态产物（输出至 `dist/`）：
+生产构建（含 TypeScript 类型校验，输出至 `dist/`）：
 
 ```bash
 npm run build
 ```
 
-## 内容更新约定（数据与 UI 解耦）
-
-所有内容集中放在 `src/data/` 下，新增作品、Badcase 或替换公开邮箱只需编辑对应数据文件：
-
-- `src/data/profile.ts` — 个人名片、简历要点、**公开联系邮箱（部署前请替换 `contactEmail`）**
-- `src/data/badcases.ts` — 10 维度评测标准与全部 Badcase 对比案例
-- `src/data/reels.ts` — 代表成片与关键帧画廊
-- `src/data/tools.ts` — 自研工具系统与 Skills 生态
-- `src/data/sop.ts` — 6 步生产 SOP 与合规检查清单
-
-## 一键部署到公网
-
-推送至 GitHub 仓库（[Mooo70/ToonaStudio](https://github.com/Mooo70/ToonaStudio)）后：
-- **Vercel**：导入仓库，框架自动识别为 `Vite`（已内置 `vercel.json`），一键免费出公网 URL。
-- **Cloudflare Pages**：连接仓库，构建命令填 `npm run build`，输出目录填 `dist`。
-- **GitHub Pages**：直接发布 `dist/`（`vite.config.ts` 已配置 `base: './'` 相对路径兼容）。
-
 ## 安全红线
 
-- 严禁在本仓库中提交手机号、API Key、Cookie 或 `sessionid`。
+- 严禁在本仓库中提交个人手机号、API Key、Cookie 或 `sessionid` 等敏感信息。
