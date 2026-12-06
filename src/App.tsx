@@ -1,172 +1,264 @@
-import { Check, Copy, ExternalLink, Github, Mail, X } from 'lucide-react'
-import { useEffect, useState } from 'react'
-import { BadcaseLab } from './components/BadcaseLab'
-import { Hero } from './components/Hero'
-import { Navbar } from './components/Navbar'
-import { ReelsShowcase } from './components/ReelsShowcase'
-import { ResumeModal } from './components/ResumeModal'
-import { ToolsAndSkills } from './components/ToolsAndSkills'
-import { VideoScorer } from './components/VideoScorer'
-import { PROFILE } from './data/profile'
-import type { Lang } from './types'
+import { useCallback, useEffect, useState } from 'react'
+import { AboutApp } from './components/apps/AboutApp'
+import { AiAssistantApp } from './components/apps/AiAssistantApp'
+import { ExperienceApp } from './components/apps/ExperienceApp'
+import { InfiniteCanvasApp } from './components/apps/InfiniteCanvasApp'
+import { PdfApp } from './components/apps/PdfApp'
+import { PortfolioApp } from './components/apps/PortfolioApp'
+import { AuroraBackground } from './components/os/AuroraBackground'
+import { BootScreen } from './components/os/BootScreen'
+import { DesktopIcons } from './components/os/DesktopIcons'
+import { Dock } from './components/os/Dock'
+import { ImageLightbox } from './components/os/ImageLightbox'
+import { OSWindow } from './components/os/OSWindow'
+import ParticleText from './components/os/ParticleText'
+import { TopBar } from './components/os/TopBar'
+import type { Lang, LightboxPayload, ThemeMode, WindowId } from './types'
+
+const WINDOW_META: Record<
+  WindowId,
+  {
+    title: { zh: string; en: string }
+    subtitle: string
+    width: number
+    height: number
+    offsetX: number
+    offsetY: number
+  }
+> = {
+  portfolio: {
+    title: { zh: '作品集', en: 'Portfolio' },
+    subtitle: 'SYSTEM_V2.0',
+    width: 1020,
+    height: 650,
+    offsetX: 16,
+    offsetY: 0,
+  },
+  experience: {
+    title: { zh: '实践经历', en: 'Experience' },
+    subtitle: 'CAREER_LOG',
+    width: 820,
+    height: 560,
+    offsetX: 34,
+    offsetY: 16,
+  },
+  ai: {
+    title: { zh: 'Toona AI 分身', en: 'Toona AI' },
+    subtitle: 'AGENT_CORE',
+    width: 760,
+    height: 580,
+    offsetX: 48,
+    offsetY: 22,
+  },
+  about: {
+    title: { zh: '关于我', en: 'About Me' },
+    subtitle: 'PROFILE_V2.0',
+    width: 880,
+    height: 640,
+    offsetX: 28,
+    offsetY: 12,
+  },
+  canvas: {
+    title: { zh: '成果与作品无限画布', en: 'Infinite Canvas' },
+    subtitle: 'SPATIAL_BOARD',
+    width: 1080,
+    height: 680,
+    offsetX: 20,
+    offsetY: 6,
+  },
+  pdf: {
+    title: { zh: 'AI Builder 作品集 PDF', en: 'Portfolio PDF' },
+    subtitle: 'DOC_PREVIEW',
+    width: 920,
+    height: 660,
+    offsetX: 32,
+    offsetY: 10,
+  },
+}
 
 export default function App() {
+  const [booted, setBooted] = useState(false)
+  const [theme, setTheme] = useState<ThemeMode>('dark')
   const [lang, setLang] = useState<Lang>('zh')
-  const [resumeOpen, setResumeOpen] = useState(false)
-  const [zoomed, setZoomed] = useState<{ src: string; caption: string } | null>(null)
-  const [copiedEmail, setCopiedEmail] = useState(false)
+
+  // Start on the clean desktop landing page (no window auto-opened)
+  const [openWindows, setOpenWindows] = useState<WindowId[]>([])
+  const [minimizedWindows, setMinimizedWindows] = useState<WindowId[]>([])
+  const [zOrder, setZOrder] = useState<WindowId[]>([])
+  const [lightbox, setLightbox] = useState<LightboxPayload | null>(null)
 
   useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setZoomed(null)
-        setResumeOpen(false)
-      }
-    }
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
+    const html = document.documentElement
+    html.classList.toggle('dark', theme === 'dark')
+    html.classList.toggle('light', theme === 'light')
+  }, [theme])
+
+  const focusWindow = useCallback((id: WindowId) => {
+    setMinimizedWindows((prev) => prev.filter((w) => w !== id))
+    setZOrder((prev) => [...prev.filter((w) => w !== id), id])
   }, [])
 
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(PROFILE.links.contactEmail)
-      setCopiedEmail(true)
-      setTimeout(() => setCopiedEmail(false), 1800)
-    } catch {
-      // ignore
-    }
-  }
+  const openWindow = useCallback(
+    (id: WindowId) => {
+      setOpenWindows((prev) => (prev.includes(id) ? prev : [...prev, id]))
+      focusWindow(id)
+    },
+    [focusWindow],
+  )
+
+  const closeWindow = useCallback((id: WindowId) => {
+    setOpenWindows((prev) => prev.filter((w) => w !== id))
+    setMinimizedWindows((prev) => prev.filter((w) => w !== id))
+    setZOrder((prev) => prev.filter((w) => w !== id))
+  }, [])
+
+  const minimizeWindow = useCallback((id: WindowId) => {
+    setMinimizedWindows((prev) => (prev.includes(id) ? prev : [...prev, id]))
+  }, [])
+
+  const toggleFromDock = useCallback(
+    (id: WindowId) => {
+      const isOpen = openWindows.includes(id)
+      const isMin = minimizedWindows.includes(id)
+      const topVisible = [...zOrder].reverse().find((w) => !minimizedWindows.includes(w))
+
+      if (!isOpen) {
+        openWindow(id)
+      } else if (isMin) {
+        focusWindow(id)
+      } else if (topVisible === id) {
+        minimizeWindow(id)
+      } else {
+        focusWindow(id)
+      }
+    },
+    [openWindows, minimizedWindows, zOrder, openWindow, focusWindow, minimizeWindow],
+  )
+
+  const visibleZOrder = zOrder.filter(
+    (w) => openWindows.includes(w) && !minimizedWindows.includes(w),
+  )
+  const activeWindow = visibleZOrder[visibleZOrder.length - 1] ?? null
 
   return (
-    <div className="film-grid-bg min-h-screen bg-[#090B0E] text-[#F1F3F6]">
-      <Navbar
+    <div className="relative h-screen w-screen overflow-hidden">
+      {!booted && <BootScreen onDone={() => setBooted(true)} />}
+
+      <AuroraBackground theme={theme} lang={lang} />
+
+      <TopBar
+        theme={theme}
         lang={lang}
-        onToggleLang={() => setLang((prev) => (prev === 'zh' ? 'en' : 'zh'))}
-        onOpenResume={() => setResumeOpen(true)}
+        activeWindow={activeWindow}
+        onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+        onToggleLang={() => setLang((l) => (l === 'zh' ? 'en' : 'zh'))}
       />
 
-      <main className="no-print">
-        <Hero lang={lang} onOpenResume={() => setResumeOpen(true)} />
-        <BadcaseLab
-          lang={lang}
-          onZoomImage={(src, caption) => setZoomed({ src, caption })}
-        />
-        <VideoScorer lang={lang} />
-        <ReelsShowcase
-          lang={lang}
-          onZoomImage={(src, caption) => setZoomed({ src, caption })}
-        />
-        <ToolsAndSkills
-          lang={lang}
-          onZoomImage={(src, caption) => setZoomed({ src, caption })}
-        />
-      </main>
+      <DesktopIcons
+        theme={theme}
+        lang={lang}
+        openWindows={openWindows}
+        activeWindow={activeWindow}
+        onOpen={openWindow}
+      />
 
-      {/* Footer */}
-      <footer className="no-print bg-[#07090C] py-12">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="text-base font-bold text-white">{PROFILE.brand}</span>
-                <span className="rounded bg-white/[0.06] px-2 py-0.5 font-mono text-[11px] text-zinc-400">
-                  {PROFILE.name[lang]}
-                </span>
-              </div>
-              <p className="mt-1.5 text-xs text-zinc-400">
-                {lang === 'zh'
-                  ? 'AI 视频质量评测实验室 × 个人创作与工程作品集 · 数据与代码解耦维护'
-                  : 'AI Video Evaluation Lab × Creator & Builder Portfolio · Data-Driven Static Site'}
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2.5 text-xs">
-              <a
-                href={PROFILE.links.github}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-[#10141C] px-3 py-2 font-mono text-zinc-200 hover:border-white/25 hover:text-white"
-              >
-                <Github className="h-3.5 w-3.5" />
-                <span>GitHub / Mooo70</span>
-              </a>
-
-              <a
-                href={PROFILE.links.viralDouyin}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-[#10141C] px-3 py-2 font-mono text-amber-300 hover:border-amber-400/40"
-              >
-                <ExternalLink className="h-3.5 w-3.5" />
-                <span>{lang === 'zh' ? '抖音 350W+ 代表作' : 'Douyin 3.5M+ Reel'}</span>
-              </a>
-
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-[#10141C] px-3 py-2 font-mono text-zinc-200 hover:border-teal-400/40"
-                title={
-                  PROFILE.links.contactEmailIsPlaceholder
-                    ? '上线前请在 src/data/profile.ts 替换为你的公开邮箱'
-                    : ''
-                }
-              >
-                {copiedEmail ? (
-                  <Check className="h-3.5 w-3.5 text-emerald-400" />
-                ) : (
-                  <Mail className="h-3.5 w-3.5 text-teal-400" />
-                )}
-                <span>{PROFILE.links.contactEmail}</span>
-                <Copy className="h-3 w-3 text-zinc-500" />
-              </button>
-            </div>
-          </div>
-
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.06] pt-6 font-mono text-[11px] text-zinc-500">
-            <span>© 2026 Toona Studio · Built with Vite + React + Tailwind</span>
-            <span>
-              {lang === 'zh'
-                ? '公开版已做隐私隔离（无手机号/密钥），通过 src/data/ 与 Obsidian Context OS 同步演进'
-                : 'Privacy-safe public build · Synced with Obsidian Context OS via src/data/'}
-            </span>
-          </div>
-        </div>
-      </footer>
-
-      {/* Privacy-safe Web Resume Modal */}
-      <ResumeModal open={resumeOpen} lang={lang} onClose={() => setResumeOpen(false)} />
-
-      {/* Image Zoom Lightbox */}
-      {zoomed && (
-        <div
-          className="no-print fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm"
-          onClick={() => setZoomed(null)}
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative max-h-[92vh] max-w-5xl overflow-hidden rounded-2xl border border-white/15 bg-[#0A0D12] shadow-2xl"
-          >
-            <div className="flex items-center justify-between border-b border-white/10 px-4 py-2.5">
-              <span className="font-mono text-xs text-zinc-200">{zoomed.caption}</span>
-              <button
-                type="button"
-                onClick={() => setZoomed(null)}
-                className="rounded-lg p-1 text-zinc-400 hover:bg-white/10 hover:text-white"
-                aria-label="Close image"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-            <div className="flex max-h-[82vh] items-center justify-center bg-black p-3">
-              <img
-                src={zoomed.src}
-                alt={zoomed.caption}
-                className="max-h-[78vh] w-auto max-w-full rounded object-contain"
-              />
-            </div>
+      {/* Desktop Center Hero: React Bits ParticleText ("Toona Studio" only) */}
+      {booted && visibleZOrder.length === 0 && (
+        <div className="fixed inset-0 z-[5] flex items-center justify-center px-6">
+          <div className="h-[440px] w-full max-w-[1100px]">
+            <ParticleText
+              text="Toona Studio"
+              color={theme === 'dark' ? '#F8FAFC' : '#0F172A'}
+              highlightColor={theme === 'dark' ? '#38BDF8' : '#2563EB'}
+              highlightMode="motion"
+              fontSize="clamp(48px, 8.2vw, 114px)"
+              fontWeight={800}
+              fontFamily="'Space Grotesk', 'Inter', sans-serif"
+              particleSize={2.4}
+              density={4}
+              intro="gather"
+              clickBurst
+              burstStrength={1.6}
+              pointerRepel={68}
+              repelRadius={155}
+              idleDrift={0.7}
+              glow={theme === 'dark'}
+              className="h-full w-full"
+            />
           </div>
         </div>
       )}
+
+      {/* Active Windows Layer */}
+      {openWindows.map((id) => {
+        if (minimizedWindows.includes(id)) return null
+        const meta = WINDOW_META[id]
+        const zIndex = 25 + Math.max(0, zOrder.indexOf(id))
+
+        return (
+          <OSWindow
+            key={id}
+            title={meta.title[lang]}
+            subtitle={meta.subtitle}
+            theme={theme}
+            zIndex={zIndex}
+            isActive={activeWindow === id}
+            defaultWidth={meta.width}
+            defaultHeight={meta.height}
+            offsetX={meta.offsetX}
+            offsetY={meta.offsetY}
+            onFocus={() => focusWindow(id)}
+            onClose={() => closeWindow(id)}
+            onMinimize={() => minimizeWindow(id)}
+          >
+            {id === 'portfolio' && (
+              <PortfolioApp
+                theme={theme}
+                lang={lang}
+                onOpenLightbox={setLightbox}
+                onOpenPdfWindow={() => openWindow('pdf')}
+              />
+            )}
+            {id === 'experience' && <ExperienceApp theme={theme} lang={lang} />}
+            {id === 'ai' && (
+              <AiAssistantApp theme={theme} lang={lang} onOpenWindow={openWindow} />
+            )}
+            {id === 'about' && (
+              <AboutApp
+                theme={theme}
+                lang={lang}
+                onOpenCanvas={() => openWindow('canvas')}
+                onOpenPdf={() => openWindow('pdf')}
+              />
+            )}
+            {id === 'canvas' && (
+              <InfiniteCanvasApp
+                theme={theme}
+                lang={lang}
+                onOpenLightbox={setLightbox}
+              />
+            )}
+            {id === 'pdf' && <PdfApp theme={theme} lang={lang} />}
+          </OSWindow>
+        )
+      })}
+
+      <Dock
+        theme={theme}
+        lang={lang}
+        openWindows={openWindows}
+        activeWindow={activeWindow}
+        onToggleWindow={toggleFromDock}
+      />
+
+      <ImageLightbox
+        payload={lightbox}
+        lang={lang}
+        onClose={() => setLightbox(null)}
+        onChangeIndex={(nextIndex) =>
+          setLightbox((prev) => (prev ? { ...prev, index: nextIndex } : null))
+        }
+      />
     </div>
   )
 }
