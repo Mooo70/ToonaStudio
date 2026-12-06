@@ -1,0 +1,229 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <!-- Apple Neutral Studio Gray Backdrop (outside the ceramic-white icon) -->
+    <radialGradient id="studioBg" cx="50%" cy="38%" r="68%" fx="50%" fy="32%">
+      <stop offset="0%" stop-color="#e3e5e9" />
+      <stop offset="52%" stop-color="#d2d5db" />
+      <stop offset="100%" stop-color="#b9bec7" />
+    </radialGradient>
+
+    <!-- Overhead Soft Studio Halo -->
+    <radialGradient id="topHalo" cx="50%" cy="18%" r="48%">
+      <stop offset="0%" stop-color="#f3f4f6" stop-opacity="0.72" />
+      <stop offset="100%" stop-color="#f3f4f6" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Whisper Floor Reflection -->
+    <radialGradient id="floorReflect" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#5e9e82" stop-opacity="0.16" />
+      <stop offset="55%" stop-color="#18181b" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#18181b" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Contact Shadow -->
+    <radialGradient id="contactShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#14171a" stop-opacity="0.28" />
+      <stop offset="58%" stop-color="#14171a" stop-opacity="0.11" />
+      <stop offset="100%" stop-color="#14171a" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Ceramic White Squircle Base Gradient -->
+    <linearGradient id="tileFill" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="55%" stop-color="#f8f9fa" />
+      <stop offset="100%" stop-color="#eceff2" />
+    </linearGradient>
+
+    <!-- Subtle Top Specular Rim on Squircle -->
+    <linearGradient id="tileRim" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+      <stop offset="28%" stop-color="#ffffff" stop-opacity="0.65" />
+      <stop offset="75%" stop-color="#d4d9df" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#bfc6ce" stop-opacity="0.6" />
+    </linearGradient>
+
+    <!-- Inner Soft Gloss Reflection on Top Half of Squircle -->
+    <linearGradient id="tileGloss" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Graphite Satin Glass Capsule (Left Stroke of A) -->
+    <linearGradient id="graphiteGlass" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#3c434a" />
+      <stop offset="48%" stop-color="#262b30" />
+      <stop offset="100%" stop-color="#181b1f" />
+    </linearGradient>
+
+    <!-- Graphite Capsule Top Specular Highlight -->
+    <linearGradient id="graphiteSheen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.42" />
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Mineral Sage Liquid Glass Capsule (Right Stroke) -->
+    <linearGradient id="sageGlassRight" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#98c9b0" stop-opacity="0.92" />
+      <stop offset="50%" stop-color="#68a386" stop-opacity="0.86" />
+      <stop offset="100%" stop-color="#457d62" stop-opacity="0.92" />
+    </linearGradient>
+
+    <!-- Mineral Sage Liquid Glass Crossbar (Lighter Translucent Refraction) -->
+    <linearGradient id="sageGlassBar" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#b4d9c6" stop-opacity="0.82" />
+      <stop offset="50%" stop-color="#7ab396" stop-opacity="0.78" />
+      <stop offset="100%" stop-color="#4f8c6f" stop-opacity="0.86" />
+    </linearGradient>
+
+    <!-- Capsule Specular Edge -->
+    <linearGradient id="glassEdge" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.75" />
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#1f3b2e" stop-opacity="0.22" />
+    </linearGradient>
+
+    <!-- Ambient Soft Elevation Shadow for Icon -->
+    <filter id="tileShadow" x="-30%" y="-25%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="26" stdDeviation="28" flood-color="#14181c" flood-opacity="0.13" />
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#14181c" flood-opacity="0.07" />
+    </filter>
+
+    <!-- Soft Shadow Under Glass Ribbons -->
+    <filter id="ribbonShadow" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="11" flood-color="#15241d" flood-opacity="0.18" />
+    </filter>
+
+    <!-- Soft Shadow Under Crossbar -->
+    <filter id="barShadow" x="-25%" y="-40%" width="150%" height="190%">
+      <feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#15241d" flood-opacity="0.20" />
+    </filter>
+
+    <filter id="softBlur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="14" />
+    </filter>
+
+    <!-- Authentic macOS Squircle Clip Path (480x480 centered at 800, 426) -->
+    <clipPath id="squircleClip">
+      <rect x="560" y="186" width="480" height="480" rx="112" ry="112" />
+    </clipPath>
+  </defs>
+
+  <!-- Studio Pearl-White Background -->
+  <rect width="1600" height="900" fill="url(#studioBg)" />
+  <ellipse cx="800" cy="210" rx="680" ry="320" fill="url(#topHalo)" />
+
+  <!-- Subtle Studio Horizon & Contact Reflection -->
+  <ellipse cx="800" cy="726" rx="220" ry="26" fill="url(#contactShadow)" filter="url(#softBlur)" />
+  <ellipse cx="800" cy="758" rx="170" ry="38" fill="url(#floorReflect)" filter="url(#softBlur)" />
+
+  <!-- Floating Apple Ceramic-White Squircle Icon -->
+  <g filter="url(#tileShadow)">
+    <rect x="560" y="186" width="480" height="480" rx="112" ry="112" fill="url(#tileFill)" />
+  </g>
+
+  <!-- Subtle Inner Glass Glaze & Specular Rim -->
+  <g clip-path="url(#squircleClip)">
+    <ellipse cx="800" cy="175" rx="310" ry="150" fill="url(#tileGloss)" />
+    <!-- Subtle inner sage ambient glow reflected onto porcelain surface -->
+    <ellipse cx="835" cy="480" rx="150" ry="120" fill="#7db096" opacity="0.09" filter="url(#softBlur)" />
+  </g>
+  <rect
+    x="561"
+    y="187"
+    width="478"
+    height="478"
+    rx="111"
+    ry="111"
+    fill="none"
+    stroke="url(#tileRim)"
+    stroke-width="2"
+  />
+  <rect
+    x="560"
+    y="186"
+    width="480"
+    height="480"
+    rx="112"
+    ry="112"
+    fill="none"
+    stroke="#000000"
+    stroke-opacity="0.055"
+    stroke-width="1"
+  />
+
+  <!-- Apple Liquid Glass Overlapping "A" Monogram (Exact Concentric Apex at 800, 316) -->
+  <g>
+    <!-- Right Stroke: Translucent Mineral Sage Glass Capsule -->
+    <g transform="translate(850, 423) rotate(-25)" filter="url(#ribbonShadow)">
+      <rect
+        x="-30"
+        y="-148"
+        width="60"
+        height="296"
+        rx="30"
+        fill="url(#sageGlassRight)"
+        stroke="url(#glassEdge)"
+        stroke-width="2"
+      />
+      <!-- Inner curved specular highlight -->
+      <rect
+        x="-20"
+        y="-136"
+        width="13"
+        height="270"
+        rx="6.5"
+        fill="#ffffff"
+        opacity="0.24"
+      />
+    </g>
+
+    <!-- Left Stroke: Satin Obsidian-Graphite Frosted Glass Capsule -->
+    <g transform="translate(750, 423) rotate(25)" filter="url(#ribbonShadow)">
+      <rect
+        x="-30"
+        y="-148"
+        width="60"
+        height="296"
+        rx="30"
+        fill="url(#graphiteGlass)"
+        stroke="#ffffff"
+        stroke-opacity="0.24"
+        stroke-width="1.5"
+      />
+      <!-- Sleek Apple Glass Specular Strip -->
+      <rect
+        x="-20"
+        y="-136"
+        width="15"
+        height="270"
+        rx="7.5"
+        fill="url(#graphiteSheen)"
+      />
+    </g>
+
+    <!-- Horizontal Crossbar: Frosted Translucent Mineral Sage Liquid Glass -->
+    <g transform="translate(800, 474)" filter="url(#barShadow)">
+      <rect
+        x="-132"
+        y="-27"
+        width="264"
+        height="54"
+        rx="27"
+        fill="url(#sageGlassBar)"
+        stroke="url(#glassEdge)"
+        stroke-width="2"
+      />
+      <!-- Top Liquid Glass Rim Sheen -->
+      <rect
+        x="-120"
+        y="-19"
+        width="240"
+        height="12"
+        rx="6"
+        fill="#ffffff"
+        opacity="0.36"
+      />
+    </g>
+  </g>
+</svg>

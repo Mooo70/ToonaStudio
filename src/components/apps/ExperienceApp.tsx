@@ -1,54 +1,70 @@
 import { ArrowLeft, ChevronRight, MapPin } from 'lucide-react'
-import { useState } from 'react'
 import { EXPERIENCES } from '../../data/osData'
-import type { ExperienceItem, Lang, ThemeMode } from '../../types'
+import type { Lang, ThemeMode } from '../../types'
 
 interface ExperienceAppProps {
   theme: ThemeMode
   lang: Lang
+  selectedExpId: string | null
+  onSelectExp: (expId: string | null) => void
 }
 
-export function ExperienceApp({ theme, lang }: ExperienceAppProps) {
+export function ExperienceApp({
+  theme,
+  lang,
+  selectedExpId,
+  onSelectExp,
+}: ExperienceAppProps) {
   const isDark = theme === 'dark'
-  const [selected, setSelected] = useState<ExperienceItem | null>(null)
+  const selected = selectedExpId
+    ? EXPERIENCES.find((e) => e.id === selectedExpId) ?? null
+    : null
+
+  const borderLine = isDark ? 'border-white/[0.08]' : 'border-zinc-900/[0.09]'
+  const divideLine = isDark ? 'divide-white/[0.08]' : 'divide-zinc-900/[0.09]'
+  const accentText = isDark ? 'text-[#7db096]' : 'text-[#356950]'
 
   if (selected) {
     return (
-      <div className="p-5 sm:p-7">
-        <button
-          type="button"
-          onClick={() => setSelected(null)}
-          className={`mb-5 inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
-            isDark
-              ? 'border-white/12 bg-white/[0.06] text-slate-200 hover:border-sky-400/45 hover:bg-white/[0.12]'
-              : 'border-slate-900/12 bg-slate-900/[0.04] text-slate-700 hover:border-blue-500/40 hover:bg-blue-50'
-          }`}
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          <span>{lang === 'zh' ? '返回经历列表' : 'Back to List'}</span>
-        </button>
+      <div className="editorial-reveal mx-auto max-w-3xl px-5 py-6 sm:px-8 sm:py-7">
+        <div className={`border-b pb-4 ${borderLine}`}>
+          <button
+            type="button"
+            onClick={() => onSelectExp(null)}
+            className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors active:scale-[0.98] ${
+              isDark
+                ? 'border-white/[0.10] bg-white/[0.03] text-[#d4d4d8] hover:border-[#7db096]/45 hover:text-white'
+                : 'border-zinc-900/[0.10] bg-white text-zinc-700 hover:border-[#3e785d]/45 hover:text-zinc-950'
+            }`}
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            <span>{lang === 'zh' ? '返回经历列表' : 'Back to Experience'}</span>
+          </button>
+        </div>
 
         {/* Header */}
-        <div
-          className={`flex flex-wrap items-center gap-4 rounded-2xl border p-5 ${
-            isDark
-              ? 'border-white/10 bg-white/[0.03]'
-              : 'border-slate-900/10 bg-slate-50'
-          }`}
-        >
+        <div className={`flex flex-wrap items-start gap-4 border-b py-6 ${borderLine}`}>
           <div
-            className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${selected.accent} font-display text-lg font-bold text-white shadow-lg`}
+            className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border font-mono text-sm font-semibold ${
+              isDark
+                ? 'border-[#7db096]/25 bg-[#182620] text-[#88b89f]'
+                : 'border-[#3e785d]/20 bg-[#e3efe8] text-[#2f634c]'
+            }`}
           >
             {selected.shortCode}
           </div>
           <div className="min-w-0 flex-1">
-            <h2 className={`text-lg font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>
+            <h2
+              className={`font-display text-xl font-semibold tracking-tight ${
+                isDark ? 'text-[#f4f4f5]' : 'text-zinc-900'
+              }`}
+            >
               {selected.org[lang]}
             </h2>
-            <p className={`text-xs font-medium ${isDark ? 'text-sky-300' : 'text-blue-600'}`}>
+            <p className={`mt-1 text-xs font-medium ${accentText}`}>
               {selected.role[lang]}
             </p>
-            <div className="mt-1.5 flex flex-wrap items-center gap-3 font-mono text-[11px] text-slate-400">
+            <div className="mt-2 flex flex-wrap items-center gap-3 font-mono text-[11px] text-[#71717a]">
               <span>{selected.period}</span>
               <span className="inline-flex items-center gap-1">
                 <MapPin className="h-3 w-3" />
@@ -60,37 +76,34 @@ export function ExperienceApp({ theme, lang }: ExperienceAppProps) {
 
         {/* Summary */}
         <p
-          className={`mt-4 text-sm leading-relaxed ${
-            isDark ? 'text-slate-300' : 'text-slate-700'
+          className={`max-w-[65ch] border-b py-5 text-sm leading-[1.7] ${borderLine} ${
+            isDark ? 'text-[#d4d4d8]' : 'text-zinc-700'
           }`}
         >
           {selected.summary[lang]}
         </p>
 
-        {/* Highlight Cards */}
-        <div className="mt-5 space-y-3.5">
+        {/* Highlight Editorial Rows */}
+        <div className={`divide-y border-b ${borderLine} ${divideLine}`}>
           {selected.highlights.map((item, i) => (
-            <div
-              key={i}
-              className={`rounded-2xl border p-4 transition ${
-                isDark
-                  ? 'border-white/10 bg-white/[0.035] hover:border-sky-400/35'
-                  : 'border-slate-900/10 bg-white shadow-sm hover:border-blue-500/35'
-              }`}
-            >
+            <div key={i} className="py-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <span className="h-2 w-2 rounded-full bg-sky-400" />
-                  <h3 className={`text-sm font-semibold ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                <div className="flex items-baseline gap-2.5">
+                  <span className={`font-mono text-[11px] ${accentText}`}>0{i + 1}</span>
+                  <h3
+                    className={`text-sm font-semibold ${
+                      isDark ? 'text-[#f4f4f5]' : 'text-zinc-900'
+                    }`}
+                  >
                     {item.title[lang]}
                   </h3>
                 </div>
                 {item.metric && (
                   <span
-                    className={`rounded-full px-2.5 py-0.5 font-mono text-[11px] font-semibold ${
+                    className={`rounded-md border px-2 py-0.5 font-mono text-[11px] font-medium ${
                       isDark
-                        ? 'bg-sky-400/15 text-sky-300'
-                        : 'bg-blue-50 text-blue-700'
+                        ? 'border-[#7db096]/25 bg-[#182620] text-[#88b89f]'
+                        : 'border-[#3e785d]/20 bg-[#e3efe8] text-[#2f634c]'
                     }`}
                   >
                     {item.metric}
@@ -98,8 +111,8 @@ export function ExperienceApp({ theme, lang }: ExperienceAppProps) {
                 )}
               </div>
               <p
-                className={`mt-2 text-xs leading-relaxed sm:text-sm ${
-                  isDark ? 'text-slate-300' : 'text-slate-600'
+                className={`mt-2 max-w-[65ch] pl-6 text-xs leading-[1.7] sm:text-sm ${
+                  isDark ? 'text-[#a1a1aa]' : 'text-zinc-600'
                 }`}
               >
                 {item.desc[lang]}
@@ -109,17 +122,17 @@ export function ExperienceApp({ theme, lang }: ExperienceAppProps) {
         </div>
 
         {/* Tags */}
-        <div className="mt-5 flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-1.5 pt-5">
           {selected.tags.map((tag) => (
             <span
               key={tag}
-              className={`rounded-full border px-2.5 py-1 font-mono text-[11px] ${
+              className={`rounded-md border px-2.5 py-0.5 font-mono text-[11px] ${
                 isDark
-                  ? 'border-white/10 bg-white/[0.04] text-slate-300'
-                  : 'border-slate-900/10 bg-slate-100 text-slate-700'
+                  ? 'border-white/[0.08] bg-[#171a1f] text-[#a1a1aa]'
+                  : 'border-zinc-900/[0.09] bg-[#efece6] text-zinc-700'
               }`}
             >
-              #{tag}
+              {tag}
             </span>
           ))}
         </div>
@@ -127,31 +140,37 @@ export function ExperienceApp({ theme, lang }: ExperienceAppProps) {
     )
   }
 
-  // List View (matching the video's sleek macOS experience list)
+  // Hairline Editorial Timeline List View
   return (
-    <div className="p-5 sm:p-6">
-      <div className="mb-4 flex items-center justify-between">
-        <p className={`text-xs ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+    <div className="mx-auto max-w-3xl px-5 py-6 sm:px-8 sm:py-7">
+      <div className={`flex items-center justify-between border-b pb-4 ${borderLine}`}>
+        <p className="text-xs text-[#71717a]">
           {lang === 'zh'
-            ? '点击任意经历卡片，展开查看具体产出与核心指标'
-            : 'Select any card to view detailed outcomes and key metrics'}
+            ? '点击任意经历，查看具体产出与量化指标'
+            : 'Select any role to inspect deliverables and outcomes'}
         </p>
+        <span className="font-mono text-[11px] text-[#71717a]">
+          {EXPERIENCES.length} {lang === 'zh' ? '段实践' : 'Roles'}
+        </span>
       </div>
 
-      <div className="space-y-3">
-        {EXPERIENCES.map((exp) => (
+      <div className={`divide-y ${divideLine}`}>
+        {EXPERIENCES.map((exp, idx) => (
           <button
             key={exp.id}
             type="button"
-            onClick={() => setSelected(exp)}
-            className={`group flex w-full items-center gap-4 rounded-2xl border p-4 text-left transition-all duration-200 hover:-translate-y-0.5 ${
-              isDark
-                ? 'border-white/10 bg-white/[0.03] hover:border-sky-400/45 hover:bg-white/[0.06]'
-                : 'border-slate-900/10 bg-white shadow-sm hover:border-blue-500/45 hover:bg-blue-50/30'
+            onClick={() => onSelectExp(exp.id)}
+            style={{ animationDelay: `${idx * 45}ms` }}
+            className={`editorial-reveal group flex w-full items-center gap-4 py-5 text-left transition-colors ${
+              isDark ? 'hover:bg-white/[0.02]' : 'hover:bg-zinc-900/[0.02]'
             }`}
           >
             <div
-              className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${exp.accent} font-display text-sm font-bold text-white shadow-md transition-transform group-hover:scale-105`}
+              className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border font-mono text-xs font-semibold transition-colors ${
+                isDark
+                  ? 'border-white/[0.09] bg-[#171a1f] text-[#d4d4d8] group-hover:border-[#7db096]/40 group-hover:bg-[#182620] group-hover:text-[#88b89f]'
+                  : 'border-zinc-900/[0.09] bg-[#efece6] text-zinc-700 group-hover:border-[#3e785d]/35 group-hover:bg-[#e3efe8] group-hover:text-[#2f634c]'
+              }`}
             >
               {exp.shortCode}
             </div>
@@ -159,20 +178,22 @@ export function ExperienceApp({ theme, lang }: ExperienceAppProps) {
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h3
-                  className={`truncate text-sm font-semibold sm:text-base ${
-                    isDark ? 'text-white' : 'text-slate-900'
+                  className={`truncate font-display text-sm font-semibold sm:text-base ${
+                    isDark
+                      ? 'text-[#f4f4f5] group-hover:text-[#9bc7b0]'
+                      : 'text-zinc-900 group-hover:text-[#356950]'
                   }`}
                 >
                   {exp.org[lang]}
                 </h3>
-                <span className="font-mono text-[11px] text-slate-400">{exp.period}</span>
+                <span className="font-mono text-[11px] text-[#71717a]">{exp.period}</span>
               </div>
-              <p className={`mt-0.5 text-xs ${isDark ? 'text-sky-300/90' : 'text-blue-600'}`}>
+              <p className={`mt-0.5 text-xs font-medium ${accentText}`}>
                 {exp.role[lang]}
               </p>
               <p
                 className={`mt-1.5 line-clamp-1 text-xs ${
-                  isDark ? 'text-slate-400' : 'text-slate-600'
+                  isDark ? 'text-[#a1a1aa]' : 'text-zinc-600'
                 }`}
               >
                 {exp.summary[lang]}
@@ -180,8 +201,10 @@ export function ExperienceApp({ theme, lang }: ExperienceAppProps) {
             </div>
 
             <ChevronRight
-              className={`h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1 ${
-                isDark ? 'text-slate-500 group-hover:text-sky-300' : 'text-slate-400 group-hover:text-blue-600'
+              className={`h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5 ${
+                isDark
+                  ? 'text-[#71717a] group-hover:text-[#88b89f]'
+                  : 'text-zinc-400 group-hover:text-[#356950]'
               }`}
             />
           </button>

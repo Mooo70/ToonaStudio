@@ -1,13 +1,17 @@
 import {
   ArrowLeft,
+  ArrowRight,
   ArrowUpRight,
   Download,
   FileText,
   Film,
   Images,
+  Layers,
+  Play,
+  VolumeX,
   ZoomIn,
 } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { PROJECT_CATEGORIES, PROJECTS } from '../../data/osData'
 import type {
   Lang,
@@ -20,37 +24,291 @@ import type {
 interface PortfolioAppProps {
   theme: ThemeMode
   lang: Lang
+  selectedProjectId: string | null
+  onSelectProject: (projectId: string | null) => void
   onOpenLightbox: (payload: LightboxPayload) => void
   onOpenPdfWindow: () => void
+}
+
+function renderInlineCode(text: string, isDark: boolean) {
+  const parts = text.split(/(`[^`]+`)/g)
+  return parts.map((part, idx) => {
+    if (part.startsWith('`') && part.endsWith('`')) {
+      return (
+        <code
+          key={idx}
+          className={`mx-0.5 rounded px-1.5 py-0.5 font-mono text-xs ${
+            isDark
+              ? 'bg-[#182620] text-[#9ecab3]'
+              : 'bg-[#e3efe8] text-[#2f634c]'
+          }`}
+        >
+          {part.slice(1, -1)}
+        </code>
+      )
+    }
+    return <span key={idx}>{part}</span>
+  })
+}
+
+interface VideoReelCardProps {
+  project: PortfolioProject
+  isDark: boolean
+  lang: Lang
+  delayMs?: number
+  onSelect: () => void
+}
+
+function VideoReelCard({
+  project,
+  isDark,
+  lang,
+  delayMs = 0,
+  onSelect,
+}: VideoReelCardProps) {
+  const videoRef = useRef<HTMLVideoElement | null>(null)
+  const [hovering, setHovering] = useState(false)
+  const [ready, setReady] = useState(false)
+
+  const handleEnter = () => {
+    setHovering(true)
+    const v = videoRef.current
+    if (!v) return
+    v.currentTime = 0
+    v.play().catch(() => {
+      // ignore autoplay rejections
+    })
+  }
+
+  const handleLeave = () => {
+    setHovering(false)
+    const v = videoRef.current
+    if (!v) return
+    v.pause()
+    v.currentTime = 0
+  }
+
+  const accentText = isDark ? 'text-[#7db096]' : 'text-[#356950]'
+  const episodeCount = project.videoEpisodes?.length ?? 0
+  const isCollection = episodeCount > 1
+
+  return (
+    <button
+      type="button"
+      onClick={onSelect}
+      onMouseEnter={handleEnter}
+      onMouseLeave={handleLeave}
+      style={{ animationDelay: `${delayMs}ms` }}
+      className="editorial-reveal group flex flex-col text-left"
+    >
+      {/* Unified 9:16 Vertical Cinema Frame with Hover Muted Video Preview */}
+      <div
+        className={`relative aspect-[9/16] w-full overflow-hidden rounded-xl border transition-colors duration-200 ${
+          isCollection
+            ? isDark
+              ? 'border-[#7db096]/45 bg-[#0b0c0e] shadow-[0_0_0_1px_rgba(125,176,150,0.14)] group-hover:border-[#9bc7b0]'
+              : 'border-[#3e785d]/45 bg-[#efece6] shadow-[0_0_0_1px_rgba(62,120,93,0.12)] group-hover:border-[#2f634c]'
+            : isDark
+              ? 'border-white/[0.09] bg-[#0b0c0e] group-hover:border-[#7db096]/50'
+              : 'border-zinc-900/[0.10] bg-[#efece6] group-hover:border-[#3e785d]/50'
+        }`}
+      >
+        <img
+          src={project.cover}
+          alt={project.title[lang]}
+          loading="lazy"
+          draggable={false}
+          onContextMenu={(e) => e.preventDefault()}
+          className={`media-protected h-full w-full object-cover transition-transform duration-500 ${
+            hovering && ready ? 'scale-[1.01]' : 'group-hover:scale-[1.03]'
+          }`}
+        />
+
+        {project.video && (
+          <video
+            ref={videoRef}
+            src={project.video.src}
+            poster={project.video.poster}
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            onPlaying={() => setReady(true)}
+            onContextMenu={(e) => e.preventDefault()}
+            className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${
+              hovering ? 'opacity-100' : 'opacity-0'
+            }`}
+          />
+        )}
+
+        {/* Prominent top-left collection badge for multi-episode series */}
+        {isCollection && (
+          <span className="absolute top-2.5 left-2.5 z-10 inline-flex items-center gap-1.5 rounded-md border border-[#9bc7b0]/65 bg-[#0b1f16]/88 px-2.5 py-1 font-mono text-[11px] font-semibold tracking-tight text-[#d7f5e5] shadow-lg backdrop-blur-md">
+            <Layers className="h-3 w-3 text-[#7db096]" />
+            <span>
+              {lang === 'zh' ? `合集 · ${episodeCount} 条视频` : `Series · ${episodeCount} Videos`}
+            </span>
+          </span>
+        )}
+
+        {/* Top-right duration / playing status pill */}
+        {project.video && (
+          <span className="absolute top-2.5 right-2.5 flex items-center gap-1 rounded-md border border-white/15 bg-[#0b0c0e]/75 px-2 py-0.5 font-mono text-[10px] text-[#f4f4f5] backdrop-blur-md">
+            {hovering ? (
+              <>
+                <VolumeX className="h-2.5 w-2.5 text-[#88b89f]" />
+                <span>{lang === 'zh' ? '静音预览' : 'Muted'}</span>
+              </>
+            ) : (
+              <>
+                <Film className="h-2.5 w-2.5 text-[#88b89f]" />
+                <span>{project.video.duration}</span>
+              </>
+            )}
+          </span>
+        )}
+
+        {/* Subtle bottom-left hover play hint (fades out once preview starts) */}
+        {project.video && (
+          <span
+            className={`absolute bottom-2.5 left-2.5 inline-flex items-center gap-1 rounded-full border border-white/15 bg-[#0b0c0e]/75 px-2.5 py-1 font-mono text-[10px] text-[#e4e4e7] backdrop-blur-md transition-opacity duration-200 ${
+              hovering ? 'opacity-0' : 'opacity-90 group-hover:opacity-100'
+            }`}
+          >
+            <Play className="h-2.5 w-2.5 fill-current text-[#88b89f]" />
+            <span>
+              {isCollection
+                ? lang === 'zh'
+                  ? `点进看全部 ${episodeCount} 条`
+                  : `Watch all ${episodeCount}`
+                : '9:16'}
+            </span>
+          </span>
+        )}
+      </div>
+
+      {/* Separated Editorial Caption */}
+      <div className="mt-3 flex flex-1 flex-col">
+        <div className={`flex flex-wrap items-center gap-1.5 font-mono text-[11px] ${accentText}`}>
+          {isCollection && (
+            <span
+              className={`inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-semibold ${
+                isDark
+                  ? 'border border-[#7db096]/40 bg-[#152820] text-[#a7dec1]'
+                  : 'border border-[#3e785d]/35 bg-[#e3f1ea] text-[#285a43]'
+              }`}
+            >
+              <Layers className="h-2.5 w-2.5" />
+              {lang === 'zh' ? `视频合集 · ${episodeCount}条` : `Series · ${episodeCount}`}
+            </span>
+          )}
+          <span>{project.categoryLabel[lang]}</span>
+          {project.badge && (
+            <>
+              <span className={isDark ? 'text-white/20' : 'text-zinc-300'}>·</span>
+              <span>{project.badge[lang]}</span>
+            </>
+          )}
+        </div>
+
+        <h3
+          className={`mt-1.5 line-clamp-2 font-display text-sm font-semibold leading-snug tracking-tight transition-colors sm:text-[15px] ${
+            isDark
+              ? 'text-[#f4f4f5] group-hover:text-[#9bc7b0]'
+              : 'text-zinc-900 group-hover:text-[#356950]'
+          }`}
+        >
+          {project.title[lang]}
+        </h3>
+
+        <p
+          className={`mt-1 line-clamp-2 text-xs leading-relaxed ${
+            isDark ? 'text-[#a1a1aa]' : 'text-zinc-600'
+          }`}
+        >
+          {project.subtitle[lang]}
+        </p>
+
+        <div
+          className={`mt-2.5 inline-flex items-center gap-1 font-mono text-[11px] font-medium transition-colors ${
+            isCollection
+              ? isDark
+                ? 'text-[#9bc7b0] group-hover:text-[#c4ebd7]'
+                : 'text-[#2f634c] group-hover:text-[#1f4936]'
+              : isDark
+                ? 'text-[#d4d4d8] group-hover:text-[#88b89f]'
+                : 'text-zinc-700 group-hover:text-[#356950]'
+          }`}
+        >
+          <span>
+            {isCollection
+              ? lang === 'zh'
+                ? `进入合集（含 ${episodeCount} 条视频）`
+                : `Open Series (${episodeCount} Videos)`
+              : lang === 'zh'
+                ? '查看详情'
+                : 'View Case Study'}
+          </span>
+          <ArrowUpRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        </div>
+      </div>
+    </button>
+  )
 }
 
 export function PortfolioApp({
   theme,
   lang,
+  selectedProjectId,
+  onSelectProject,
   onOpenLightbox,
   onOpenPdfWindow,
 }: PortfolioAppProps) {
   const isDark = theme === 'dark'
   const [category, setCategory] = useState<ProjectCategory>('all')
-  const [selected, setSelected] = useState<PortfolioProject | null>(null)
+  const [activeEpisodeIdx, setActiveEpisodeIdx] = useState(0)
+  const selected = selectedProjectId
+    ? PROJECTS.find((p) => p.id === selectedProjectId) ?? null
+    : null
+
+  useEffect(() => {
+    setActiveEpisodeIdx(0)
+  }, [selectedProjectId])
 
   const filtered =
     category === 'all' ? PROJECTS : PROJECTS.filter((p) => p.category === category)
 
+  const borderLine = isDark ? 'border-white/[0.08]' : 'border-zinc-900/[0.09]'
+  const divideLine = isDark ? 'divide-white/[0.08]' : 'divide-zinc-900/[0.09]'
+  const accentText = isDark ? 'text-[#7db096]' : 'text-[#356950]'
+  const primaryBtn = isDark
+    ? 'bg-[#88b89f] text-[#0b0c0e] hover:bg-[#9bc7b0]'
+    : 'bg-[#3e785d] text-white hover:bg-[#33664e]'
+  const ghostBtn = isDark
+    ? 'border-white/[0.10] bg-white/[0.03] text-[#d4d4d8] hover:border-[#7db096]/40 hover:text-white'
+    : 'border-zinc-900/[0.10] bg-white text-zinc-700 hover:border-[#3e785d]/45 hover:text-zinc-950'
+
   if (selected) {
+    const heroImage = selected.detailCover ?? selected.cover
     const galleryItems = selected.gallery ?? []
+    const showcaseBlocks = selected.showcase ?? []
+    const allShowcaseImages = showcaseBlocks.flatMap((block) =>
+      block.images.map((img) => ({ src: img.src, caption: img.caption[lang] })),
+    )
+
+    const openShowcaseImage = (src: string) => {
+      const idx = Math.max(0, allShowcaseImages.findIndex((item) => item.src === src))
+      onOpenLightbox({ items: allShowcaseImages, index: idx })
+    }
+
     return (
-      <div className="p-5 sm:p-7">
-        {/* Back bar */}
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+      <div className="editorial-reveal mx-auto max-w-4xl px-5 py-6 sm:px-8 sm:py-7">
+        {/* Top Action Bar */}
+        <div className={`flex flex-wrap items-center justify-between gap-3 border-b pb-4 ${borderLine}`}>
           <button
             type="button"
-            onClick={() => setSelected(null)}
-            className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
-              isDark
-                ? 'border-white/12 bg-white/[0.06] text-slate-200 hover:border-sky-400/45 hover:bg-white/[0.12]'
-                : 'border-slate-900/12 bg-slate-900/[0.04] text-slate-700 hover:border-blue-500/40 hover:bg-blue-50'
-            }`}
+            onClick={() => onSelectProject(null)}
+            className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors active:scale-[0.98] ${ghostBtn}`}
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>{lang === 'zh' ? '返回作品集' : 'Back to Portfolio'}</span>
@@ -63,7 +321,7 @@ export function PortfolioApp({
                 href={link.url}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full bg-blue-600 px-3.5 py-1.5 text-xs font-medium text-white shadow-sm transition hover:bg-blue-500"
+                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors active:scale-[0.98] ${primaryBtn}`}
               >
                 <span>{link.label[lang]}</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -72,154 +330,499 @@ export function PortfolioApp({
           </div>
         </div>
 
-        {/* Hero visual card */}
-        <div
-          className={`overflow-hidden rounded-2xl border ${
-            isDark ? 'border-white/10 bg-[#0B1221]' : 'border-slate-900/10 bg-slate-50'
-          }`}
-        >
-          <div
-            onClick={() =>
-              onOpenLightbox({
-                items: [{ src: selected.cover, caption: selected.title[lang] }],
-                index: 0,
-              })
-            }
-            className="group relative aspect-[16/8.2] w-full cursor-zoom-in overflow-hidden bg-slate-950"
-          >
-            <img
-              src={selected.cover}
-              alt={selected.title[lang]}
-              draggable={false}
-              onContextMenu={(e) => e.preventDefault()}
-              className={`media-protected h-full w-full transition-transform duration-500 group-hover:scale-[1.03] ${
-                selected.coverFit === 'contain' ? 'object-contain p-4' : 'object-cover'
-              }`}
-            />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050912]/90 via-[#050912]/25 to-transparent" />
-            <div className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-black/50 text-white opacity-0 backdrop-blur-md transition group-hover:opacity-100">
-              <ZoomIn className="h-4 w-4" />
-            </div>
-
-            <div className="absolute right-5 bottom-5 left-5">
-              <div className="mb-2 flex flex-wrap items-center gap-2">
-                <span className="rounded-full bg-blue-500/90 px-2.5 py-0.5 text-[11px] font-semibold text-white">
-                  {selected.categoryLabel[lang]}
-                </span>
-                {selected.tags.slice(0, 4).map((t) => (
-                  <span
-                    key={t}
-                    className="rounded-full border border-white/15 bg-black/45 px-2.5 py-0.5 font-mono text-[10px] text-slate-200 backdrop-blur-md"
-                  >
-                    {t}
+        {/* Editorial Header (Separated cleanly above artwork) */}
+        <div className="pt-6 pb-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+              <span className={`font-medium ${accentText}`}>
+                {selected.categoryLabel[lang]}
+              </span>
+              {selected.badge && (
+                <>
+                  <span className={isDark ? 'text-white/20' : 'text-zinc-300'}>·</span>
+                  <span className={isDark ? 'text-[#a1a1aa]' : 'text-zinc-500'}>
+                    {selected.badge[lang]}
                   </span>
-                ))}
-              </div>
-              <h2 className="font-display text-xl font-bold text-white sm:text-2xl">
-                {selected.title[lang]}
-              </h2>
+                </>
+              )}
             </div>
+            <span className="font-mono text-[11px] text-[#71717a]">{selected.period}</span>
+          </div>
+
+          <h2
+            className={`mt-2.5 font-display text-2xl font-semibold tracking-tight sm:text-[28px] ${
+              isDark ? 'text-[#f4f4f5]' : 'text-zinc-900'
+            }`}
+          >
+            {selected.title[lang]}
+          </h2>
+
+          <p
+            className={`mt-2 max-w-[65ch] text-sm leading-relaxed ${
+              isDark ? 'text-[#a1a1aa]' : 'text-zinc-600'
+            }`}
+          >
+            {selected.subtitle[lang]}
+          </p>
+
+          <div className="mt-4 flex flex-wrap gap-1.5">
+            {selected.tags.map((t) => (
+              <span
+                key={t}
+                className={`rounded-md border px-2 py-0.5 font-mono text-[10px] ${
+                  isDark
+                    ? 'border-white/[0.08] bg-[#171a1f] text-[#a1a1aa]'
+                    : 'border-zinc-900/[0.08] bg-[#efece6] text-zinc-700'
+                }`}
+              >
+                {t}
+              </span>
+            ))}
           </div>
         </div>
 
-        {/* Metrics Strip */}
-        <div className="mt-5 grid grid-cols-3 gap-3">
-          {selected.metrics.map((m) => (
-            <div
-              key={m.value}
-              className={`rounded-xl border p-3.5 text-center ${
-                isDark
-                  ? 'border-white/[0.08] bg-white/[0.03]'
-                  : 'border-slate-900/[0.08] bg-slate-50/90'
+        {/* Unobstructed Hero Visual Stage (9:16 native cinema stage for vertical videos, 16:9 for products) */}
+        {selected.video?.aspect === '9:16' ? (
+          (() => {
+            const episodes = selected.videoEpisodes ?? []
+            const activeEp = episodes.length > 0 ? episodes[Math.min(activeEpisodeIdx, episodes.length - 1)] : null
+            const activeSrc = activeEp ? activeEp.src : selected.video.src
+            const activePoster = activeEp ? activeEp.poster : selected.video.poster
+            const activeDuration = activeEp ? activeEp.duration : selected.video.duration
+            const activeCaption = activeEp ? activeEp.caption[lang] : selected.video.caption[lang]
+
+            return (
+              <div
+                className={`flex flex-col items-center rounded-xl border px-4 py-6 ${
+                  isDark ? 'border-white/[0.08] bg-[#0b0c0e]' : 'border-zinc-900/[0.09] bg-[#efece6]'
+                }`}
+              >
+                <video
+                  key={activeSrc}
+                  src={activeSrc}
+                  poster={activePoster}
+                  controls
+                  playsInline
+                  controlsList="nodownload"
+                  onContextMenu={(e) => e.preventDefault()}
+                  className="aspect-[9/16] max-h-[500px] w-auto rounded-xl bg-[#0b0c0e] shadow-2xl"
+                />
+                <p className="mt-3 text-center text-xs text-[#8a8a93]">
+                  {activeCaption} · {selected.video.aspect} · {activeDuration}
+                </p>
+
+                {episodes.length > 1 && (
+                  <div className="mt-5 w-full max-w-3xl border-t border-white/[0.07] pt-4">
+                    <div className="mb-2.5 flex items-center justify-between">
+                      <span className={`font-mono text-[11px] font-semibold tracking-wider uppercase ${accentText}`}>
+                        {lang === 'zh'
+                          ? `系列剧集切换 · ${episodes.length} 条精选`
+                          : `Series Episodes · ${episodes.length} Clips`}
+                      </span>
+                      <span className="font-mono text-[11px] text-[#71717a]">
+                        {String(activeEpisodeIdx + 1).padStart(2, '0')} / {String(episodes.length).padStart(2, '0')}
+                      </span>
+                    </div>
+                    <div
+                      className={`grid grid-cols-3 gap-2.5 ${
+                        episodes.length === 5 ? 'sm:grid-cols-5' : 'sm:grid-cols-6'
+                      }`}
+                    >
+                      {episodes.map((ep, idx) => {
+                        const isActive = idx === activeEpisodeIdx
+                        return (
+                          <button
+                            key={ep.id}
+                            type="button"
+                            onClick={() => setActiveEpisodeIdx(idx)}
+                            className={`group flex flex-col overflow-hidden rounded-lg border text-left transition-all ${
+                              isActive
+                                ? isDark
+                                  ? 'border-[#7db096] bg-[#182620]/70 ring-1 ring-[#7db096]/40'
+                                  : 'border-[#3e785d] bg-[#e3efe8] ring-1 ring-[#3e785d]/30'
+                                : isDark
+                                  ? 'border-white/[0.08] bg-[#121417] hover:border-white/[0.22]'
+                                  : 'border-zinc-900/[0.08] bg-white hover:border-zinc-900/[0.22]'
+                            }`}
+                          >
+                            <div className="relative aspect-[9/16] w-full overflow-hidden bg-[#0b0c0e]">
+                              <img
+                                src={ep.poster}
+                                alt={ep.title[lang]}
+                                draggable={false}
+                                className="media-protected h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+                              />
+                              <span className="absolute right-1.5 bottom-1.5 rounded bg-[#0b0c0e]/80 px-1.5 py-0.5 font-mono text-[9px] text-white backdrop-blur-sm">
+                                {ep.duration}
+                              </span>
+                            </div>
+                            <div className="px-2 py-1.5">
+                              <div
+                                className={`truncate text-[11px] font-medium ${
+                                  isActive
+                                    ? isDark
+                                      ? 'text-[#9ecab3]'
+                                      : 'text-[#2f634c]'
+                                    : isDark
+                                      ? 'text-[#d4d4d8]'
+                                      : 'text-zinc-800'
+                                }`}
+                              >
+                                {ep.title[lang]}
+                              </div>
+                            </div>
+                          </button>
+                        )
+                      })}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )
+          })()
+        ) : (
+          <div
+            onClick={() =>
+              onOpenLightbox({
+                items: [{ src: heroImage, caption: selected.title[lang] }],
+                index: 0,
+              })
+            }
+            className={`group relative aspect-[16/9] w-full cursor-zoom-in overflow-hidden rounded-xl border ${
+              isDark ? 'border-white/[0.08] bg-[#0b0c0e]' : 'border-zinc-900/[0.09] bg-[#efece6]'
+            }`}
+          >
+            <img
+              src={heroImage}
+              alt={selected.title[lang]}
+              draggable={false}
+              onContextMenu={(e) => e.preventDefault()}
+              className={`media-protected h-full w-full transition-transform duration-500 group-hover:scale-[1.02] ${
+                (selected.detailCoverFit ?? selected.coverFit) === 'contain'
+                  ? 'object-contain p-5'
+                  : 'object-cover'
               }`}
-            >
-              <div className="font-display text-lg font-bold text-sky-400 sm:text-xl">
+            />
+            <div className="absolute right-3.5 bottom-3.5 flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-[#0b0c0e]/75 text-white opacity-0 backdrop-blur-md transition-opacity group-hover:opacity-100">
+              <ZoomIn className="h-3.5 w-3.5" />
+            </div>
+          </div>
+        )}
+
+        {/* Hairline Metrics Ledger */}
+        <div className={`mt-6 grid grid-cols-3 divide-x border-y py-4 ${borderLine} ${divideLine}`}>
+          {selected.metrics.map((m) => (
+            <div key={m.value} className="px-3 text-center sm:px-5">
+              <div
+                className={`font-mono text-lg font-semibold tracking-tight sm:text-xl ${
+                  isDark ? 'text-[#f4f4f5]' : 'text-zinc-900'
+                }`}
+              >
                 {m.value}
               </div>
-              <div className={`mt-0.5 text-[11px] ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
-                {m.label[lang]}
-              </div>
+              <div className="mt-1 text-xs text-[#8a8a93]">{m.label[lang]}</div>
             </div>
           ))}
         </div>
 
-        {/* Background */}
-        <div className="mt-6">
-          <h3
-            className={`mb-2.5 flex items-center gap-2 text-sm font-semibold ${
-              isDark ? 'text-white' : 'text-slate-900'
-            }`}
-          >
-            <span className="h-3.5 w-1 rounded-full bg-blue-500" />
-            <span>{lang === 'zh' ? '项目背景' : 'Background'}</span>
+        {/* Background (Clean Full-Width Editorial Overview) */}
+        <div className={`border-b py-6 ${borderLine}`}>
+          <h3 className={`font-mono text-xs font-semibold tracking-wider uppercase ${accentText}`}>
+            {lang === 'zh' ? '项目背景' : 'Background'}
           </h3>
-          <div
-            className={`rounded-xl border p-4 text-sm leading-relaxed ${
-              isDark
-                ? 'border-white/[0.08] bg-white/[0.025] text-slate-300'
-                : 'border-slate-900/[0.08] bg-white text-slate-700'
+          <p
+            className={`mt-2.5 max-w-3xl text-sm leading-[1.8] sm:text-[15px] ${
+              isDark ? 'text-[#d4d4d8]' : 'text-zinc-700'
             }`}
           >
-            {selected.background[lang]}
-          </div>
+            {renderInlineCode(selected.background[lang], isDark)}
+          </p>
         </div>
 
-        {/* Core Achievements */}
-        <div className="mt-6">
-          <h3
-            className={`mb-2.5 flex items-center gap-2 text-sm font-semibold ${
-              isDark ? 'text-white' : 'text-slate-900'
+        {/* Core Achievements (Clean Multi-Column Architectural Grid) */}
+        <div className={`border-b py-6 ${borderLine}`}>
+          <h3 className={`mb-4 font-mono text-xs font-semibold tracking-wider uppercase ${accentText}`}>
+            {lang === 'zh' ? '核心实践' : 'Key Work'}
+          </h3>
+          <div
+            className={`grid grid-cols-1 gap-4 ${
+              selected.achievements.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3'
             }`}
           >
-            <span className="h-3.5 w-1 rounded-full bg-cyan-400" />
-            <span>{lang === 'zh' ? '核心实践与成果' : 'Key Work & Outcomes'}</span>
-          </h3>
-          <div className="space-y-3">
             {selected.achievements.map((a, idx) => (
               <div
                 key={idx}
-                className={`rounded-xl border p-4 ${
+                className={`rounded-xl border p-4 sm:p-5 ${
                   isDark
-                    ? 'border-white/[0.08] bg-white/[0.03]'
-                    : 'border-slate-900/[0.08] bg-slate-50/75'
+                    ? 'border-white/[0.08] bg-[#171a1f]/75'
+                    : 'border-zinc-900/[0.08] bg-[#f7f6f2]'
                 }`}
               >
-                <div
-                  className={`text-sm font-semibold ${isDark ? 'text-sky-300' : 'text-blue-700'}`}
-                >
-                  {a.title[lang]}
+                <div className={`font-mono text-xs font-semibold ${accentText}`}>
+                  0{idx + 1}
                 </div>
-                <p
-                  className={`mt-1.5 text-xs leading-relaxed sm:text-sm ${
-                    isDark ? 'text-slate-300' : 'text-slate-700'
+                <h4
+                  className={`mt-2 font-display text-[15px] font-semibold leading-snug ${
+                    isDark ? 'text-[#f4f4f5]' : 'text-zinc-900'
                   }`}
                 >
-                  {a.detail[lang]}
+                  {a.title[lang]}
+                </h4>
+                <p
+                  className={`mt-2 text-xs leading-[1.75] sm:text-[13.5px] ${
+                    isDark ? 'text-[#b4b4bc]' : 'text-zinc-600'
+                  }`}
+                >
+                  {renderInlineCode(a.detail[lang], isDark)}
                 </p>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Embedded Video Section */}
-        {selected.video && (
-          <div className="mt-6">
-            <h3
-              className={`mb-2.5 flex items-center gap-2 text-sm font-semibold ${
-                isDark ? 'text-white' : 'text-slate-900'
-              }`}
-            >
-              <Film className="h-4 w-4 text-sky-400" />
-              <span>{lang === 'zh' ? '成片视频播放' : 'Video Showcase'}</span>
-              <span className="rounded bg-sky-500/15 px-1.5 py-0.5 font-mono text-[10px] text-sky-400">
+        {/* Editorial Workbench Image-Text Feature Showcase */}
+        {showcaseBlocks.length > 0 && (
+          <div className={`border-b py-6 ${borderLine}`}>
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
+              <h3 className="flex items-center gap-2 font-mono text-xs font-medium tracking-wider uppercase text-[#8a8a93]">
+                <Images className={`h-4 w-4 ${accentText}`} />
+                <span>
+                  {lang === 'zh'
+                    ? '界面与功能拆解（点击任意截图放大）'
+                    : 'Interface Walkthrough (Click Any Screenshot to Zoom)'}
+                </span>
+              </h3>
+              <span className="font-mono text-xs text-[#71717a]">
+                {allShowcaseImages.length} {lang === 'zh' ? '张实拍界面' : 'Screens'}
+              </span>
+            </div>
+
+            <div className={`divide-y ${divideLine}`}>
+              {showcaseBlocks.map((block, bIdx) => {
+                const isWide = block.layout === 'wide'
+                const reverseOrder = !isWide && bIdx % 2 === 1
+
+                const stageCardClass = isDark
+                  ? 'border-white/[0.08] bg-[#0b0c0e]'
+                  : 'border-zinc-900/[0.09] bg-[#efece6]'
+
+                const renderClickableImage = (
+                  img: { src: string; caption: { zh: string; en: string } },
+                  extraClass = '',
+                ) => (
+                  <button
+                    key={img.src}
+                    type="button"
+                    onClick={() => openShowcaseImage(img.src)}
+                    title={img.caption[lang]}
+                    className={`group relative block w-full cursor-zoom-in overflow-hidden rounded-lg border transition-all duration-200 ${
+                      isDark
+                        ? 'border-white/[0.08] bg-[#171a1f] hover:border-[#7db096]/50'
+                        : 'border-zinc-900/[0.08] bg-white hover:border-[#3e785d]/50'
+                    } ${extraClass}`}
+                  >
+                    <img
+                      src={img.src}
+                      alt={img.caption[lang]}
+                      loading="lazy"
+                      draggable={false}
+                      onContextMenu={(e) => e.preventDefault()}
+                      className="media-protected block h-auto w-full object-contain transition-transform duration-300 group-hover:scale-[1.015]"
+                    />
+                    <span className="absolute right-2 bottom-2 flex h-7 w-7 items-center justify-center rounded-full border border-white/15 bg-[#0b0c0e]/75 text-white opacity-0 backdrop-blur-md transition-opacity group-hover:opacity-100">
+                      <ZoomIn className="h-3.5 w-3.5" />
+                    </span>
+                  </button>
+                )
+
+                const visualNode = (
+                  <div className={`rounded-xl border p-3 sm:p-4 ${stageCardClass}`}>
+                    {block.layout === 'dual-portrait' && block.images.length >= 2 && (
+                      <div className="space-y-3">
+                        <div className="grid grid-cols-2 items-start gap-3">
+                          {block.images.slice(0, 2).map((img) => renderClickableImage(img))}
+                        </div>
+                        {block.images.length > 2 && (
+                          <div className="grid grid-cols-1 items-start gap-3 sm:grid-cols-2">
+                            {block.images.slice(2).map((img) => (
+                              <div key={img.src} className="space-y-1.5">
+                                {renderClickableImage(img)}
+                                <p className="px-0.5 text-xs leading-snug text-[#8a8a93]">
+                                  {img.caption[lang]}
+                                </p>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    )}
+
+                    {block.layout === 'portrait-split' && block.images[0] && (
+                      <div className="mx-auto max-w-[320px] space-y-3">
+                        {renderClickableImage(block.images[0])}
+                        {block.images.slice(1).map((img) => (
+                          <div key={img.src} className="space-y-1.5">
+                            {renderClickableImage(img)}
+                            <p className="px-0.5 text-xs leading-snug text-[#8a8a93]">
+                              {img.caption[lang]}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    {(block.layout === 'split' || block.layout === 'wide' || !block.layout) &&
+                      block.images[0] &&
+                      renderClickableImage(block.images[0])}
+                  </div>
+                )
+
+                const textNode = (
+                  <div className="flex flex-col justify-center">
+                    <div className={`font-mono text-xs font-semibold tracking-wide ${accentText}`}>
+                      {block.eyebrow[lang]}
+                    </div>
+                    <h4
+                      className={`mt-2.5 font-display text-xl font-semibold leading-snug tracking-tight sm:text-[22px] ${
+                        isDark ? 'text-[#f4f4f5]' : 'text-zinc-900'
+                      }`}
+                    >
+                      {block.title[lang]}
+                    </h4>
+                    <p
+                      className={`mt-3 text-sm leading-[1.75] sm:text-[15px] ${
+                        isDark ? 'text-[#b4b4bc]' : 'text-zinc-600'
+                      }`}
+                    >
+                      {renderInlineCode(block.description[lang], isDark)}
+                    </p>
+                    {block.bullets && block.bullets.length > 0 && (
+                      <ul className="mt-4 space-y-2.5">
+                        {block.bullets.map((item, i) => (
+                          <li
+                            key={i}
+                            className={`flex items-start gap-2.5 text-sm leading-[1.7] ${
+                              isDark ? 'text-[#e4e4e7]' : 'text-zinc-700'
+                            }`}
+                          >
+                            <span
+                              className={`mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full ${
+                                isDark ? 'bg-[#88b89f]' : 'bg-[#3e785d]'
+                              }`}
+                            />
+                            <span>{renderInlineCode(item[lang], isDark)}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                )
+
+                if (isWide) {
+                  return (
+                    <div key={bIdx} className={bIdx === 0 ? 'pb-7' : 'py-7 last:pb-0'}>
+                      {visualNode}
+                      <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-8">
+                        <div className="lg:col-span-5">
+                          <div className={`font-mono text-xs font-semibold tracking-wide ${accentText}`}>
+                            {block.eyebrow[lang]}
+                          </div>
+                          <h4
+                            className={`mt-2.5 font-display text-xl font-semibold leading-snug tracking-tight sm:text-[22px] ${
+                              isDark ? 'text-[#f4f4f5]' : 'text-zinc-900'
+                            }`}
+                          >
+                            {block.title[lang]}
+                          </h4>
+                          <p
+                            className={`mt-2.5 text-sm leading-[1.75] sm:text-[15px] ${
+                              isDark ? 'text-[#b4b4bc]' : 'text-zinc-600'
+                            }`}
+                          >
+                            {renderInlineCode(block.description[lang], isDark)}
+                          </p>
+                        </div>
+                        {block.bullets && block.bullets.length > 0 && (
+                          <ul className="flex flex-col justify-center space-y-3 lg:col-span-7">
+                            {block.bullets.map((item, i) => (
+                              <li
+                                key={i}
+                                className={`flex items-start gap-2.5 text-sm leading-[1.7] sm:text-[15px] ${
+                                  isDark ? 'text-[#e4e4e7]' : 'text-zinc-700'
+                                }`}
+                              >
+                                <span
+                                  className={`mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full ${
+                                    isDark ? 'bg-[#88b89f]' : 'bg-[#3e785d]'
+                                  }`}
+                                />
+                                <span>{renderInlineCode(item[lang], isDark)}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+                    </div>
+                  )
+                }
+
+                const isPortraitSplit = block.layout === 'portrait-split'
+                const visualSpan = isPortraitSplit ? 'lg:col-span-5' : 'lg:col-span-7'
+                const textSpan = isPortraitSplit ? 'lg:col-span-7' : 'lg:col-span-5'
+
+                return (
+                  <div
+                    key={bIdx}
+                    className={`grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8 ${
+                      bIdx === 0 ? 'pb-7' : 'py-7 last:pb-0'
+                    }`}
+                  >
+                    <div
+                      className={
+                        reverseOrder
+                          ? `lg:order-2 ${visualSpan}`
+                          : `lg:order-1 ${visualSpan}`
+                      }
+                    >
+                      {visualNode}
+                    </div>
+                    <div
+                      className={
+                        reverseOrder
+                          ? `lg:order-1 ${textSpan}`
+                          : `lg:order-2 ${textSpan}`
+                      }
+                    >
+                      {textNode}
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* Embedded Video Section (for landscape 16:9 videos; 9:16 videos play directly in Hero above) */}
+        {selected.video && selected.video.aspect !== '9:16' && (
+          <div className={`border-b py-6 ${borderLine}`}>
+            <div className="mb-4 flex items-center justify-between">
+              <h3 className="flex items-center gap-2 font-mono text-[11px] font-medium tracking-wider uppercase text-[#71717a]">
+                <Film className={`h-3.5 w-3.5 ${accentText}`} />
+                <span>{lang === 'zh' ? '成片视频播放' : 'Video Showcase'}</span>
+              </h3>
+              <span
+                className={`rounded-md border px-2 py-0.5 font-mono text-[10px] ${
+                  isDark
+                    ? 'border-[#7db096]/25 bg-[#182620] text-[#88b89f]'
+                    : 'border-[#3e785d]/20 bg-[#e3efe8] text-[#2f634c]'
+                }`}
+              >
                 {selected.video.aspect} · {selected.video.duration}
               </span>
-            </h3>
+            </div>
             <div
-              className={`flex flex-col items-center rounded-2xl border p-4 ${
-                isDark
-                  ? 'border-white/10 bg-[#050811]'
-                  : 'border-slate-900/10 bg-slate-900/5'
+              className={`flex flex-col items-center rounded-xl border p-4 ${
+                isDark ? 'border-white/[0.08] bg-[#0b0c0e]' : 'border-zinc-900/[0.08] bg-[#efece6]'
               }`}
             >
               <video
@@ -229,35 +832,27 @@ export function PortfolioApp({
                 playsInline
                 controlsList="nodownload"
                 onContextMenu={(e) => e.preventDefault()}
-                className={`rounded-xl bg-black shadow-2xl ${
-                  selected.video.aspect === '9:16'
-                    ? 'max-h-[460px] w-auto'
-                    : 'aspect-video w-full max-w-3xl'
-                }`}
+                className="aspect-video w-full max-w-3xl rounded-lg bg-[#0b0c0e] shadow-xl"
               />
-              <p className="mt-2.5 text-center text-xs text-slate-400">
+              <p className="mt-3 text-center text-xs text-[#71717a]">
                 {selected.video.caption[lang]}
               </p>
             </div>
           </div>
         )}
 
-        {/* Click-to-Zoom Image Gallery */}
+        {/* Click-to-Zoom Visual Gallery */}
         {galleryItems.length > 0 && (
-          <div className="mt-6">
-            <h3
-              className={`mb-2.5 flex items-center gap-2 text-sm font-semibold ${
-                isDark ? 'text-white' : 'text-slate-900'
-              }`}
-            >
-              <Images className="h-4 w-4 text-sky-400" />
+          <div className={`border-b py-6 ${borderLine}`}>
+            <h3 className="mb-4 flex items-center gap-2 font-mono text-[11px] font-medium tracking-wider uppercase text-[#71717a]">
+              <Images className={`h-3.5 w-3.5 ${accentText}`} />
               <span>
                 {lang === 'zh'
-                  ? `详细视觉展示（点击查看大图 · 共 ${galleryItems.length} 张）`
-                  : `Visual Gallery (Click to Zoom · ${galleryItems.length} items)`}
+                  ? `视觉对比与细节（点击放大 · ${galleryItems.length} 张）`
+                  : `Visual Gallery (Click to Zoom · ${galleryItems.length})`}
               </span>
             </h3>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               {galleryItems.map((img, i) => (
                 <button
                   key={img.src}
@@ -268,100 +863,92 @@ export function PortfolioApp({
                       index: i,
                     })
                   }
-                  className={`group overflow-hidden rounded-xl border text-left transition hover:-translate-y-0.5 ${
-                    isDark
-                      ? 'border-white/10 bg-[#0B1221] hover:border-sky-400/45'
-                      : 'border-slate-900/10 bg-white hover:border-blue-500/45 shadow-sm'
-                  }`}
+                  className="group text-left"
                 >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-950">
+                  <div
+                    className={`relative aspect-[16/10] w-full overflow-hidden rounded-xl border transition-colors ${
+                      isDark
+                        ? 'border-white/[0.08] bg-[#0b0c0e] group-hover:border-[#7db096]/45'
+                        : 'border-zinc-900/[0.09] bg-[#efece6] group-hover:border-[#3e785d]/45'
+                    }`}
+                  >
                     <img
                       src={img.src}
                       alt={img.caption[lang]}
                       loading="lazy"
                       draggable={false}
                       onContextMenu={(e) => e.preventDefault()}
-                      className="media-protected h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      className="media-protected h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                     />
-                    <div className="absolute right-2.5 bottom-2.5 flex h-7 w-7 items-center justify-center rounded-full bg-black/60 text-white opacity-0 backdrop-blur-md transition group-hover:opacity-100">
+                    <div className="absolute right-2.5 bottom-2.5 flex h-7 w-7 items-center justify-center rounded-full bg-[#0b0c0e]/75 text-white opacity-0 backdrop-blur-md transition-opacity group-hover:opacity-100">
                       <ZoomIn className="h-3.5 w-3.5" />
                     </div>
                   </div>
-                  <div
-                    className={`p-3 text-xs leading-snug ${
-                      isDark ? 'text-slate-300' : 'text-slate-700'
+                  <p
+                    className={`mt-2 text-xs leading-relaxed ${
+                      isDark ? 'text-[#a1a1aa]' : 'text-zinc-600'
                     }`}
                   >
                     {img.caption[lang]}
-                  </div>
+                  </p>
                 </button>
               ))}
             </div>
           </div>
         )}
 
-        {/* Clean PDF File Link Card */}
+        {/* Clean PDF Strip */}
         {selected.pdfDoc && (
-          <div className="mt-6">
-            <div
-              className={`flex flex-wrap items-center justify-between gap-4 rounded-2xl border p-4 transition ${
-                isDark
-                  ? 'border-white/10 bg-white/[0.03] hover:border-sky-400/40'
-                  : 'border-slate-900/10 bg-slate-50/90 hover:border-blue-500/40'
-              }`}
-            >
-              <div className="flex items-center gap-3.5 min-w-0">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500/25 to-cyan-400/15 text-sky-400">
-                  <FileText className="h-5 w-5" />
+          <div className="flex flex-wrap items-center justify-between gap-4 pt-6">
+            <div className="flex min-w-0 items-center gap-3">
+              <div
+                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${
+                  isDark
+                    ? 'border-[#7db096]/25 bg-[#182620] text-[#88b89f]'
+                    : 'border-[#3e785d]/20 bg-[#e3efe8] text-[#2f634c]'
+                }`}
+              >
+                <FileText className="h-4 w-4" />
+              </div>
+              <div className="min-w-0">
+                <div
+                  className={`truncate text-sm font-medium ${
+                    isDark ? 'text-[#f4f4f5]' : 'text-zinc-900'
+                  }`}
+                >
+                  {selected.pdfDoc.title[lang]}
                 </div>
-                <div className="min-w-0">
-                  <div
-                    className={`truncate text-sm font-semibold ${
-                      isDark ? 'text-white' : 'text-slate-900'
-                    }`}
-                  >
-                    {selected.pdfDoc.title[lang]}
-                  </div>
-                  <div className="mt-0.5 font-mono text-[11px] text-slate-400">
-                    PDF · toona-portfolio.pdf
-                  </div>
+                <div className="font-mono text-[11px] text-[#71717a]">
+                  PDF · toona-portfolio.pdf
                 </div>
               </div>
+            </div>
 
-              <div className="flex flex-wrap items-center gap-2">
-                <button
-                  type="button"
-                  onClick={onOpenPdfWindow}
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
-                    isDark
-                      ? 'border-white/12 bg-white/[0.05] text-slate-200 hover:border-sky-400/50 hover:text-white'
-                      : 'border-slate-900/12 bg-white text-slate-700 hover:border-blue-500/50'
-                  }`}
-                >
-                  <span>{lang === 'zh' ? '窗口预览' : 'Preview'}</span>
-                </button>
-                <a
-                  href={selected.pdfDoc.src}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-blue-600 px-3.5 py-1.5 text-xs font-medium text-white transition hover:bg-blue-500"
-                >
-                  <span>{lang === 'zh' ? '打开 PDF 文件' : 'Open PDF'}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-                <a
-                  href={selected.pdfDoc.src}
-                  download="孟赛-AI-Builder-作品集.pdf"
-                  className={`inline-flex h-8 w-8 items-center justify-center rounded-full border transition ${
-                    isDark
-                      ? 'border-white/12 bg-white/[0.05] text-slate-300 hover:border-sky-400/50 hover:text-white'
-                      : 'border-slate-900/12 bg-white text-slate-700 hover:border-blue-500/50'
-                  }`}
-                  title={lang === 'zh' ? '下载 PDF' : 'Download PDF'}
-                >
-                  <Download className="h-3.5 w-3.5" />
-                </a>
-              </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={onOpenPdfWindow}
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${ghostBtn}`}
+              >
+                <span>{lang === 'zh' ? '窗口预览' : 'Preview'}</span>
+              </button>
+              <a
+                href={selected.pdfDoc.src}
+                target="_blank"
+                rel="noreferrer"
+                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${primaryBtn}`}
+              >
+                <span>{lang === 'zh' ? '打开 PDF' : 'Open PDF'}</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+              <a
+                href={selected.pdfDoc.src}
+                download="孟赛-AI-Builder-作品集.pdf"
+                className={`inline-flex h-8 w-8 items-center justify-center rounded-full border transition-colors ${ghostBtn}`}
+                title={lang === 'zh' ? '下载 PDF' : 'Download PDF'}
+              >
+                <Download className="h-3.5 w-3.5" />
+              </a>
             </div>
           </div>
         )}
@@ -369,11 +956,20 @@ export function PortfolioApp({
     )
   }
 
-  // Portfolio Grid View (default view, mirroring the video's clean 3-col Spatial OS grid)
+  // Separate landscape AI products from vertical 9:16 AIGC videos so each format displays in its native ratio
+  const videoProjects = filtered.filter(
+    (p) => p.category === 'aigc' || p.video?.aspect === '9:16',
+  )
+  const productProjects = filtered.filter((p) => !videoProjects.includes(p))
+
+  const showSplitLead = productProjects.length === 1 || productProjects.length >= 3
+  const leadProject = showSplitLead ? productProjects[0] : null
+  const gridProducts = showSplitLead ? productProjects.slice(1) : productProjects
+
   return (
-    <div className="p-5 sm:p-6">
-      {/* Filter Pills */}
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+    <div className="px-5 py-5 sm:px-7 sm:py-6">
+      {/* Filter Bar with Crisp Hairline Bottom Divider */}
+      <div className={`flex flex-wrap items-center justify-between gap-3 border-b pb-4 ${borderLine}`}>
         <div className="flex flex-wrap items-center gap-2">
           {PROJECT_CATEGORIES.map((cat) => {
             const active = category === cat.id
@@ -382,12 +978,12 @@ export function PortfolioApp({
                 key={cat.id}
                 type="button"
                 onClick={() => setCategory(cat.id)}
-                className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-all ${
+                className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-150 active:scale-[0.97] ${
                   active
-                    ? 'bg-blue-600 text-white shadow-[0_0_18px_rgba(37,99,235,0.45)]'
+                    ? primaryBtn
                     : isDark
-                      ? 'border border-white/10 bg-white/[0.04] text-slate-300 hover:border-sky-400/35 hover:text-white'
-                      : 'border border-slate-900/10 bg-slate-900/[0.04] text-slate-700 hover:border-blue-500/35 hover:text-blue-700'
+                      ? 'text-[#a1a1aa] hover:bg-white/[0.05] hover:text-[#f4f4f5]'
+                      : 'text-zinc-600 hover:bg-zinc-900/[0.05] hover:text-zinc-950'
                 }`}
               >
                 {cat.label[lang]}
@@ -396,69 +992,220 @@ export function PortfolioApp({
           })}
         </div>
 
-        <span className="font-mono text-[11px] text-slate-400">
-          {filtered.length} {lang === 'zh' ? '个精选项目' : 'PROJECTS'}
+        <span className="font-mono text-[11px] text-[#71717a]">
+          {filtered.length} {lang === 'zh' ? '项精选作品' : 'Selected Works'}
         </span>
       </div>
 
-      {/* 3-Column Bento Card Grid */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {filtered.map((project) => (
-          <button
-            key={project.id}
-            type="button"
-            onClick={() => setSelected(project)}
-            className={`group relative overflow-hidden rounded-2xl border text-left transition-all duration-300 hover:-translate-y-1 ${
-              isDark
-                ? 'border-white/10 bg-[#0A1120] hover:border-sky-400/50 hover:shadow-[0_14px_38px_rgba(37,99,235,0.22)]'
-                : 'border-slate-900/10 bg-white hover:border-blue-500/45 hover:shadow-[0_14px_34px_rgba(37,99,235,0.14)]'
-            }`}
-          >
-            <div className="relative aspect-[16/10.5] w-full overflow-hidden bg-slate-950">
-              <img
-                src={project.cover}
-                alt={project.title[lang]}
-                loading="lazy"
-                draggable={false}
-                onContextMenu={(e) => e.preventDefault()}
-                className={`media-protected h-full w-full transition-transform duration-500 group-hover:scale-105 ${
-                  project.coverFit === 'contain' ? 'object-contain p-3' : 'object-cover'
+      {/* Landscape AI Products Section */}
+      {productProjects.length > 0 && (
+        <div className={videoProjects.length > 0 ? `border-b pb-7 ${borderLine}` : ''}>
+          {category === 'all' && videoProjects.length > 0 && (
+            <div className="flex items-center justify-between pt-5">
+              <span className="font-mono text-[11px] font-medium tracking-wider uppercase text-[#71717a]">
+                {lang === 'zh' ? 'AI 产品与工程工具' : 'AI Products & Tools'}
+              </span>
+              <span className="font-mono text-[11px] text-[#71717a]">
+                {productProjects.length}
+              </span>
+            </div>
+          )}
+
+          {/* Lead Featured Project: 60/40 Split (when 1 or 3+ products) */}
+          {leadProject && (
+            <article
+              className={`editorial-reveal grid grid-cols-1 items-center gap-6 py-6 lg:grid-cols-12 lg:gap-8 ${
+                gridProducts.length > 0 ? `border-b ${borderLine}` : ''
+              }`}
+            >
+              <button
+                type="button"
+                onClick={() => onSelectProject(leadProject.id)}
+                className={`group relative aspect-[16/9] w-full overflow-hidden rounded-xl border text-left transition-colors lg:col-span-7 ${
+                  isDark
+                    ? 'border-white/[0.08] bg-[#0b0c0e] hover:border-[#7db096]/45'
+                    : 'border-zinc-900/[0.09] bg-[#efece6] hover:border-[#3e785d]/45'
                 }`}
-              />
-              {/* Bottom gradient scrim for crisp legibility */}
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#030712] via-[#030712]/40 to-transparent" />
+              >
+                <img
+                  src={leadProject.cover}
+                  alt={leadProject.title[lang]}
+                  draggable={false}
+                  onContextMenu={(e) => e.preventDefault()}
+                  className={`media-protected h-full w-full transition-transform duration-500 group-hover:scale-[1.025] ${
+                    leadProject.coverFit === 'contain' ? 'object-contain p-4' : 'object-cover'
+                  }`}
+                />
+              </button>
 
-              {/* Top-left badge */}
-              {project.badge && (
-                <span className="absolute top-3 left-3 rounded-full border border-white/15 bg-black/55 px-2.5 py-0.5 font-mono text-[10px] font-medium text-sky-300 backdrop-blur-md">
-                  {project.badge[lang]}
-                </span>
-              )}
-
-              {/* Video indicator */}
-              {project.video && (
-                <span className="absolute top-3 right-3 flex items-center gap-1 rounded-full border border-white/15 bg-black/55 px-2 py-0.5 font-mono text-[10px] text-white backdrop-blur-md">
-                  <Film className="h-2.5 w-2.5 text-sky-400" />
-                  <span>{project.video.duration}</span>
-                </span>
-              )}
-
-              {/* Overlay Title & Category */}
-              <div className="absolute right-3.5 bottom-3 left-3.5">
-                <h3 className="line-clamp-1 text-sm font-semibold text-white transition-colors group-hover:text-sky-200">
-                  {project.title[lang]}
-                </h3>
-                <div className="mt-1 flex items-center justify-between text-[11px] text-slate-300/90">
-                  <span>{project.categoryLabel[lang]}</span>
-                  <span className="font-mono text-[10px] text-sky-300/90 opacity-0 transition-opacity group-hover:opacity-100">
-                    {lang === 'zh' ? '查看详情 →' : 'View →'}
+              <div className="flex flex-col justify-center lg:col-span-5">
+                <div className="flex items-center gap-2 font-mono text-[11px]">
+                  <span className={`font-medium ${accentText}`}>
+                    {leadProject.categoryLabel[lang]}
                   </span>
+                  {leadProject.badge && (
+                    <>
+                      <span className={isDark ? 'text-white/20' : 'text-zinc-300'}>·</span>
+                      <span className={accentText}>{leadProject.badge[lang]}</span>
+                    </>
+                  )}
+                </div>
+
+                <h2
+                  onClick={() => onSelectProject(leadProject.id)}
+                  className={`mt-2.5 cursor-pointer font-display text-xl font-semibold leading-snug tracking-tight transition-colors sm:text-2xl ${
+                    isDark
+                      ? 'text-[#f4f4f5] hover:text-[#9bc7b0]'
+                      : 'text-zinc-900 hover:text-[#356950]'
+                  }`}
+                >
+                  {leadProject.title[lang]}
+                </h2>
+
+                <p
+                  className={`mt-2.5 text-xs leading-[1.65] sm:text-sm ${
+                    isDark ? 'text-[#a1a1aa]' : 'text-zinc-600'
+                  }`}
+                >
+                  {leadProject.subtitle[lang]}
+                </p>
+
+                <div
+                  className={`mt-5 grid grid-cols-3 divide-x border-y py-3 ${borderLine} ${divideLine}`}
+                >
+                  {leadProject.metrics.map((m, idx) => (
+                    <div key={m.value} className={idx === 0 ? 'pr-3' : 'px-3'}>
+                      <div
+                        className={`font-mono text-sm font-semibold ${
+                          isDark ? 'text-[#f4f4f5]' : 'text-zinc-900'
+                        }`}
+                      >
+                        {m.value}
+                      </div>
+                      <div className="mt-0.5 line-clamp-1 text-[10px] text-[#71717a]">
+                        {m.label[lang]}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mt-5">
+                  <button
+                    type="button"
+                    onClick={() => onSelectProject(leadProject.id)}
+                    className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-all duration-150 active:scale-[0.98] ${primaryBtn}`}
+                  >
+                    <span>{lang === 'zh' ? '查看案例详情' : 'Explore Case Study'}</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </button>
                 </div>
               </div>
+            </article>
+          )}
+
+          {/* Balanced 2-Column Landscape Product Grid */}
+          {gridProducts.length > 0 && (
+            <div className="grid grid-cols-1 gap-6 pt-5 sm:grid-cols-2">
+              {gridProducts.map((project, idx) => (
+                <button
+                  key={project.id}
+                  type="button"
+                  onClick={() => onSelectProject(project.id)}
+                  style={{ animationDelay: `${idx * 50}ms` }}
+                  className="editorial-reveal group flex flex-col text-left"
+                >
+                  <div
+                    className={`relative aspect-[16/10] w-full overflow-hidden rounded-xl border transition-colors duration-200 ${
+                      isDark
+                        ? 'border-white/[0.08] bg-[#0b0c0e] group-hover:border-[#7db096]/45'
+                        : 'border-zinc-900/[0.09] bg-[#efece6] group-hover:border-[#3e785d]/45'
+                    }`}
+                  >
+                    <img
+                      src={project.cover}
+                      alt={project.title[lang]}
+                      loading="lazy"
+                      draggable={false}
+                      onContextMenu={(e) => e.preventDefault()}
+                      className={`media-protected h-full w-full transition-transform duration-500 group-hover:scale-[1.03] ${
+                        project.coverFit === 'contain' ? 'object-contain p-3.5' : 'object-cover'
+                      }`}
+                    />
+                  </div>
+
+                  <div className="mt-3.5 flex flex-1 flex-col">
+                    <div className={`flex items-center gap-1.5 font-mono text-[11px] ${accentText}`}>
+                      <span>{project.categoryLabel[lang]}</span>
+                      {project.badge && (
+                        <>
+                          <span className={isDark ? 'text-white/20' : 'text-zinc-300'}>·</span>
+                          <span>{project.badge[lang]}</span>
+                        </>
+                      )}
+                    </div>
+
+                    <h3
+                      className={`mt-1.5 font-display text-base font-semibold tracking-tight transition-colors ${
+                        isDark
+                          ? 'text-[#f4f4f5] group-hover:text-[#9bc7b0]'
+                          : 'text-zinc-900 group-hover:text-[#356950]'
+                      }`}
+                    >
+                      {project.title[lang]}
+                    </h3>
+
+                    <p
+                      className={`mt-1 line-clamp-2 text-xs leading-relaxed ${
+                        isDark ? 'text-[#a1a1aa]' : 'text-zinc-600'
+                      }`}
+                    >
+                      {project.subtitle[lang]}
+                    </p>
+
+                    <div
+                      className={`mt-2.5 inline-flex items-center gap-1 font-mono text-[11px] font-medium transition-colors ${
+                        isDark
+                          ? 'text-[#d4d4d8] group-hover:text-[#88b89f]'
+                          : 'text-zinc-700 group-hover:text-[#356950]'
+                      }`}
+                    >
+                      <span>{lang === 'zh' ? '查看详情' : 'View Case Study'}</span>
+                      <ArrowUpRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </div>
+                  </div>
+                </button>
+              ))}
             </div>
-          </button>
-        ))}
-      </div>
+          )}
+        </div>
+      )}
+
+      {/* Unified 9:16 Vertical AIGC Video Reels Section (Hover Muted Auto-Preview) */}
+      {videoProjects.length > 0 && (
+        <div className="pt-6">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <span className="font-mono text-[11px] font-medium tracking-wider uppercase text-[#71717a]">
+              {lang === 'zh' ? 'AIGC 视频 · 9:16 竖屏成片' : 'AIGC Video · 9:16 Vertical Reels'}
+            </span>
+            <span className="font-mono text-[11px] text-[#71717a]">
+              {lang === 'zh' ? '鼠标悬停静音预览' : 'Hover for muted preview'}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-2 gap-5 sm:grid-cols-3">
+            {videoProjects.map((project, idx) => (
+              <VideoReelCard
+                key={project.id}
+                project={project}
+                isDark={isDark}
+                lang={lang}
+                delayMs={idx * 55}
+                onSelect={() => onSelectProject(project.id)}
+              />
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   )
 }

@@ -1,19 +1,12 @@
 import {
-  Award,
+  ArrowUpRight,
   Check,
-  Code2,
   Copy,
-  Cpu,
-  ExternalLink,
   FileText,
   Github,
-  GraduationCap,
-  Layers,
   LayoutGrid,
   Mail,
   MapPin,
-  Sparkles,
-  Video,
 } from 'lucide-react'
 import { useState } from 'react'
 import { CANVAS_ITEMS, OS_PROFILE, SKILL_MATRIX } from '../../data/osData'
@@ -24,13 +17,6 @@ interface AboutAppProps {
   lang: Lang
   onOpenCanvas: () => void
   onOpenPdf: () => void
-}
-
-const ICON_MAP = {
-  cpu: Cpu,
-  code: Code2,
-  video: Video,
-  layers: Layers,
 }
 
 export function AboutApp({ theme, lang, onOpenCanvas, onOpenPdf }: AboutAppProps) {
@@ -48,214 +34,202 @@ export function AboutApp({ theme, lang, onOpenCanvas, onOpenPdf }: AboutAppProps
   }
 
   const previewImages = CANVAS_ITEMS.filter((c) => c.kind === 'image' && c.src).slice(0, 6)
+  const borderLine = isDark ? 'border-white/[0.08]' : 'border-zinc-900/[0.09]'
+  const accentText = isDark ? 'text-[#7db096]' : 'text-[#356950]'
+  const primaryBtn = isDark
+    ? 'bg-[#88b89f] text-[#0b0c0e] hover:bg-[#9bc7b0]'
+    : 'bg-[#3e785d] text-white hover:bg-[#33664e]'
 
   return (
-    <div className="space-y-6 p-5 sm:p-7">
-      {/* Profile Hero Header */}
-      <div
-        className={`flex flex-col gap-5 rounded-2xl border p-5 sm:flex-row sm:items-center ${
-          isDark
-            ? 'border-white/10 bg-white/[0.03]'
-            : 'border-slate-900/10 bg-slate-50/90'
-        }`}
-      >
-        <div className="relative aspect-[295/413] w-24 shrink-0 overflow-hidden rounded-2xl border border-sky-400/35 bg-white shadow-lg sm:w-28">
-          <img
-            src={OS_PROFILE.avatar}
-            alt={OS_PROFILE.name[lang]}
-            draggable={false}
-            onContextMenu={(e) => e.preventDefault()}
-            className="media-protected h-full w-full object-contain"
-          />
+    <div className="editorial-reveal mx-auto max-w-4xl px-5 py-6 sm:px-8 sm:py-7">
+      {/* Studio Dossier Header */}
+      <div className={`flex flex-col gap-6 border-b pb-7 sm:flex-row sm:items-start sm:gap-8 ${borderLine}`}>
+        {/* Curated Gallery-Matted Portrait Frame */}
+        <div
+          className={`w-36 shrink-0 rounded-2xl border p-2 sm:w-40 ${
+            isDark
+              ? 'border-white/[0.09] bg-[#171a1f]'
+              : 'border-zinc-900/[0.09] bg-[#efece6]'
+          }`}
+        >
+          <div className="relative aspect-[295/380] overflow-hidden rounded-xl bg-[#f3f1eb]">
+            <img
+              src={OS_PROFILE.avatar}
+              alt={OS_PROFILE.name[lang]}
+              draggable={false}
+              onContextMenu={(e) => e.preventDefault()}
+              className="media-protected h-full w-full object-cover object-top"
+            />
+          </div>
         </div>
 
-        <div className="min-w-0 flex-1">
+        {/* Editorial Identity & Utility Actions */}
+        <div className="min-w-0 flex-1 pt-0.5">
           <div className="flex flex-wrap items-baseline gap-2.5">
-            <h2 className={`font-display text-2xl font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>
+            <h2
+              className={`font-display text-2xl font-semibold tracking-tight sm:text-3xl ${
+                isDark ? 'text-[#f4f4f5]' : 'text-zinc-900'
+              }`}
+            >
               {OS_PROFILE.name[lang]}
             </h2>
-            <span className="font-mono text-sm text-sky-400">· {OS_PROFILE.handle}</span>
           </div>
 
-          <div
-            className={`mt-1 font-mono text-[11px] font-semibold tracking-wider ${
-              isDark ? 'text-sky-300/90' : 'text-blue-600'
-            }`}
-          >
+          <div className={`mt-1.5 text-xs font-medium tracking-wide sm:text-sm ${accentText}`}>
             {OS_PROFILE.role[lang]}
           </div>
 
           <p
-            className={`mt-2.5 text-xs leading-relaxed sm:text-sm ${
-              isDark ? 'text-slate-300' : 'text-slate-700'
+            className={`mt-3.5 max-w-[62ch] text-xs leading-[1.7] sm:text-sm ${
+              isDark ? 'text-[#a1a1aa]' : 'text-zinc-600'
             }`}
           >
             {OS_PROFILE.bio[lang]}
           </p>
 
-          <div className="mt-3.5 flex flex-wrap items-center gap-2 text-xs">
-            <span
-              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 ${
-                isDark
-                  ? 'border-white/10 bg-white/[0.04] text-slate-300'
-                  : 'border-slate-900/10 bg-white text-slate-700'
-              }`}
-            >
-              <MapPin className="h-3 w-3 text-sky-400" />
-              {OS_PROFILE.location[lang]}
+          {/* Clean Inline Metadata Row */}
+          <div
+            className={`mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs ${
+              isDark ? 'text-[#a1a1aa]' : 'text-zinc-600'
+            }`}
+          >
+            <span className="inline-flex items-center gap-1.5">
+              <MapPin className="h-3.5 w-3.5 text-[#71717a]" />
+              <span>{OS_PROFILE.location[lang]}</span>
             </span>
 
             <button
               type="button"
               onClick={handleCopyEmail}
-              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 transition ${
-                isDark
-                  ? 'border-white/10 bg-white/[0.04] text-slate-200 hover:border-sky-400/50'
-                  : 'border-slate-900/10 bg-white text-slate-700 hover:border-blue-500/50'
+              className={`inline-flex items-center gap-1.5 font-mono transition-colors ${
+                isDark ? 'hover:text-[#f4f4f5]' : 'hover:text-zinc-950'
               }`}
             >
               {copied ? (
-                <Check className="h-3 w-3 text-emerald-400" />
+                <Check className={`h-3.5 w-3.5 ${accentText}`} />
               ) : (
-                <Mail className="h-3 w-3 text-sky-400" />
+                <Mail className="h-3.5 w-3.5 text-[#71717a]" />
               )}
-              <span className="font-mono">{OS_PROFILE.email}</span>
-              <Copy className="h-2.5 w-2.5 text-slate-400" />
+              <span>{OS_PROFILE.email}</span>
+              <Copy className="h-3 w-3 opacity-60" />
             </button>
 
             <a
               href={OS_PROFILE.github}
               target="_blank"
               rel="noreferrer"
-              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 transition ${
-                isDark
-                  ? 'border-white/10 bg-white/[0.04] text-slate-200 hover:border-sky-400/50'
-                  : 'border-slate-900/10 bg-white text-slate-700 hover:border-blue-500/50'
+              className={`inline-flex items-center gap-1.5 font-mono transition-colors ${
+                isDark ? 'hover:text-[#f4f4f5]' : 'hover:text-zinc-950'
               }`}
             >
-              <Github className="h-3 w-3" />
-              <span className="font-mono">Mooo70</span>
-              <ExternalLink className="h-2.5 w-2.5 text-slate-400" />
+              <Github className="h-3.5 w-3.5 text-[#71717a]" />
+              <span>Mooo70</span>
+              <ArrowUpRight className="h-3 w-3 opacity-60" />
             </a>
+          </div>
 
+          {/* Single Primary CTA */}
+          <div className="mt-5">
             <button
               type="button"
               onClick={onOpenPdf}
-              className="inline-flex items-center gap-1.5 rounded-full bg-blue-600 px-3 py-1 font-medium text-white transition hover:bg-blue-500"
+              className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-all duration-150 active:scale-[0.98] ${primaryBtn}`}
             >
-              <FileText className="h-3 w-3" />
-              <span>{lang === 'zh' ? '预览 PDF 作品集' : 'Preview PDF Portfolio'}</span>
+              <FileText className="h-3.5 w-3.5" />
+              <span>{lang === 'zh' ? '预览 PDF 作品集' : 'Preview Portfolio PDF'}</span>
             </button>
           </div>
         </div>
       </div>
 
-      {/* Education */}
-      <div>
-        <h3
-          className={`mb-3 flex items-center gap-2 text-sm font-semibold ${
-            isDark ? 'text-white' : 'text-slate-900'
+      {/* Education & Availability Ledger */}
+      <div className={`grid grid-cols-1 gap-4 border-b py-6 sm:grid-cols-[120px_1fr_auto] sm:gap-6 ${borderLine}`}>
+        <div
+          className={`text-[15px] font-medium sm:text-base ${
+            isDark ? 'text-[#f4f4f5]' : 'text-zinc-900'
           }`}
         >
-          <GraduationCap className="h-4 w-4 text-sky-400" />
-          <span>{lang === 'zh' ? '教育背景与到岗信息' : 'Education & Availability'}</span>
-        </h3>
-        {OS_PROFILE.education.map((edu) => (
-          <div
-            key={edu.period}
-            className={`rounded-2xl border p-4 ${
-              isDark
-                ? 'border-white/10 bg-white/[0.03]'
-                : 'border-slate-900/10 bg-white shadow-sm'
-            }`}
-          >
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <div className={`text-sm font-semibold ${isDark ? 'text-white' : 'text-slate-900'}`}>
-                {edu.school[lang]}
-              </div>
-              <span className="rounded-full bg-sky-400/12 px-2.5 py-0.5 font-mono text-[11px] text-sky-400">
-                {edu.period}
-              </span>
-            </div>
-            <div className={`mt-1 text-xs ${isDark ? 'text-sky-300/90' : 'text-blue-600'}`}>
-              {edu.degree[lang]}
-            </div>
-            <div className={`mt-2 flex items-start gap-1.5 text-xs ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
-              <Award className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-400" />
-              <span>{edu.honors[lang]}</span>
-            </div>
-            <div className="mt-2 font-mono text-[11px] text-slate-400">
-              {OS_PROFILE.availability[lang]}
-            </div>
-          </div>
-        ))}
-      </div>
+          {lang === 'zh' ? '教育背景' : 'Education'}
+        </div>
 
-      {/* Skills Matrix */}
-      <div>
-        <h3
-          className={`mb-3 flex items-center gap-2 text-sm font-semibold ${
-            isDark ? 'text-white' : 'text-slate-900'
-          }`}
-        >
-          <Sparkles className="h-4 w-4 text-sky-400" />
-          <span>{lang === 'zh' ? '技能图谱' : 'Skill Matrix'}</span>
-        </h3>
-        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-          {SKILL_MATRIX.map((group) => {
-            const Icon = ICON_MAP[group.icon]
-            return (
+        <div className="space-y-3">
+          {OS_PROFILE.education.map((edu) => (
+            <div key={edu.period}>
               <div
-                key={group.category.en}
-                className={`rounded-2xl border p-4 ${
-                  isDark
-                    ? 'border-white/10 bg-white/[0.03]'
-                    : 'border-slate-900/10 bg-white shadow-sm'
+                className={`text-[15px] font-medium sm:text-base ${isDark ? 'text-[#f4f4f5]' : 'text-zinc-900'}`}
+              >
+                {edu.school[lang]} — {edu.degree[lang]}
+              </div>
+              <div
+                className={`mt-1.5 font-mono text-[13px] leading-relaxed ${
+                  isDark ? 'text-[#a1a1aa]' : 'text-zinc-600'
                 }`}
               >
-                <div className="mb-2.5 flex items-center gap-2">
-                  <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-500/15 text-sky-400">
-                    <Icon className="h-4 w-4" />
-                  </span>
-                  <span className={`text-xs font-semibold ${isDark ? 'text-white' : 'text-slate-900'}`}>
-                    {group.category[lang]}
-                  </span>
-                </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {group.skills.map((s) => (
-                    <span
-                      key={s}
-                      className={`rounded-md border px-2 py-0.5 text-[11px] ${
-                        isDark
-                          ? 'border-white/[0.08] bg-white/[0.04] text-slate-300'
-                          : 'border-slate-900/[0.08] bg-slate-50 text-slate-700'
-                      }`}
-                    >
-                      {s}
-                    </span>
-                  ))}
-                </div>
+                {edu.honors[lang]}
               </div>
-            )
-          })}
+            </div>
+          ))}
+        </div>
+
+        <div className="flex flex-col gap-1.5 sm:text-right">
+          {OS_PROFILE.education[0] && (
+            <span className="font-mono text-[13px] text-[#8a8a93]">
+              {OS_PROFILE.education[0].period}
+            </span>
+          )}
+          <span className={`font-mono text-[13px] font-medium ${accentText}`}>
+            {OS_PROFILE.availability[lang]}
+          </span>
         </div>
       </div>
 
-      {/* Interests */}
-      <div>
-        <h3
-          className={`mb-2.5 text-sm font-semibold ${isDark ? 'text-white' : 'text-slate-900'}`}
-        >
-          {lang === 'zh' ? '个人兴趣与关注方向' : 'Interests & Focus'}
-        </h3>
+      {/* 2x2 Hairline-Separated Skill Matrix (Zero Nested Box Cards) */}
+      <div className={`border-b py-6 ${borderLine}`}>
+        <div className="grid grid-cols-1 gap-x-10 gap-y-6 sm:grid-cols-2">
+          {SKILL_MATRIX.map((group, idx) => (
+            <div
+              key={group.category.en}
+              className={idx >= 2 ? `border-t pt-5 ${borderLine}` : ''}
+            >
+              <h3
+                className={`text-sm font-semibold tracking-wide sm:text-[15px] ${
+                  isDark ? 'text-[#f4f4f5]' : 'text-zinc-900'
+                }`}
+              >
+                {group.category[lang]}
+              </h3>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {group.skills.map((s) => (
+                  <span
+                    key={s}
+                    className={`rounded-md border px-3 py-1.5 font-mono text-xs sm:text-[13px] ${
+                      isDark
+                        ? 'border-white/[0.08] bg-[#171a1f] text-[#d4d4d8]'
+                        : 'border-zinc-900/[0.09] bg-[#efece6]/80 text-zinc-800'
+                    }`}
+                  >
+                    {s}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Interests Inline Strip */}
+      <div className={`flex flex-wrap items-center gap-x-4 gap-y-2.5 border-b py-5 ${borderLine}`}>
+        <span className="font-mono text-[13px] font-medium tracking-wider uppercase text-[#8a8a93]">
+          {lang === 'zh' ? '关注方向' : 'Focus'}
+        </span>
         <div className="flex flex-wrap gap-2">
           {OS_PROFILE.interests.map((item) => (
             <span
               key={item.en}
-              className={`rounded-full border px-3 py-1 text-xs ${
+              className={`rounded-full border px-3 py-1 text-[13px] ${
                 isDark
-                  ? 'border-sky-400/20 bg-sky-400/[0.07] text-sky-200'
-                  : 'border-blue-500/20 bg-blue-50 text-blue-700'
+                  ? 'border-[#7db096]/25 bg-[#182620]/80 text-[#9ecab3]'
+                  : 'border-[#3e785d]/20 bg-[#e3efe8] text-[#2f634c]'
               }`}
             >
               {item[lang]}
@@ -264,81 +238,85 @@ export function AboutApp({ theme, lang, onOpenCanvas, onOpenPdf }: AboutAppProps
         </div>
       </div>
 
-      {/* Infinite Canvas Launcher Card (mirrors reference video's Certificate Canvas preview!) */}
-      <div>
-        <h3
-          className={`mb-3 flex items-center gap-2 text-sm font-semibold ${
-            isDark ? 'text-white' : 'text-slate-900'
-          }`}
-        >
-          <LayoutGrid className="h-4 w-4 text-sky-400" />
-          <span>{lang === 'zh' ? '荣誉与成果无限画布' : 'Achievements & Works Infinite Canvas'}</span>
-        </h3>
-
-        <button
-          type="button"
-          onClick={onOpenCanvas}
-          className={`group relative block w-full overflow-hidden rounded-2xl border p-4 text-left transition-all duration-300 hover:-translate-y-0.5 ${
-            isDark
-              ? 'border-white/12 bg-[#060B16] hover:border-sky-400/55 hover:shadow-[0_14px_40px_rgba(37,99,235,0.22)]'
-              : 'border-slate-900/12 bg-slate-100 hover:border-blue-500/50 hover:shadow-lg'
-          }`}
-        >
-          {previewImages.length > 0 ? (
-            <>
-              <div className="grid grid-cols-3 gap-2 opacity-85 transition-opacity duration-300 group-hover:opacity-100">
-                {previewImages.map((img) => (
-                  <div
-                    key={img.id}
-                    className="aspect-[16/10] overflow-hidden rounded-lg bg-slate-900"
-                  >
-                    <img
-                      src={img.src}
-                      alt={img.title[lang]}
-                      loading="lazy"
-                      draggable={false}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </div>
-                ))}
-              </div>
-
-              <div className="absolute inset-0 flex items-end justify-between bg-gradient-to-t from-[#030712]/90 via-[#030712]/20 to-transparent p-4">
-                <div>
-                  <div className="text-sm font-semibold text-white">
-                    {lang === 'zh'
-                      ? `探索全部 ${CANVAS_ITEMS.length} 项荣誉与视觉成果`
-                      : `Explore All ${CANVAS_ITEMS.length} Milestones & Visual Artifacts`}
-                  </div>
-                  <div className="mt-0.5 font-mono text-[11px] text-sky-300">
-                    {lang === 'zh'
-                      ? '点击打开独立无限画布窗口 · 支持自由拖拽平移、滚轮缩放与高清看图'
-                      : 'Click to open interactive pan & zoom spatial canvas'}
-                  </div>
+      {/* Spatial Artifacts Board Strip */}
+      <div className="pt-6">
+        {previewImages.length > 0 ? (
+          <button
+            type="button"
+            onClick={onOpenCanvas}
+            className={`group block w-full overflow-hidden rounded-xl border p-4 text-left transition-colors ${
+              isDark
+                ? 'border-white/[0.08] bg-[#171a1f]/70 hover:border-[#7db096]/45'
+                : 'border-zinc-900/[0.09] bg-[#efece6]/70 hover:border-[#3e785d]/45'
+            }`}
+          >
+            <div className="grid grid-cols-3 gap-2">
+              {previewImages.map((img) => (
+                <div
+                  key={img.id}
+                  className="aspect-[16/10] overflow-hidden rounded-lg bg-[#0b0c0e]"
+                >
+                  <img
+                    src={img.src}
+                    alt={img.title[lang]}
+                    loading="lazy"
+                    draggable={false}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
                 </div>
-                <span className="rounded-full bg-blue-600 px-3.5 py-1.5 text-xs font-medium text-white shadow-md transition group-hover:bg-blue-500">
-                  {lang === 'zh' ? '进入画布 →' : 'Open Canvas →'}
-                </span>
-              </div>
-            </>
-          ) : (
-            <div className="flex flex-wrap items-center justify-between gap-3 py-4">
+              ))}
+            </div>
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
               <div>
-                <div className={`text-sm font-semibold ${isDark ? 'text-white' : 'text-slate-900'}`}>
-                  {lang === 'zh' ? '成果与荣誉无限画布（已预留）' : 'Infinite Canvas (Reserved)'}
-                </div>
-                <div className="mt-1 font-mono text-[11px] text-sky-400">
+                <div className={`text-sm font-medium ${isDark ? 'text-[#f4f4f5]' : 'text-zinc-900'}`}>
                   {lang === 'zh'
-                    ? '画布引擎已就绪 · 后续随时填入证书与精选展板'
-                    : 'Spatial pan & zoom board ready · Add items anytime'}
+                    ? `探索全部 ${CANVAS_ITEMS.length} 项荣誉与视觉成果`
+                    : `Explore All ${CANVAS_ITEMS.length} Milestones & Visual Artifacts`}
+                </div>
+                <div className="mt-0.5 text-xs text-[#71717a]">
+                  {lang === 'zh'
+                    ? '独立无限画布窗口 · 支持自由拖拽平移、滚轮缩放与高清看图'
+                    : 'Interactive pan & zoom spatial canvas'}
                 </div>
               </div>
-              <span className="rounded-full bg-blue-600 px-3.5 py-1.5 text-xs font-medium text-white shadow-md transition group-hover:bg-blue-500">
-                {lang === 'zh' ? '查看画布 →' : 'Open Board →'}
+              <span
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                  isDark
+                    ? 'border-white/[0.12] bg-[#121417] text-[#f4f4f5] group-hover:border-[#7db096]/45 group-hover:text-[#88b89f]'
+                    : 'border-zinc-900/[0.12] bg-white text-zinc-800 group-hover:border-[#3e785d]/45 group-hover:text-[#356950]'
+                }`}
+              >
+                <LayoutGrid className={`h-3.5 w-3.5 ${accentText}`} />
+                <span>{lang === 'zh' ? '进入画布' : 'Open Spatial Canvas'}</span>
               </span>
             </div>
-          )}
-        </button>
+          </button>
+        ) : (
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <div className={`text-sm font-medium ${isDark ? 'text-[#f4f4f5]' : 'text-zinc-900'}`}>
+                {lang === 'zh' ? '成果与荣誉无限画布' : 'Spatial Artifacts Board'}
+              </div>
+              <p className="mt-0.5 text-xs text-[#71717a]">
+                {lang === 'zh'
+                  ? '可自由拖拽平移与缩放的画布空间，随时放入证书与精选视觉展板。'
+                  : 'Interactive pan-and-zoom board ready for certificates, storyboards, and studio artifacts.'}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={onOpenCanvas}
+              className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors active:scale-[0.98] ${
+                isDark
+                  ? 'border-white/[0.12] bg-white/[0.03] text-[#f4f4f5] hover:border-[#7db096]/45 hover:text-[#88b89f]'
+                  : 'border-zinc-900/[0.12] bg-white text-zinc-800 hover:border-[#3e785d]/45 hover:text-[#356950]'
+              }`}
+            >
+              <LayoutGrid className={`h-3.5 w-3.5 ${accentText}`} />
+              <span>{lang === 'zh' ? '打开无限画布' : 'Open Spatial Canvas'}</span>
+            </button>
+          </div>
+        )}
       </div>
     </div>
   )

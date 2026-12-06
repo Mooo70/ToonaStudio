@@ -15,7 +15,10 @@ function renderBoldText(text: string, isDark: boolean) {
   return parts.map((part, idx) => {
     if (part.startsWith('**') && part.endsWith('**')) {
       return (
-        <strong key={idx} className={isDark ? 'font-semibold text-white' : 'font-semibold text-slate-950'}>
+        <strong
+          key={idx}
+          className={isDark ? 'font-semibold text-[#f4f4f5]' : 'font-semibold text-zinc-950'}
+        >
           {part.slice(2, -2)}
         </strong>
       )
@@ -25,7 +28,9 @@ function renderBoldText(text: string, isDark: boolean) {
         <code
           key={idx}
           className={`rounded px-1.5 py-0.5 font-mono text-[11px] ${
-            isDark ? 'bg-sky-400/15 text-sky-300' : 'bg-blue-50 text-blue-700'
+            isDark
+              ? 'bg-[#182620] text-[#9ecab3]'
+              : 'bg-[#e3efe8] text-[#2f634c]'
           }`}
         >
           {part.slice(1, -1)}
@@ -107,62 +112,91 @@ export function AiAssistantApp({ theme, lang, onOpenWindow }: AiAssistantAppProp
       streamAnswer(
         q,
         lang === 'zh'
-          ? `关于「${q}」：我是孟赛的本地知识分身 Toona AI。\n\n你可以直接点击下方快捷标签了解他的 **350W+ 爆款复盘**、**开源产品（ark-cli / Toona App）**、**Vibe Coding 48 项自检工作流** 与 **实习到岗信息**，或直接打开作品集查看真实视频与界面实测。`
-          : `Regarding "${q}": I am Toona AI, Sai Meng's portfolio assistant.\n\nTry the quick chips below to explore his **3.5M+ viral case**, **open-source tools (ark-cli / Toona)**, **Vibe Coding workflow**, or **internship availability**.`,
+          ? `关于「${q}」：我是孟赛的本地知识分身 Toona AI。\n\n你可以直接点击下方快捷标签了解他的 **400W+ 爆款复盘**、**开源产品（ark-cli / Toona App）**、**Vibe Coding 48 项自检工作流** 与 **实习到岗信息**，或直接打开作品集查看真实视频与界面实测。`
+          : `Regarding "${q}": I am Toona AI, Sai Meng's portfolio assistant.\n\nTry the quick topics below to explore his **4M+ viral case**, **open-source tools (ark-cli / Toona)**, **Vibe Coding workflow**, or **internship availability**.`,
         'portfolio',
         lang === 'zh' ? '去看看作品集' : 'Open Portfolio',
       )
     }
   }
 
+  const borderLine = isDark ? 'border-white/[0.08]' : 'border-zinc-900/[0.09]'
+  const accentText = isDark ? 'text-[#7db096]' : 'text-[#356950]'
+  const primaryBtn = isDark
+    ? 'bg-[#88b89f] text-[#0b0c0e] hover:bg-[#9bc7b0]'
+    : 'bg-[#3e785d] text-white hover:bg-[#33664e]'
+
   return (
-    <div className="flex h-full min-h-[460px] flex-col items-center justify-between px-5 py-7 sm:px-8">
-      {/* Top Glowing Core Orb */}
-      <div className="flex flex-col items-center">
-        <div className="relative flex h-16 w-16 items-center justify-center">
-          <div className="absolute inset-0 animate-pulse rounded-full bg-blue-500/30 blur-xl" />
+    <div className="mx-auto flex h-full min-h-[460px] max-w-2xl flex-col justify-between px-5 py-6 sm:px-8 sm:py-7">
+      {/* Calm Studio Command Header (Zero Pulsing Neon Orb) */}
+      <div className={`flex items-center justify-between border-b pb-4 ${borderLine}`}>
+        <div className="flex items-center gap-3">
           <div
-            className={`relative flex h-14 w-14 items-center justify-center rounded-full border ${
+            className={`flex h-9 w-9 items-center justify-center rounded-xl border ${
               isDark
-                ? 'border-sky-400/40 bg-gradient-to-br from-blue-600/35 via-sky-500/20 to-cyan-400/10 text-sky-300 shadow-[0_0_30px_rgba(56,189,248,0.3)]'
-                : 'border-blue-500/30 bg-gradient-to-br from-blue-500 to-cyan-500 text-white shadow-lg'
+                ? 'border-[#7db096]/25 bg-[#182620] text-[#88b89f]'
+                : 'border-[#3e785d]/20 bg-[#e3efe8] text-[#2f634c]'
             }`}
           >
-            <Sparkles className="h-6 w-6" />
+            <Sparkles className="h-4 w-4" />
+          </div>
+          <div>
+            <h2
+              className={`font-display text-sm font-semibold ${
+                isDark ? 'text-[#f4f4f5]' : 'text-zinc-900'
+              }`}
+            >
+              Toona AI
+            </h2>
+            <p className="font-mono text-[11px] text-[#71717a]">
+              {lang === 'zh' ? '孟赛本地作品集知识分身' : "Sai Meng's Local Portfolio Assistant"}
+            </p>
           </div>
         </div>
+        <span className="font-mono text-[10px] text-[#71717a]">
+          {AI_PRESETS.length} {lang === 'zh' ? '个预设主题' : 'Topics'}
+        </span>
       </div>
 
-      {/* Answer Display Box */}
-      <div className="my-5 w-full max-w-2xl flex-1 flex items-center justify-center">
+      {/* Answer Display Area */}
+      <div className="my-6 flex flex-1 items-center justify-center">
         {!activeAnswer ? (
           <div className="w-full py-6 text-center">
-            <p className={`text-sm font-medium ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
+            <p
+              className={`font-display text-base font-medium ${
+                isDark ? 'text-[#e4e4e7]' : 'text-zinc-800'
+              }`}
+            >
+              {lang === 'zh' ? '你想了解孟赛哪方面的实践？' : 'What would you like to know about Sai Meng?'}
+            </p>
+            <p className="mt-1.5 text-xs text-[#71717a]">
               {lang === 'zh'
-                ? '点击下方快捷问题，或直接输入你想了解的内容，与 Toona AI 对话…'
-                : 'Pick a quick topic below or ask anything about Sai Meng’s work…'}
+                ? '选择下方快捷主题，或直接输入关键词开始对话。'
+                : 'Pick a quick topic below or ask a question directly.'}
             </p>
           </div>
         ) : (
           <div
-            className={`w-full rounded-2xl border p-5 text-left ${
+            className={`editorial-reveal w-full rounded-xl border p-5 text-left ${
               isDark
-                ? 'border-sky-400/25 bg-[#091224]/90 text-slate-200'
-                : 'border-blue-500/25 bg-white text-slate-700 shadow-sm'
+                ? 'border-white/[0.09] bg-[#171a1f]/90 text-[#d4d4d8]'
+                : 'border-zinc-900/[0.09] bg-[#f7f6f2] text-zinc-700'
             }`}
           >
-            <div className="mb-2.5 flex items-center justify-between gap-2 border-b border-white/[0.07] pb-2">
-              <span className="font-mono text-[11px] text-sky-400">Q: {activeAnswer.question}</span>
+            <div className={`mb-3 flex items-center justify-between gap-2 border-b pb-2.5 ${borderLine}`}>
+              <span className={`font-mono text-[11px] font-medium ${accentText}`}>
+                Q: {activeAnswer.question}
+              </span>
             </div>
-            <div className="whitespace-pre-line text-xs leading-relaxed sm:text-sm">
+            <div className="whitespace-pre-line text-xs leading-[1.75] sm:text-sm">
               {renderBoldText(displayed, isDark)}
             </div>
             {activeAnswer.actionWindow && displayed === activeAnswer.fullText && (
-              <div className="mt-4 pt-2">
+              <div className="mt-4 pt-1">
                 <button
                   type="button"
                   onClick={() => onOpenWindow(activeAnswer.actionWindow!)}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-blue-600 px-3.5 py-1.5 text-xs font-medium text-white transition hover:bg-blue-500"
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors active:scale-[0.98] ${primaryBtn}`}
                 >
                   <span>{activeAnswer.actionLabel}</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -173,18 +207,18 @@ export function AiAssistantApp({ theme, lang, onOpenWindow }: AiAssistantAppProp
         )}
       </div>
 
-      {/* Bottom Chips + Input */}
-      <div className="w-full max-w-2xl space-y-3">
-        <div className="flex flex-wrap justify-center gap-2">
+      {/* Bottom Chips + Command Input */}
+      <div className="space-y-3.5">
+        <div className="flex flex-wrap justify-center gap-1.5">
           {AI_PRESETS.map((preset) => (
             <button
               key={preset.id}
               type="button"
               onClick={() => handlePresetClick(preset)}
-              className={`rounded-full border px-3 py-1 text-xs font-medium transition ${
+              className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors active:scale-[0.97] ${
                 isDark
-                  ? 'border-white/12 bg-white/[0.05] text-slate-200 hover:border-sky-400/50 hover:bg-sky-500/15 hover:text-white'
-                  : 'border-slate-900/12 bg-white text-slate-700 hover:border-blue-500/50 hover:bg-blue-50 hover:text-blue-700'
+                  ? 'border-white/[0.09] bg-[#171a1f] text-[#d4d4d8] hover:border-[#7db096]/45 hover:bg-[#182620] hover:text-[#9ecab3]'
+                  : 'border-zinc-900/[0.09] bg-white text-zinc-700 hover:border-[#3e785d]/45 hover:bg-[#e3efe8] hover:text-[#2f634c]'
               }`}
             >
               {preset.chip[lang]}
@@ -199,18 +233,18 @@ export function AiAssistantApp({ theme, lang, onOpenWindow }: AiAssistantAppProp
             onChange={(e) => setInput(e.target.value)}
             placeholder={
               lang === 'zh'
-                ? '输入你想问的，例如：350W爆款怎么做的？ark-cli有哪些亮点？'
-                : 'Ask about 3.5M+ viral reel, ark-cli, Toona App, or availability...'
+                ? '输入你想问的，例如：400W爆款怎么做的？ark-cli有哪些亮点？'
+                : 'Ask about 4M+ viral reel, ark-cli, Toona App, or availability...'
             }
-            className={`w-full rounded-full border py-3 pr-12 pl-4 text-xs outline-none transition sm:text-sm ${
+            className={`w-full rounded-full border py-3 pr-12 pl-4 text-xs outline-none transition-colors sm:text-sm ${
               isDark
-                ? 'border-white/14 bg-white/[0.06] text-white placeholder:text-slate-500 focus:border-sky-400/60 focus:bg-white/[0.09]'
-                : 'border-slate-900/15 bg-white text-slate-900 placeholder:text-slate-400 focus:border-blue-500'
+                ? 'border-white/[0.11] bg-[#171a1f] text-[#f4f4f5] placeholder:text-[#71717a] focus:border-[#7db096]/60'
+                : 'border-zinc-900/[0.12] bg-white text-zinc-900 placeholder:text-zinc-400 focus:border-[#3e785d]/60'
             }`}
           />
           <button
             type="submit"
-            className="absolute right-1.5 flex h-8 w-8 items-center justify-center rounded-full bg-blue-600 text-white transition hover:bg-blue-500"
+            className={`absolute right-1.5 flex h-8 w-8 items-center justify-center rounded-full transition-colors active:scale-95 ${primaryBtn}`}
             aria-label="Send"
           >
             <Send className="h-3.5 w-3.5" />

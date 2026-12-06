@@ -25,6 +25,24 @@ export interface ProjectAchievement {
   detail: BiText
 }
 
+export interface ProjectShowcaseBlock {
+  eyebrow: BiText
+  title: BiText
+  description: BiText
+  bullets?: BiText[]
+  layout?: 'split' | 'wide' | 'dual-portrait' | 'portrait-split'
+  images: ProjectGalleryItem[]
+}
+
+export interface ProjectVideoEpisode {
+  id: string
+  title: BiText
+  duration: string
+  src: string
+  poster: string
+  caption: BiText
+}
+
 export interface PortfolioProject {
   id: string
   title: BiText
@@ -34,12 +52,15 @@ export interface PortfolioProject {
   period: string
   role: BiText
   cover: string
+  detailCover?: string
   coverFit?: 'cover' | 'contain'
+  detailCoverFit?: 'cover' | 'contain'
   badge?: BiText
   tags: string[]
   metrics: ProjectMetric[]
   background: BiText
   achievements: ProjectAchievement[]
+  showcase?: ProjectShowcaseBlock[]
   video?: {
     src: string
     poster: string
@@ -47,6 +68,7 @@ export interface PortfolioProject {
     duration: string
     caption: BiText
   }
+  videoEpisodes?: ProjectVideoEpisode[]
   gallery?: ProjectGalleryItem[]
   pdfDoc?: {
     src: string

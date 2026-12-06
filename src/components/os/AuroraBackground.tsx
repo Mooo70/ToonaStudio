@@ -1,6 +1,6 @@
 import { OS_PROFILE } from '../../data/osData'
 import type { Lang, ThemeMode } from '../../types'
-import LiquidEther from './LiquidEther'
+import LightRays from './LightRays'
 
 interface AuroraBackgroundProps {
   theme: ThemeMode
@@ -13,44 +13,53 @@ export function AuroraBackground({ theme }: AuroraBackgroundProps) {
   return (
     <div
       className={`pointer-events-none fixed inset-0 overflow-hidden transition-colors duration-500 ${
-        isDark ? 'bg-[#030712]' : 'bg-[#EEF4FF]'
+        isDark ? 'bg-[#0b0c0e]' : 'bg-[#f7f6f2]'
       }`}
     >
-      {/* Official React Bits Liquid Ether WebGL2 Interactive Background */}
+      {/* React Bits Light Rays WebGL2 Interactive Background */}
       <div className="absolute inset-0">
-        <LiquidEther
-          colors={isDark ? ['#2563EB', '#38BDF8', '#8B5CF6'] : ['#3B82F6', '#0EA5E9', '#818CF8']}
-          backgroundColor={isDark ? '#030712' : '#EEF4FF'}
-          lightMode={!isDark}
-          intensity={isDark ? 1.15 : 0.95}
-          mouseForce={24}
-          cursorSize={110}
-          persistence={0.97}
-          viscosity={0.22}
-          clickBurst
-          autoDemo
-          autoSpeed={0.45}
-          autoIntensity={2.0}
-          autoResumeDelay={2500}
+        <LightRays
+          raysOrigin="top-center"
+          raysColor="#75cc3f"
+          raysSpeed={1}
+          lightSpread={0.5}
+          rayLength={3}
+          rayDensity={1}
+          tilt={0}
+          raySharpness={0.35}
+          glow={0.6}
+          haze={0.25}
+          atmosphere={1}
+          intensity={1}
+          fadeDistance={1}
+          saturation={1}
+          mouseInfluence={0.1}
+          noiseAmount={0}
+          distortion={0}
+          pulsating={false}
+          followMouse
+          cursorShadow
+          clickPulse
           intro
+          lightMode={!isDark}
         />
       </div>
 
-      {/* Ultra-subtle spatial grid */}
+      {/* Ultra-subtle architectural grid */}
       <div
         className={`absolute inset-0 ${
-          isDark ? 'spatial-grid-dark opacity-45' : 'spatial-grid-light opacity-50'
+          isDark ? 'spatial-grid-dark opacity-70' : 'spatial-grid-light opacity-65'
         }`}
       />
 
-      {/* Subtle film grain noise texture */}
-      <div className={`noise-overlay absolute inset-0 ${isDark ? 'opacity-[0.035]' : 'opacity-[0.02]'}`} />
+      {/* Subtle static film grain noise texture */}
+      <div className={`noise-overlay absolute inset-0 ${isDark ? 'opacity-[0.03]' : 'opacity-[0.018]'}`} />
 
-      {/* Top-right brand watermark */}
-      <div className="absolute top-14 right-7 hidden select-none text-right md:block">
+      {/* Quiet top-right studio watermark */}
+      <div className="absolute top-13 right-7 hidden select-none text-right md:block">
         <div
-          className={`font-display text-xl font-semibold tracking-[0.22em] ${
-            isDark ? 'text-white/90' : 'text-slate-800/90'
+          className={`font-display text-sm font-medium tracking-[0.26em] uppercase ${
+            isDark ? 'text-white/22' : 'text-zinc-900/20'
           }`}
         >
           {OS_PROFILE.watermark}
