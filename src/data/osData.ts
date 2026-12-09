@@ -508,8 +508,8 @@ export const PROJECTS: PortfolioProject[] = [
   {
     id: 'meowlogy',
     title: {
-      zh: 'Meowlogy · 三奶猫原创短视频矩阵（6 集精选）',
-      en: 'Meowlogy — Original 3-Cat Short Series (6 Clips)',
+      zh: 'Meowlogy · 三奶猫原创短视频矩阵（9 集精选）',
+      en: 'Meowlogy — Original 3-Cat Short Series (9 Clips)',
     },
     subtitle: {
       zh: '100% 原创三奶猫 IP 矩阵 · 海内外三平台自运营 · 内置 6 条工业化出片铁律',
@@ -520,10 +520,10 @@ export const PROJECTS: PortfolioProject[] = [
     period: '2026.11 – 至今',
     role: { zh: '原创 IP 发起人 · 角色资产 / 剧本 / 视频全案', en: 'IP Creator · Character Assets, Scripts & Gen' },
     cover: './media/posters/meow-cowboy.webp',
-    badge: { zh: '6 集精选 · 原创IP', en: '6 Clips · Original IP' },
+    badge: { zh: '9 集精选 · 原创IP', en: '9 Clips · Original IP' },
     tags: ['100% 原创IP', '三视图双形态资产', 'Seedance 2.5', '26mm 手机实拍', '三平台矩阵'],
     metrics: [
-      { value: '6 条精选', label: { zh: '详情页可一键切换连看', en: 'Switchable Episodes' } },
+      { value: '9 条精选', label: { zh: '详情页可一键切换连看', en: 'Switchable Episodes' } },
       { value: '3 只原创猫', label: { zh: '小花 / 小白 / 小狸双形态', en: 'Dual-Form Cast' } },
       { value: '6 条铁律', label: { zh: '沉淀为 Agent 生产规范', en: 'Codified Rules' } },
     ],
@@ -535,8 +535,8 @@ export const PROJECTS: PortfolioProject[] = [
       {
         title: { zh: '双形态原创角色资产库：跨剧集零串脸', en: 'Dual-Form Original Character Asset Library' },
         detail: {
-          zh: '为小花、小白、小狸分别建立「两头身直立拟人」与「四足自然幼猫」两套高清三视图资产，并在多猫同框分镜中做强身份特征与站位绑定，确保 6 条不同题材成片里角色辨识度高度一致。',
-          en: 'Built dual turnaround sheets (upright 2-head-tall & natural 4-legged) for all three cats with strict multi-cat identity binding, maintaining unmistakable continuity across all 6 episodes.',
+          zh: '为小花、小白、小狸分别建立「两头身直立拟人」与「四足自然幼猫」两套高清三视图资产，并在多猫同框分镜中做强身份特征与站位绑定，确保 9 条不同题材成片里角色辨识度高度一致。',
+          en: 'Built dual turnaround sheets (upright 2-head-tall & natural 4-legged) for all three cats with strict multi-cat identity binding, maintaining unmistakable continuity across all 9 episodes.',
         },
       },
       {
@@ -610,14 +610,38 @@ export const PROJECTS: PortfolioProject[] = [
         poster: './media/posters/meow-banana.webp',
         caption: { zh: 'EP.06 手剥香蕉惊现打哈欠小奶猫', en: 'EP.06 Peeling a Banana to Reveal a Yawning Kitten' },
       },
+      {
+        id: 'meow-unplug',
+        title: { zh: '合力拔充电线', en: 'Charger Tug-of-War' },
+        duration: '00:10',
+        src: './media/videos/meow-unplug.mp4',
+        poster: './media/posters/meow-unplug.webp',
+        caption: { zh: 'EP.07 深夜床头柜三奶猫合力拔手机充电线', en: 'EP.07 Three Kittens Playing Tug-of-War with a Phone Charger' },
+      },
+      {
+        id: 'meow-ricecooker',
+        title: { zh: '电饭煲炖三猫', en: 'Rice Cooker Spa' },
+        duration: '00:10',
+        src: './media/videos/meow-ricecooker.mp4',
+        poster: './media/posters/meow-ricecooker.webp',
+        caption: { zh: 'EP.08 打开电饭煲惊现三只小奶猫泡排骨玉米汤', en: 'EP.08 Opening the Rice Cooker to Find 3 Kittens Soaking in Soup' },
+      },
+      {
+        id: 'meow-piano',
+        title: { zh: '钢琴里藏三猫', en: 'Piano Hammer Cats' },
+        duration: '00:11',
+        src: './media/videos/meow-piano.mp4',
+        poster: './media/posters/meow-piano.webp',
+        caption: { zh: 'EP.09 掀开钢琴盖抓包三只小奶猫躺在琴槌上', en: 'EP.09 Lifting the Piano Lid to Catch 3 Kittens on the Hammers' },
+      },
     ],
     gallery: [],
   },
   {
     id: 'nemovideo-reels',
     title: {
-      zh: 'NemoVideo · @meowgic.vibe 海外 Reels 实战（5 集精选）',
-      en: 'NemoVideo — @meowgic.vibe Global Reels Ops (5 Clips)',
+      zh: 'NemoVideo · @meowgic.vibe 海外 Reels 实战（9 集精选）',
+      en: 'NemoVideo — @meowgic.vibe Global Reels Ops (9 Clips)',
     },
     subtitle: {
       zh: '情侣双猫 Milo & Luna 角色定角 · 海外 IG Reels 模板落地 · 自建一键打包提效 Skill',
@@ -628,23 +652,23 @@ export const PROJECTS: PortfolioProject[] = [
     period: '2026.11 – 至今',
     role: { zh: '海外内容生产与增长协作 · 角色资产 / Reels 制作 / Skill 提效', en: 'Global Content Ops · Cast Assets, Reels & Automation' },
     cover: './media/posters/nemo-wire-shock.webp',
-    badge: { zh: '5 集精选 · 海外运营', en: '5 Clips · Global Ops' },
+    badge: { zh: '9 集精选 · 海外运营', en: '9 Clips · Global Ops' },
     tags: ['Instagram Reels', 'Milo & Luna', 'NemoVideo 模板', 'FFmpeg 自动化', 'Agent Skill'],
     metrics: [
-      { value: '5 条精选', label: { zh: '详情页可一键切换连看', en: 'Switchable Reels' } },
+      { value: '9 条精选', label: { zh: '详情页可一键切换连看', en: 'Switchable Reels' } },
       { value: '2 只角色', label: { zh: 'Milo & Luna 四视图资产', en: 'Milo & Luna Sheets' } },
       { value: '25→1 min', label: { zh: '自建 Skill 单条打包提效', en: 'Packaging Skill Speedup' } },
     ],
     background: {
-      zh: '在 NemoVideo 海外内容合作中，我独立负责 Instagram 账号 `@meowgic.vibe` 的 AI 萌宠 Reels 生产与发布。围绕橘白小猫 Milo 🧡 与奶油白小猫 Luna 🤍 设定，我先沉淀了高精度角色四视图与正面全身锚定图，批量落地 `Wire Shock`、`Mischievous Pet`、`Pretend Sleep`、`Volcano Popcorn`、`Meme Duo Dance` 等高传播模板，并用 Vibe Coding 自建 `nemovideo-reels-packager` Skill，把原本 25 分钟的手工剪辑、升清拼接 CTA、写英文文案与置顶评论去重压缩至 1 分钟内一键完成。',
-      en: 'During my global content ops collaboration with NemoVideo, I ran the Instagram Reels account @meowgic.vibe featuring couple-cat characters Milo 🧡 & Luna 🤍. I established high-consistency character turnaround sheets, shipped 5 high-contrast template Reels (Wire Shock, Mischievous Pet, Pretend Sleep, Volcano Popcorn, Meme Duo Dance), and built the nemovideo-reels-packager Skill to cut per-video post-production and copywriting from 25 minutes down to under 1 minute.',
+      zh: '在 NemoVideo 海外内容合作中，我独立负责 Instagram 账号 `@meowgic.vibe` 的 AI 萌宠 Reels 生产与发布。围绕橘白小猫 Milo 🧡 与奶油白小猫 Luna 🤍 设定，我先沉淀了高精度角色四视图与正面全身锚定图，批量落地 `Wire Shock`、`Mischievous Pet`、`Pretend Sleep`、`Volcano Popcorn`、`Meme Duo Dance`、`Pet Dishwashing`、`Cone Drop`、`Overtime Trap`、`Barista Routine` 等 9 套高传播模板，并用 Vibe Coding 自建 `nemovideo-reels-packager` Skill，把原本 25 分钟的手工剪辑、升清拼接 CTA、写英文文案与置顶评论去重压缩至 1 分钟内一键完成。',
+      en: 'During my global content ops collaboration with NemoVideo, I ran the Instagram Reels account @meowgic.vibe featuring couple-cat characters Milo 🧡 & Luna 🤍. I established high-consistency character turnaround sheets, shipped 9 high-contrast template Reels (Wire Shock, Mischievous Pet, Pretend Sleep, Volcano Popcorn, Meme Duo Dance, Pet Dishwashing, Cone Drop, Overtime Trap, Barista Routine), and built the nemovideo-reels-packager Skill to cut per-video post-production and copywriting from 25 minutes down to under 1 minute.',
     },
     achievements: [
       {
         title: { zh: 'Milo & Luna 双猫四视图资产：跨模板形象稳定锚定', en: 'Milo & Luna Turnaround Sheets for Cross-Template Continuity' },
         detail: {
-          zh: '针对视频模板容易串脸、毛色漂移的问题，提前构建橘白猫 Milo 与奶油白猫 Luna 的「面部特写 + 正/侧/背」四视图及全身锚定图，确保 5 条不同题材 Reels 中角色一眼可辨。',
-          en: 'Created dedicated face + front/side/back turnaround sheets and full-body anchors for Milo and Luna so both cats stay instantly recognizable across 5 wildly different templates.',
+          zh: '针对视频模板容易串脸、毛色漂移的问题，提前构建橘白猫 Milo 与奶油白猫 Luna 的「面部特写 + 正/侧/背」四视图及全身锚定图，确保 9 条不同题材 Reels 中角色一眼可辨。',
+          en: 'Created dedicated face + front/side/back turnaround sheets and full-body anchors for Milo and Luna so both cats stay instantly recognizable across 9 wildly different templates.',
         },
       },
       {
@@ -709,6 +733,38 @@ export const PROJECTS: PortfolioProject[] = [
         src: './media/videos/nemo-meme-dance.mp4',
         poster: './media/posters/nemo-meme-dance.webp',
         caption: { zh: 'EP.05 Meme Duo Dance · Milo & Luna 海边晚霞双人魔性起舞', en: 'EP.05 Meme Duo Dance — Milo & Luna Sunset Beach Dance' },
+      },
+      {
+        id: 'nemo-pet-dishwashing',
+        title: { zh: '围裙小猫洗大碗', en: 'Pet Dishwashing' },
+        duration: '00:15',
+        src: './media/videos/nemo-pet-dishwashing.mp4',
+        poster: './media/posters/nemo-pet-dishwashing.webp',
+        caption: { zh: 'EP.06 Pet Dishwashing · Luna 穿围裙刷碗刷到崩溃', en: 'EP.06 Pet Dishwashing — Apron-Clad Luna Conquering a Mountain of Dishes' },
+      },
+      {
+        id: 'nemo-cone-drop',
+        title: { zh: '甜筒掉落比耶猫', en: 'Cone Drop' },
+        duration: '00:10',
+        src: './media/videos/nemo-cone-drop.mp4',
+        poster: './media/posters/nemo-cone-drop.webp',
+        caption: { zh: 'EP.07 Cone Drop · Milo 从冰淇淋机掉进甜筒比耶', en: 'EP.07 Cone Drop — Milo Dropping into a Waffle Cone with a Peace Sign' },
+      },
+      {
+        id: 'nemo-overtime-trap',
+        title: { zh: '下班前加班暴击', en: 'Overtime Trap' },
+        duration: '00:13',
+        src: './media/videos/nemo-overtime-trap.mp4',
+        poster: './media/posters/nemo-overtime-trap.webp',
+        caption: { zh: 'EP.08 Overtime Trap · Luna 下班前被塞满一摞加班文件', en: 'EP.08 Overtime Trap — Luna Hit with a Stack of Paperwork at 5:59 PM' },
+      },
+      {
+        id: 'nemo-barista-routine',
+        title: { zh: '小猫咖啡师拉花', en: 'Barista Routine' },
+        duration: '00:30',
+        src: './media/videos/nemo-barista-routine.mp4',
+        poster: './media/posters/nemo-barista-routine.webp',
+        caption: { zh: 'EP.09 Barista Routine · Luna 化身咖啡师丝滑手冲拉花', en: 'EP.09 Barista Routine — Barista Luna Pouring Crisp Latte Art' },
       },
     ],
     gallery: [
