@@ -213,17 +213,25 @@ export function AboutApp({ theme, lang, onOpenCanvas, onOpenPdf }: AboutAppProps
               >
                 {group.category[lang]}
               </h3>
-              <div className="mt-3 flex flex-wrap gap-2">
+              <dl className="mt-3 space-y-2.5">
+                {group.tools.map((tool) => (
+                  <div key={tool.label.en} className="grid grid-cols-[76px_minmax(0,1fr)] gap-3 text-xs leading-relaxed sm:text-[13px]">
+                    <dt className={isDark ? 'text-[#8e9690]' : 'text-zinc-500'}>{tool.label[lang]}</dt>
+                    <dd className={`min-w-0 break-words ${isDark ? 'text-[#d4d4d8]' : 'text-zinc-700'}`}>{typeof tool.detail === 'string' ? tool.detail : tool.detail[lang]}</dd>
+                  </div>
+                ))}
+              </dl>
+              <div className="mt-4 flex flex-wrap gap-2">
                 {group.skills.map((s) => (
                   <span
-                    key={s}
-                    className={`rounded-md border px-3 py-1.5 font-mono text-xs sm:text-[13px] ${
+                    key={s.en}
+                    className={`rounded-md border px-2.5 py-1.5 text-xs leading-relaxed ${
                       isDark
                         ? 'border-white/[0.08] bg-[#171a1f] text-[#d4d4d8]'
                         : 'border-zinc-900/[0.09] bg-[#efece6]/80 text-zinc-800'
                     }`}
                   >
-                    {s}
+                    {s[lang]}
                   </span>
                 ))}
               </div>

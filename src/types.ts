@@ -100,7 +100,8 @@ export interface ExperienceItem {
 export interface SkillGroupItem {
   category: BiText
   icon: 'code' | 'cpu' | 'video' | 'layers'
-  skills: string[]
+  tools: { label: BiText; detail: string | BiText }[]
+  skills: BiText[]
 }
 
 export interface CanvasShowcaseItem {

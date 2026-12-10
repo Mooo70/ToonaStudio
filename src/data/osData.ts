@@ -8,7 +8,7 @@ import type {
 } from '../types'
 
 /**
- * 公开数据层（2026-12-02 同步自 D:\简历 最新版本与 Toona Studio 实测资产）
+ * 公开数据层（2026-12-10 同步自最新定向简历与 Toona Studio 实测资产）
  * 隐私红线：严格不含个人手机号、密钥或私有凭证，仅暴露公开求职邮箱与开源链接。
  */
 export const OS_PROFILE = {
@@ -21,8 +21,8 @@ export const OS_PROFILE = {
     en: 'AI BUILDER · AIGC CREATOR',
   } as BiText,
   bio: {
-    zh: '重度 Vibe Coding 实践者，日常以 Codex、Antigravity、WorkBuddy 为主力开发与工作流引擎；独立开源 2 款真机/本地日用工具（ark-cli / Toona App），跑通 0 粉 400 万+ 播放自然增长爆款，并持续把重复内容与工程动作沉淀为 15+ 可复用 Agent Skills。',
-    en: 'Hands-on AI Builder shipping daily tools and viral AIGC hits with Codex, Antigravity & WorkBuddy. Authored 2 open-source products (ark-cli studio console & Toona Android app), achieved 4M+ organic views on a zero-ad account, and codified 15+ reusable Agent Skills.',
+    zh: '独立开发并开源 Ark Studio 创作工作台与 Toona 安卓素材工具，完成从创意、分镜、角色资产到 AI 生成、剪辑与发布的内容全流程。代表作零投流获 400 万+ 播放、30 万+ 点赞，持续运营原创 IP，并沉淀 15+ 可复用 Skill 与制作流程。',
+    en: 'Built and open-sourced Ark Studio and the Toona Android media tool. Independently create content from concepts, storyboards and character assets through AI generation, editing and publishing. A video reached 4M+ organic views and 300K+ likes; I also run an original IP and maintain 15+ reusable Skills and production workflows.',
   } as BiText,
   avatar: './media/images/avatar-toona.webp',
   location: { zh: '中国 · 杭州（支持远程）', en: 'Hangzhou, China (Remote OK)' } as BiText,
@@ -660,8 +660,8 @@ export const PROJECTS: PortfolioProject[] = [
       { value: '25→1 min', label: { zh: '自建 Skill 单条打包提效', en: 'Packaging Skill Speedup' } },
     ],
     background: {
-      zh: '在北京即剪网络科技有限公司 AI 内容创作岗期间（2026.08 - 2026.12），我参与海外社媒 AI 内容生产，完成创意、角色与素材准备、视频生成、后期剪辑与英文宣发。围绕 Instagram 账号 `@meowgic.vibe` 的 Milo 与 Luna 角色设定，建立四视图与全身参考资产，完成 12 条精选 Reels，新增网球冠军、披萨配送与零卡薯片等题材；同时自建后期打包 Skill，将片尾 CTA 拼接、画质增强、文案与归档环节从约 25 分钟压至约 1 分钟。',
-      en: 'In the AI Content Creation role at Beijing Jijian Network Technology Co., Ltd. (Aug-Dec 2026), I produced AI content for global social media, from concepts and character assets to generation, editing and English copy. I built reference assets for Milo and Luna on @meowgic.vibe and delivered 12 selected Reels, including Tennis Champion, Pizza Delivery and Zero Calorie Chips. I also automated the packaging stage from approximately 25 minutes to 1 minute.',
+      zh: '在北京即剪网络科技有限公司担任 AI 内容创作岗（2026.08 - 2026.12），参与海外社媒短视频制作，完成选题、角色设定、AI 生成、剪辑与英文宣发。围绕 Instagram 账号 `@meowgic.vibe` 的 Milo 与 Luna，建立可复用角色资产，控制形象一致性与镜头节奏；自建后期打包 Skill，将片尾拼接、画质增强、文案与归档从约 25 分钟压至约 1 分钟。',
+      en: 'In the AI Content Creation role at Beijing Jijian Network Technology Co., Ltd. (Aug-Dec 2026), I produced global social videos from concepts and character design through AI generation, editing and English copy. For Milo and Luna on @meowgic.vibe, I built reusable assets to maintain visual consistency and shot pacing. A custom Skill reduced post-production packaging, copywriting and archiving from approximately 25 minutes to 1 minute.',
     },
     achievements: [
       {
@@ -1104,48 +1104,67 @@ export const EXPERIENCES: ExperienceItem[] = [
 
 export const SKILL_MATRIX: SkillGroupItem[] = [
   {
-    category: { zh: 'Vibe Coding 与 Agent 工程', en: 'Vibe Coding & Agent Engineering' },
+    category: { zh: 'Vibe Coding 与工作流自动化', en: 'Vibe Coding & Automation' },
     icon: 'cpu',
+    tools: [
+      { label: { zh: '开发与协作', en: 'AI tools' }, detail: 'Codex / Antigravity / Gemini / WorkBuddy' },
+      { label: { zh: '上下文管理', en: 'Context' }, detail: 'AGENTS / Obsidian' },
+    ],
     skills: [
-      'Codex / Antigravity / WorkBuddy',
-      'AGENTS 规范与上下文工程',
-      'Skill 开发与工作流封装',
-      '离线自动校验 (--selftest)',
-      'Obsidian Context OS',
+      { zh: '需求拆解与快速交付', en: 'Scope tasks and ship' },
+      { zh: '提示词与 Skill 开发', en: 'Prompts and reusable Skills' },
+      { zh: '项目规范与跨任务接续', en: 'Project rules and handoffs' },
+      { zh: '自动检查与问题排查', en: 'Automated checks and debugging' },
+      { zh: '素材、后期与发布自动化', en: 'Media and publishing automation' },
     ],
   },
   {
-    category: { zh: '全栈与快速原型', en: 'Full-Stack & Prototyping' },
+    category: { zh: '产品开发与快速原型', en: 'Product Development & Prototyping' },
     icon: 'code',
+    tools: [
+      { label: { zh: '网页与服务', en: 'Web' }, detail: 'React / TypeScript / Tailwind CSS / Node.js' },
+      { label: { zh: '安卓与脚本', en: 'Mobile & scripts' }, detail: 'Kotlin / Jetpack Compose / Python / Chaquopy' },
+      { label: { zh: '媒体与版本', en: 'Media & versioning' }, detail: 'Remotion / FFmpeg / Whisper / Git' },
+    ],
     skills: [
-      'Node.js (零依赖服务端/CLI)',
-      'React 19 / TypeScript / Tailwind',
-      'Kotlin / Jetpack Compose',
-      'Python / Chaquopy / Whisper',
-      'Remotion / FFmpeg / Git',
+      { zh: '网页交互与产品原型', en: 'Interactive web prototypes' },
+      { zh: '本地工作台与 CLI 工具', en: 'Local workbenches and CLI tools' },
+      { zh: '安卓原生应用与真机调试', en: 'Native Android apps and device debugging' },
+      { zh: '模型 API 接入与算费', en: 'Model APIs and cost estimates' },
+      { zh: '音视频处理与代码动画', en: 'Media processing and code animation' },
     ],
   },
   {
-    category: { zh: 'AIGC 视频与视觉控制', en: 'AIGC Video & Visual Control' },
+    category: { zh: 'AIGC 创作与视觉控制', en: 'AIGC Creation & Visual Control' },
     icon: 'video',
+    tools: [
+      { label: { zh: '常用生图', en: 'Image generation' }, detail: 'Seedream 5.5 / NanoBanana Pro / GPT-Image 2.6' },
+      { label: { zh: '常用视频', en: 'Video generation' }, detail: 'Seedance 2.5 / Omni 1.2 Flash' },
+      { label: { zh: '尝试过', en: 'Also explored' }, detail: 'Midjourney / FLUX / MiniMax / Wan' },
+      { label: { zh: '剪辑与修图', en: 'Editing & design' }, detail: { zh: '剪映 CapCut / Photoshop / Canva / Photopea', en: 'CapCut / Photoshop / Canva / Photopea' } },
+    ],
     skills: [
-      'Seedance / Seedream',
-      'Google Omni 1.2 Flash / NanoBanana 系列',
-      '角色双锚定防漂移规范',
-      '多资产参考边界提示词',
-      'HSV 校色 / Real-ESRGAN / RIFE',
-      '10 维视频评测与 Badcase 归因',
+      { zh: '创意策划与脚本分镜', en: 'Concepts and storyboards' },
+      { zh: '角色一致性与参考图资产', en: 'Character consistency and reference assets' },
+      { zh: '首尾帧与多参考镜头控制', en: 'First/last-frame and multi-reference control' },
+      { zh: '音效配乐、字幕与剪辑', en: 'Sound, music, captions and editing' },
+      { zh: '校色、超分与补帧', en: 'Color correction, upscaling and interpolation' },
+      { zh: '多模型测试与质量复盘', en: 'Model testing and quality review' },
     ],
   },
   {
-    category: { zh: '海外增长与内容运营', en: 'Global Growth & Content Ops' },
+    category: { zh: '内容策划与账号运营', en: 'Content Strategy & Social Media' },
     icon: 'layers',
+    tools: [
+      { label: { zh: '运营平台', en: 'Platforms' }, detail: { zh: 'Instagram Reels / TikTok / 抖音', en: 'Instagram Reels / TikTok / Douyin' } },
+      { label: { zh: '代表实践', en: 'Track record' }, detail: { zh: 'Meowlogy / @meowgic.vibe / 400 万+ 自然播放', en: 'Meowlogy / @meowgic.vibe / 4M+ organic views' } },
+    ],
     skills: [
-      'Instagram Reels / TikTok / 抖音',
-      '0–1 冷启动与自然流量复盘',
-      '竞品逐帧拆解 (59+ 案例)',
-      '前 3 秒 Hook 与英文网感文案',
-      '多平台素材归档与发布自动化',
+      { zh: '选题调研与对标拆解', en: 'Topic research and reference analysis' },
+      { zh: '原创 IP 与系列内容策划', en: 'Original IP and series development' },
+      { zh: '开场钩子与中英文文案', en: 'Opening hooks and bilingual copy' },
+      { zh: '发布执行与数据复盘', en: 'Publishing and performance review' },
+      { zh: '资产分类与制作 SOP', en: 'Asset organization and production SOPs' },
     ],
   },
 ]
@@ -1200,8 +1219,8 @@ export const AI_PRESETS: AiPresetQA[] = [
     chip: { zh: '技术与工具栈', en: 'Tech Stack' },
     keywords: ['技术', '技能', '栈', '语言', 'stack', 'skill', 'python', 'react', 'kotlin'],
     answer: {
-      zh: '虽然本科是会计学跨界，但通过 AI-First 工程实战已经能独立交付多端真实产品：\n\n• **前端 & 工具**：React 19、TypeScript、Tailwind CSS、零依赖 Node.js CLI / Web Studio、Remotion 4.0\n• **移动端 & 脚本**：Kotlin / Jetpack Compose、Chaquopy（Android 内嵌 Python 3.12）、FFmpeg、Local Whisper\n• **AIGC & 增长**：Seedance 2.5 / Seedream 5.5、10 维视频评测、Instagram / TikTok / 抖音 矩阵运营',
-      en: 'Non-CS background, shipping end-to-end across web, mobile, and media pipelines:\n\n• **Web & Tooling**: React 19, TypeScript, Tailwind CSS, zero-dep Node.js CLI/Web Studio, Remotion 4.0\n• **Mobile & Automation**: Kotlin / Jetpack Compose, Chaquopy (embedded Python 3.12), FFmpeg, Local Whisper\n• **AIGC & Growth**: Seedance 2.5, Seedream 5.5, 10-dim video evals, IG Reels / TikTok / Douyin ops',
+      zh: '我的能力覆盖产品开发、AIGC 制作与内容运营：\n\n• **产品与工具**：React / TypeScript 网页、Node.js 本地工作台、Kotlin / Jetpack Compose 安卓应用；模型 API 接入、算费与真机排查。\n• **AIGC 创作**：常用 Seedream 5.5、NanoBanana Pro、GPT-Image 2.6 生图，Seedance 2.5、Omni 1.2 Flash 生视频；尝试过 Midjourney、FLUX、MiniMax、Wan。独立完成分镜、角色一致性控制、声音与剪辑、校色和画质增强。\n• **内容与工作流**：原创 IP 策划、Instagram / TikTok / 抖音运营、中英文文案与数据复盘；将素材、后期和发布整理成可复用 Skill 与 SOP。',
+      en: 'My work spans product development, AIGC production and content operations:\n\n• **Products**: React/TypeScript web apps, Node.js workbenches and native Kotlin/Jetpack Compose Android apps, with model APIs, cost estimates and device debugging.\n• **AIGC**: Regularly use Seedream 5.5, NanoBanana Pro and GPT-Image 2.6 for images; Seedance 2.5 and Omni 1.2 Flash for video. Also explored Midjourney, FLUX, MiniMax and Wan. Skills include storyboarding, character consistency, sound, editing and image enhancement.\n• **Content & Workflows**: Original IP, social publishing, bilingual copy and performance reviews; reusable Skills and production SOPs.',
     },
     actionWindow: 'about',
     actionLabel: { zh: '查看完整技能图谱', en: 'View Full Skills' },
