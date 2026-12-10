@@ -640,8 +640,8 @@ export const PROJECTS: PortfolioProject[] = [
   {
     id: 'nemovideo-reels',
     title: {
-      zh: 'NemoVideo · @meowgic.vibe 海外 Reels 实战（9 集精选）',
-      en: 'NemoVideo — @meowgic.vibe Global Reels Ops (9 Clips)',
+      zh: 'NemoVideo · @meowgic.vibe 海外 Reels 实战（12 条精选）',
+      en: 'NemoVideo — @meowgic.vibe Global Reels (12 Clips)',
     },
     subtitle: {
       zh: '情侣双猫 Milo & Luna 角色定角 · 海外 IG Reels 模板落地 · 自建一键打包提效 Skill',
@@ -649,26 +649,26 @@ export const PROJECTS: PortfolioProject[] = [
     },
     category: 'aigc',
     categoryLabel: { zh: 'AIGC 视频', en: 'AIGC Video' },
-    period: '2026.11 – 至今',
-    role: { zh: '海外内容生产与增长协作 · 角色资产 / Reels 制作 / Skill 提效', en: 'Global Content Ops · Cast Assets, Reels & Automation' },
+    period: '2026.08 – 2026.12',
+    role: { zh: 'AI 内容创作岗 · 角色资产 / Reels 制作 / 后期与宣发', en: 'AI Content Creation · Character Assets, Reels & Publishing' },
     cover: './media/posters/nemo-wire-shock.webp',
-    badge: { zh: '9 集精选 · 海外运营', en: '9 Clips · Global Ops' },
+    badge: { zh: '12 条精选 · 内容创作', en: '12 Clips · Content Creation' },
     tags: ['Instagram Reels', 'Milo & Luna', 'NemoVideo 模板', 'FFmpeg 自动化', 'Agent Skill'],
     metrics: [
-      { value: '9 条精选', label: { zh: '详情页可一键切换连看', en: 'Switchable Reels' } },
+      { value: '12 条精选', label: { zh: '详情页可一键切换连看', en: 'Switchable Reels' } },
       { value: '2 只角色', label: { zh: 'Milo & Luna 四视图资产', en: 'Milo & Luna Sheets' } },
       { value: '25→1 min', label: { zh: '自建 Skill 单条打包提效', en: 'Packaging Skill Speedup' } },
     ],
     background: {
-      zh: '在 NemoVideo 海外内容合作中，我独立负责 Instagram 账号 `@meowgic.vibe` 的 AI 萌宠 Reels 生产与发布。围绕橘白小猫 Milo 🧡 与奶油白小猫 Luna 🤍 设定，我先沉淀了高精度角色四视图与正面全身锚定图，批量落地 `Wire Shock`、`Mischievous Pet`、`Pretend Sleep`、`Volcano Popcorn`、`Meme Duo Dance`、`Pet Dishwashing`、`Cone Drop`、`Overtime Trap`、`Barista Routine` 等 9 套高传播模板，并用 Vibe Coding 自建 `nemovideo-reels-packager` Skill，把原本 25 分钟的手工剪辑、升清拼接 CTA、写英文文案与置顶评论去重压缩至 1 分钟内一键完成。',
-      en: 'During my global content ops collaboration with NemoVideo, I ran the Instagram Reels account @meowgic.vibe featuring couple-cat characters Milo 🧡 & Luna 🤍. I established high-consistency character turnaround sheets, shipped 9 high-contrast template Reels (Wire Shock, Mischievous Pet, Pretend Sleep, Volcano Popcorn, Meme Duo Dance, Pet Dishwashing, Cone Drop, Overtime Trap, Barista Routine), and built the nemovideo-reels-packager Skill to cut per-video post-production and copywriting from 25 minutes down to under 1 minute.',
+      zh: '在北京即剪网络科技有限公司 AI 内容创作岗期间（2026.08 - 2026.12），我参与海外社媒 AI 内容生产，完成创意、角色与素材准备、视频生成、后期剪辑与英文宣发。围绕 Instagram 账号 `@meowgic.vibe` 的 Milo 与 Luna 角色设定，建立四视图与全身参考资产，完成 12 条精选 Reels，新增网球冠军、披萨配送与零卡薯片等题材；同时自建后期打包 Skill，将片尾 CTA 拼接、画质增强、文案与归档环节从约 25 分钟压至约 1 分钟。',
+      en: 'In the AI Content Creation role at Beijing Jijian Network Technology Co., Ltd. (Aug-Dec 2026), I produced AI content for global social media, from concepts and character assets to generation, editing and English copy. I built reference assets for Milo and Luna on @meowgic.vibe and delivered 12 selected Reels, including Tennis Champion, Pizza Delivery and Zero Calorie Chips. I also automated the packaging stage from approximately 25 minutes to 1 minute.',
     },
     achievements: [
       {
         title: { zh: 'Milo & Luna 双猫四视图资产：跨模板形象稳定锚定', en: 'Milo & Luna Turnaround Sheets for Cross-Template Continuity' },
         detail: {
-          zh: '针对视频模板容易串脸、毛色漂移的问题，提前构建橘白猫 Milo 与奶油白猫 Luna 的「面部特写 + 正/侧/背」四视图及全身锚定图，确保 9 条不同题材 Reels 中角色一眼可辨。',
-          en: 'Created dedicated face + front/side/back turnaround sheets and full-body anchors for Milo and Luna so both cats stay instantly recognizable across 9 wildly different templates.',
+          zh: '针对视频模板容易串脸、毛色漂移的问题，提前构建橘白猫 Milo 与奶油白猫 Luna 的「面部特写 + 正/侧/背」四视图及全身锚定图，在 12 条不同题材 Reels 中保持角色辨识度。',
+          en: 'Created dedicated face + front/side/back turnaround sheets and full-body anchors for Milo and Luna to maintain recognizable characters across 12 different Reels.',
         },
       },
       {
@@ -765,6 +765,30 @@ export const PROJECTS: PortfolioProject[] = [
         src: './media/videos/nemo-barista-routine.mp4',
         poster: './media/posters/nemo-barista-routine.webp',
         caption: { zh: 'EP.09 Barista Routine · Luna 化身咖啡师丝滑手冲拉花', en: 'EP.09 Barista Routine — Barista Luna Pouring Crisp Latte Art' },
+      },
+      {
+        id: 'nemo-tennis-champion',
+        title: { zh: '小猫网球冠军', en: 'Tennis Champion' },
+        duration: '00:20',
+        src: './media/videos/nemo-tennis-champion.mp4',
+        poster: './media/posters/nemo-tennis-champion.webp',
+        caption: { zh: 'EP.10 Tennis Champion · Milo 在室内网球赛场挑战人类选手', en: 'EP.10 Tennis Champion — Milo Takes on a Human Tennis Player' },
+      },
+      {
+        id: 'nemo-pizza-delivery',
+        title: { zh: '小猫披萨配送', en: 'Pizza Delivery' },
+        duration: '00:08',
+        src: './media/videos/nemo-pizza-delivery.mp4',
+        poster: './media/posters/nemo-pizza-delivery.webp',
+        caption: { zh: 'EP.11 Pizza Delivery · Luna 背外卖箱骑小摩托送披萨', en: 'EP.11 Pizza Delivery — Luna Rides Out to Deliver Pizza' },
+      },
+      {
+        id: 'nemo-zero-calorie-chips',
+        title: { zh: '小猫零卡薯片', en: 'Zero Calorie Chips' },
+        duration: '00:06',
+        src: './media/videos/nemo-zero-calorie-chips.mp4',
+        poster: './media/posters/nemo-zero-calorie-chips.webp',
+        caption: { zh: 'EP.12 Zero Calorie Chips · 戴耳机的 Luna 用称重玩转薯片热量梗', en: 'EP.12 Zero Calorie Chips — Headphone-Wearing Luna Weighs Her Snack' },
       },
     ],
     gallery: [
@@ -950,12 +974,12 @@ export const PROJECTS: PortfolioProject[] = [
 export const EXPERIENCES: ExperienceItem[] = [
   {
     id: 'nemovideo',
-    org: { zh: 'NemoVideo（海外 AI 内容合作）', en: 'NemoVideo (Global AI Content Ops)' },
+    org: { zh: '北京即剪网络科技有限公司', en: 'Beijing Jijian Network Technology Co., Ltd.' },
     shortCode: 'NV',
     accent: 'from-violet-500 to-indigo-600',
-    role: { zh: '海外内容生产与增长协作 · 远程兼职', en: 'Global Content Ops · Remote Part-Time' },
-    period: '2026.11 – 至今',
-    location: { zh: '远程 · 面向海外 IG / Reels', en: 'Remote · Global IG Reels' },
+    role: { zh: 'AI 内容创作岗', en: 'AI Content Creation' },
+    period: '2026.08 – 2026.12',
+    location: { zh: '海外社媒 AI 内容生产', en: 'AI Content for Global Social Media' },
     summary: {
       zh: '负责海外 Instagram 账号（@meowgic.vibe）AI 短视频内容生产、模板落地与发布，并用 Vibe Coding 自建一键打包提效 Skill 彻底消灭重复手工劳动。',
       en: 'Produce and publish AI Reels for overseas Instagram account @meowgic.vibe, and built a one-command packaging Skill to automate post-production & copywriting.',
@@ -1143,7 +1167,7 @@ export const AI_PRESETS: AiPresetQA[] = [
     chip: { zh: '核心代表作', en: 'Top Works' },
     keywords: ['作品', '代表', '项目', '什么', 'work', 'project', 'best', 'portfolio'],
     answer: {
-      zh: '孟赛最能直接验证一手能力的 3 条主线：\n\n1. **开源 AI 产品**：零依赖火山方舟工作台 `ark-cli / Ark Studio`（48 项离线自检 + 无限画布）与小米 15 真机日用的 5 平台下载器 `Toona Android App`。\n2. **现象级内容增长**：《奶蛙的祝福》0 粉零投流跑出 **400 万+ 播放、30 万+ 点赞**；远程合作 NemoVideo 海外 IG（@meowgic.vibe）并自营三平台萌宠矩阵「Meowlogy」。\n3. **工作流与 Skill 资产**：自建 15+ 跨 Agent 共享 Skill（含 FFmpeg 一键拼 CTA 发布流、双图角色锚定规范、Watch to Action 防幻觉视频笔记系统）。',
+      zh: '孟赛最能直接验证一手能力的 3 条主线：\n\n1. **开源 AI 产品**：零依赖火山方舟工作台 `ark-cli / Ark Studio`（48 项离线自检 + 无限画布）与小米 15 真机日用的 5 平台下载器 `Toona Android App`。\n2. **内容创作与增长**：《奶蛙的祝福》零投流跑出 **400 万+ 播放、30 万+ 点赞**；曾任北京即剪网络科技有限公司 AI 内容创作岗（2026.08 - 2026.12），并自营三平台原创 IP「Meowlogy」。\n3. **工作流与 Skill 资产**：自建 15+ 跨 Agent 共享 Skill（含 FFmpeg 一键拼 CTA 发布流、双图角色锚定规范、Watch to Action 防幻觉视频笔记系统）。',
       en: 'Three verifiable pillars of Sai Meng’s work:\n\n1. **Open-Source AI Products**: Zero-dependency `ark-cli / Ark Studio` (48 offline tests + infinite canvas) and `Toona` 5-platform on-device Android downloader.\n2. **Organic Content Growth**: 4M+ views & 300K+ likes with zero ad spend ("Naiwa Blessing"), plus global IG ops for NemoVideo (`@meowgic.vibe`) and 3-platform matrix `Meowlogy`.\n3. **Agent Skill Automation**: 15+ shared Skills covering FFmpeg CTA packaging, dual-anchor character locking, and Watch to Action local video-to-Obsidian notes.',
     },
     actionWindow: 'portfolio',

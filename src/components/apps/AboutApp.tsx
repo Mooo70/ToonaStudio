@@ -9,6 +9,7 @@ import {
   MapPin,
 } from 'lucide-react'
 import { useState } from 'react'
+import { PORTFOLIO_DOCUMENTS, type PortfolioDocumentId } from '../../data/portfolioDocuments'
 import { CANVAS_ITEMS, OS_PROFILE, SKILL_MATRIX } from '../../data/osData'
 import type { Lang, ThemeMode } from '../../types'
 
@@ -16,12 +17,13 @@ interface AboutAppProps {
   theme: ThemeMode
   lang: Lang
   onOpenCanvas: () => void
-  onOpenPdf: () => void
+  onOpenPdf: (id: PortfolioDocumentId) => void
 }
 
 export function AboutApp({ theme, lang, onOpenCanvas, onOpenPdf }: AboutAppProps) {
   const isDark = theme === 'dark'
   const [copied, setCopied] = useState(false)
+  const [showPortfolios, setShowPortfolios] = useState(false)
 
   const handleCopyEmail = async () => {
     try {
@@ -132,12 +134,25 @@ export function AboutApp({ theme, lang, onOpenCanvas, onOpenPdf }: AboutAppProps
           <div className="mt-5">
             <button
               type="button"
-              onClick={onOpenPdf}
+              onClick={() => setShowPortfolios((value) => !value)}
+              aria-expanded={showPortfolios}
+              aria-controls="about-portfolio-options"
               className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-all duration-150 active:scale-[0.98] ${primaryBtn}`}
             >
               <FileText className="h-3.5 w-3.5" />
-              <span>{lang === 'zh' ? '预览 PDF 作品集' : 'Preview Portfolio PDF'}</span>
+              <span>{lang === 'zh' ? '选择 PDF 作品集' : 'Choose Portfolio PDF'}</span>
             </button>
+            {showPortfolios && (
+              <div id="about-portfolio-options" className={`mt-3 grid max-w-xl gap-2 rounded-2xl border p-2 ${isDark ? 'border-white/10 bg-[#121417]' : 'border-zinc-200 bg-white'}`}>
+                {PORTFOLIO_DOCUMENTS.map((document) => (
+                  <button key={document.id} type="button" onClick={() => { onOpenPdf(document.id); setShowPortfolios(false) }}
+                    className={`rounded-xl px-3 py-3 text-left transition-colors ${isDark ? 'hover:bg-white/5' : 'hover:bg-zinc-50'}`}>
+                    <span className={`block text-sm font-semibold ${isDark ? 'text-zinc-100' : 'text-zinc-900'}`}>{document.label[lang]}</span>
+                    <span className={`mt-1 block text-xs ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>{document.description[lang]}</span>
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </div>

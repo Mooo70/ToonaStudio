@@ -1,6 +1,18 @@
-import { ArrowLeft, ChevronRight, MapPin } from 'lucide-react'
+import { ArrowLeft, BriefcaseBusiness, ChevronRight, Clapperboard, CodeXml, Landmark, MapPin } from 'lucide-react'
 import { EXPERIENCES } from '../../data/osData'
 import type { Lang, ThemeMode } from '../../types'
+
+const EXPERIENCE_ICONS: Record<string, typeof BriefcaseBusiness> = {
+  nemovideo: BriefcaseBusiness,
+  'indie-builder': CodeXml,
+  'meowlogy-naiwa': Clapperboard,
+  'tax-bureau': Landmark,
+}
+
+function ExperienceIcon({ id }: { id: string }) {
+  const Icon = EXPERIENCE_ICONS[id] ?? BriefcaseBusiness
+  return <Icon className="h-[22px] w-[22px]" strokeWidth={1.65} aria-hidden="true" />
+}
 
 interface ExperienceAppProps {
   theme: ThemeMode
@@ -51,7 +63,7 @@ export function ExperienceApp({
                 : 'border-[#3e785d]/20 bg-[#e3efe8] text-[#2f634c]'
             }`}
           >
-            {selected.shortCode}
+            <ExperienceIcon id={selected.id} />
           </div>
           <div className="min-w-0 flex-1">
             <h2
@@ -172,7 +184,7 @@ export function ExperienceApp({
                   : 'border-zinc-900/[0.09] bg-[#efece6] text-zinc-700 group-hover:border-[#3e785d]/35 group-hover:bg-[#e3efe8] group-hover:text-[#2f634c]'
               }`}
             >
-              {exp.shortCode}
+              <ExperienceIcon id={exp.id} />
             </div>
 
             <div className="min-w-0 flex-1">

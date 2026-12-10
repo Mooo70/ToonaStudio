@@ -4,6 +4,7 @@ import { AiAssistantApp } from './components/apps/AiAssistantApp'
 import { ExperienceApp } from './components/apps/ExperienceApp'
 import { InfiniteCanvasApp } from './components/apps/InfiniteCanvasApp'
 import { PdfApp } from './components/apps/PdfApp'
+import type { PortfolioDocumentId } from './data/portfolioDocuments'
 import { PortfolioApp } from './components/apps/PortfolioApp'
 import { AuroraBackground } from './components/os/AuroraBackground'
 import { BootScreen } from './components/os/BootScreen'
@@ -119,7 +120,7 @@ const WINDOW_META: Record<
     offsetY: 6,
   },
   pdf: {
-    title: { zh: 'AI Builder 作品集 PDF', en: 'Portfolio PDF' },
+    title: { zh: 'PDF 作品集', en: 'Portfolio PDFs' },
     subtitle: 'Document',
     width: 920,
     height: 660,
@@ -129,6 +130,7 @@ const WINDOW_META: Record<
 }
 
 export default function App() {
+  const [pdfDocumentId, setPdfDocumentId] = useState<PortfolioDocumentId>('aigc')
   const [booted, setBooted] = useState(false)
   const [theme, setTheme] = useState<ThemeMode>('dark')
   const [lang, setLang] = useState<Lang>('zh')
@@ -452,7 +454,7 @@ export default function App() {
                 theme={theme}
                 lang={lang}
                 onOpenCanvas={() => openWindow('canvas')}
-                onOpenPdf={() => openWindow('pdf')}
+                onOpenPdf={(documentId) => { setPdfDocumentId(documentId); openWindow('pdf') }}
               />
             )}
             {id === 'canvas' && (
@@ -462,7 +464,7 @@ export default function App() {
                 onOpenLightbox={openLightbox}
               />
             )}
-            {id === 'pdf' && <PdfApp theme={theme} lang={lang} />}
+            {id === 'pdf' && <PdfApp theme={theme} lang={lang} documentId={pdfDocumentId} onSelectDocument={setPdfDocumentId} />}
           </OSWindow>
         )
       })}
