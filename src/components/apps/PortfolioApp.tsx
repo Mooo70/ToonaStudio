@@ -143,17 +143,21 @@ function VideoReelCard({
 
         {/* Prominent top-left collection badge for multi-episode series */}
         {isCollection && (
-          <span className="absolute top-2.5 left-2.5 z-10 inline-flex items-center gap-1.5 rounded-md border border-[#9bc7b0]/65 bg-[#0b1f16]/88 px-2.5 py-1 font-mono text-[11px] font-semibold tracking-tight text-[#d7f5e5] shadow-lg backdrop-blur-md">
-            <Layers className="h-3 w-3 text-[#7db096]" />
-            <span>
-              {lang === 'zh' ? `合集 · ${episodeCount} 条视频` : `Series · ${episodeCount} Videos`}
+          <span className="absolute top-3 left-3 z-10 flex items-center gap-2.5 rounded-xl border border-[#c7ebd7] bg-[#b9e0ca] px-3 py-2.5 text-[#11281c] shadow-lg sm:px-3.5 sm:py-3">
+            <Layers className="h-5 w-5 shrink-0" strokeWidth={1.8} />
+            <span className="flex flex-col gap-1">
+              <span className="text-[10px] font-bold leading-none tracking-widest">{lang === 'zh' ? '视频合集' : 'COLLECTION'}</span>
+              <span className="flex items-baseline gap-1.5 leading-none">
+                <strong className="text-3xl font-bold tabular-nums sm:text-4xl">{episodeCount}</strong>
+                <span className="text-xs font-semibold sm:text-sm">{lang === 'zh' ? '条视频' : 'videos'}</span>
+              </span>
             </span>
           </span>
         )}
 
         {/* Top-right duration / playing status pill */}
         {project.video && (
-          <span className="absolute top-2.5 right-2.5 flex items-center gap-1 rounded-md border border-white/15 bg-[#0b0c0e]/75 px-2 py-0.5 font-mono text-[10px] text-[#f4f4f5] backdrop-blur-md">
+          <span className={`absolute right-2.5 flex items-center gap-1 rounded-md border border-white/15 bg-[#0b0c0e]/75 px-2 py-0.5 font-mono text-[10px] text-[#f4f4f5] backdrop-blur-md ${isCollection ? 'bottom-2.5' : 'top-2.5'}`}>
             {hovering ? (
               <>
                 <VolumeX className="h-2.5 w-2.5 text-[#88b89f]" />
@@ -169,7 +173,7 @@ function VideoReelCard({
         )}
 
         {/* Subtle bottom-left hover play hint (fades out once preview starts) */}
-        {project.video && (
+        {project.video && !isCollection && (
           <span
             className={`absolute bottom-2.5 left-2.5 inline-flex items-center gap-1 rounded-full border border-white/15 bg-[#0b0c0e]/75 px-2.5 py-1 font-mono text-[10px] text-[#e4e4e7] backdrop-blur-md transition-opacity duration-200 ${
               hovering ? 'opacity-0' : 'opacity-90 group-hover:opacity-100'
@@ -192,18 +196,18 @@ function VideoReelCard({
         <div className={`flex flex-wrap items-center gap-1.5 font-mono text-[11px] ${accentText}`}>
           {isCollection && (
             <span
-              className={`inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-semibold ${
+              className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-sm font-bold ${
                 isDark
                   ? 'border border-[#7db096]/40 bg-[#152820] text-[#a7dec1]'
                   : 'border border-[#3e785d]/35 bg-[#e3f1ea] text-[#285a43]'
               }`}
             >
-              <Layers className="h-2.5 w-2.5" />
-              {lang === 'zh' ? `视频合集 · ${episodeCount}条` : `Series · ${episodeCount}`}
+              <Layers className="h-3.5 w-3.5" />
+              {lang === 'zh' ? `合集 · ${episodeCount} 条视频` : `Collection · ${episodeCount} videos`}
             </span>
           )}
-          <span>{project.categoryLabel[lang]}</span>
-          {project.badge && (
+          {!isCollection && <span>{project.categoryLabel[lang]}</span>}
+          {!isCollection && project.badge && (
             <>
               <span className={isDark ? 'text-white/20' : 'text-zinc-300'}>·</span>
               <span>{project.badge[lang]}</span>
@@ -230,7 +234,7 @@ function VideoReelCard({
         </p>
 
         <div
-          className={`mt-2.5 inline-flex items-center gap-1 font-mono text-[11px] font-medium transition-colors ${
+          className={`mt-2.5 inline-flex items-center gap-1 transition-colors ${isCollection ? 'text-sm font-semibold' : 'font-mono text-[11px] font-medium'} ${
             isCollection
               ? isDark
                 ? 'text-[#9bc7b0] group-hover:text-[#c4ebd7]'
@@ -243,8 +247,8 @@ function VideoReelCard({
           <span>
             {isCollection
               ? lang === 'zh'
-                ? `进入合集（含 ${episodeCount} 条视频）`
-                : `Open Series (${episodeCount} Videos)`
+                ? `点击查看全部 ${episodeCount} 条`
+                : `View all ${episodeCount} videos`
               : lang === 'zh'
                 ? '查看详情'
                 : 'View Case Study'}
@@ -1191,6 +1195,12 @@ export function PortfolioApp({
               {lang === 'zh' ? '鼠标悬停静音预览' : 'Hover for muted preview'}
             </span>
           </div>
+
+          <p className={`mb-5 flex flex-wrap items-baseline gap-x-2 gap-y-1 ${isDark ? 'text-[#d4d4d8]' : 'text-zinc-700'}`}>
+            <span className="text-sm">{lang === 'zh' ? `${videoProjects.length} 个项目，共` : `${videoProjects.length} projects featuring`}</span>
+            <strong className={`text-2xl font-bold tabular-nums ${accentText}`}>{videoProjects.reduce((total, project) => total + Math.max(1, project.videoEpisodes?.length ?? 0), 0)}</strong>
+            <span className="text-sm">{lang === 'zh' ? '条视频 · 合集内可切换观看' : 'videos · Open collections to watch more'}</span>
+          </p>
 
           <div className="grid grid-cols-2 gap-5 sm:grid-cols-3">
             {videoProjects.map((project, idx) => (
