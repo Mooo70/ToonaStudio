@@ -55,7 +55,8 @@ export interface PortfolioProject {
   cover: string
   detailCover?: string
   coverFit?: 'cover' | 'contain'
-  coverAspect?: '16:9' | '4:3' | '9:16'
+  previewOnHover?: boolean
+  coverAspect?: '16:9' | '4:3' | '3:4' | '9:16'
   detailCoverFit?: 'cover' | 'contain'
   badge?: BiText
   tags: string[]

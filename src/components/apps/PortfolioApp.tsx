@@ -71,6 +71,8 @@ function VideoReelCard({
   const [ready, setReady] = useState(false)
 
   const handleEnter = () => {
+    if (project.previewOnHover === false) return
+    setReady(false)
     setHovering(true)
     const v = videoRef.current
     if (!v) return
@@ -82,6 +84,7 @@ function VideoReelCard({
 
   const handleLeave = () => {
     setHovering(false)
+    setReady(false)
     const v = videoRef.current
     if (!v) return
     v.pause()
@@ -92,7 +95,11 @@ function VideoReelCard({
   const episodeCount = project.videoEpisodes?.length ?? 0
   const isCollection = episodeCount > 1
   const isLandscape = project.video?.aspect === '16:9'
-  const frameAspect = project.coverAspect === '4:3' ? 'aspect-[4/3]' : isLandscape ? 'aspect-video' : 'aspect-[9/16]'
+  const frameAspect = project.coverAspect === '3:4'
+    ? 'aspect-[3/4]'
+    : project.coverAspect === '4:3'
+      ? 'aspect-[4/3]'
+      : isLandscape ? 'aspect-video' : 'aspect-[9/16]'
 
   return (
     <button
@@ -103,7 +110,7 @@ function VideoReelCard({
       style={{ animationDelay: `${delayMs}ms` }}
       className="editorial-reveal group flex flex-col text-left"
     >
-      {/* Preserve the film's native frame during both poster and video preview. */}
+      {/* Frame cover artwork at its own ratio; video previews keep the film's ratio. */}
       <div
         className={`relative ${frameAspect} w-full overflow-hidden rounded-xl border transition-colors duration-200 ${
           isCollection
@@ -122,15 +129,15 @@ function VideoReelCard({
           draggable={false}
           onContextMenu={(e) => e.preventDefault()}
           className={`media-protected h-full w-full ${project.coverFit === 'contain' ? 'object-contain' : 'object-cover'} transition-transform duration-500 ${
-            hovering && ready ? 'scale-[1.01]' : 'group-hover:scale-[1.03]'
+            hovering && ready ? 'scale-[1.01]' : project.previewOnHover !== false ? 'group-hover:scale-[1.03]' : ''
           }`}
         />
 
-        {project.video && (
+        {project.video && project.previewOnHover !== false && (
           <video
             ref={videoRef}
             src={project.video.src}
-            poster={project.video.poster}
+            poster={project.cover}
             muted
             loop
             playsInline
@@ -138,7 +145,7 @@ function VideoReelCard({
             onPlaying={() => setReady(true)}
             onContextMenu={(e) => e.preventDefault()}
             className={`pointer-events-none absolute inset-0 h-full w-full ${isLandscape ? 'object-contain' : 'object-cover'} transition-opacity duration-300 ${
-              hovering ? 'opacity-100' : 'opacity-0'
+              hovering && ready ? 'opacity-100' : 'opacity-0'
             }`}
           />
         )}
