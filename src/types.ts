@@ -30,7 +30,7 @@ export interface ProjectShowcaseBlock {
   title: BiText
   description: BiText
   bullets?: BiText[]
-  layout?: 'split' | 'wide' | 'dual-portrait' | 'portrait-split'
+  layout?: 'split' | 'wide' | 'dual-portrait' | 'portrait-split' | 'grid'
   images: ProjectGalleryItem[]
 }
 

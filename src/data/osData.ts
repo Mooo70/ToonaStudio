@@ -6,6 +6,7 @@ import type {
   ProjectCategory,
   SkillGroupItem,
 } from '../types'
+import { SHORT_FILM_PROJECTS } from './shortFilms'
 
 /**
  * 公开数据层（2026-12-10 同步自最新定向简历与 Toona Studio 实测资产）
@@ -61,6 +62,7 @@ export const PROJECT_CATEGORIES: { id: ProjectCategory; label: BiText }[] = [
 ]
 
 export const PROJECTS: PortfolioProject[] = [
+  ...SHORT_FILM_PROJECTS,
   {
     id: 'ark-cli',
     title: {

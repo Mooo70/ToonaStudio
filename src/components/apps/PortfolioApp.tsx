@@ -91,6 +91,7 @@ function VideoReelCard({
   const accentText = isDark ? 'text-[#7db096]' : 'text-[#356950]'
   const episodeCount = project.videoEpisodes?.length ?? 0
   const isCollection = episodeCount > 1
+  const isLandscape = project.video?.aspect === '16:9'
 
   return (
     <button
@@ -101,9 +102,9 @@ function VideoReelCard({
       style={{ animationDelay: `${delayMs}ms` }}
       className="editorial-reveal group flex flex-col text-left"
     >
-      {/* Unified 9:16 Vertical Cinema Frame with Hover Muted Video Preview */}
+      {/* Preserve the film's native frame during both poster and video preview. */}
       <div
-        className={`relative aspect-[9/16] w-full overflow-hidden rounded-xl border transition-colors duration-200 ${
+        className={`relative ${isLandscape ? 'aspect-video' : 'aspect-[9/16]'} w-full overflow-hidden rounded-xl border transition-colors duration-200 ${
           isCollection
             ? isDark
               ? 'border-[#7db096]/45 bg-[#0b0c0e] shadow-[0_0_0_1px_rgba(125,176,150,0.14)] group-hover:border-[#9bc7b0]'
@@ -185,7 +186,7 @@ function VideoReelCard({
                 ? lang === 'zh'
                   ? `点进看全部 ${episodeCount} 条`
                   : `Watch all ${episodeCount}`
-                : '9:16'}
+                : project.video.aspect}
             </span>
           </span>
         )}
@@ -385,8 +386,8 @@ export function PortfolioApp({
           </div>
         </div>
 
-        {/* Unobstructed Hero Visual Stage (9:16 native cinema stage for vertical videos, 16:9 for products) */}
-        {selected.video?.aspect === '9:16' ? (
+        {/* Play each film at the top of its case study in its native aspect ratio. */}
+        {selected.video ? (
           (() => {
             const episodes = selected.videoEpisodes ?? []
             const activeEp = episodes.length > 0 ? episodes[Math.min(activeEpisodeIdx, episodes.length - 1)] : null
@@ -407,9 +408,10 @@ export function PortfolioApp({
                   poster={activePoster}
                   controls
                   playsInline
+                  preload="metadata"
                   controlsList="nodownload"
                   onContextMenu={(e) => e.preventDefault()}
-                  className="aspect-[9/16] max-h-[500px] w-auto rounded-xl bg-[#0b0c0e] shadow-2xl"
+                  className={`rounded-xl bg-[#0b0c0e] shadow-2xl ${selected.video.aspect === '16:9' ? 'aspect-video w-full max-w-3xl' : 'aspect-[9/16] max-h-[500px] w-auto'}`}
                 />
                 <p className="mt-3 text-center text-xs text-[#8a8a93]">
                   {activeCaption} · {selected.video.aspect} · {activeDuration}
@@ -592,18 +594,18 @@ export function PortfolioApp({
                 <Images className={`h-4 w-4 ${accentText}`} />
                 <span>
                   {lang === 'zh'
-                    ? '界面与功能拆解（点击任意截图放大）'
-                    : 'Interface Walkthrough (Click Any Screenshot to Zoom)'}
+                    ? selected.category === 'aigc' ? '视觉开发与制作过程（点击放大）' : '界面与功能拆解（点击任意截图放大）'
+                    : selected.category === 'aigc' ? 'Visual Development & Production (Click to Zoom)' : 'Interface Walkthrough (Click Any Screenshot to Zoom)'}
                 </span>
               </h3>
               <span className="font-mono text-xs text-[#71717a]">
-                {allShowcaseImages.length} {lang === 'zh' ? '张实拍界面' : 'Screens'}
+                {allShowcaseImages.length} {lang === 'zh' ? selected.category === 'aigc' ? '张制作素材' : '张实拍界面' : selected.category === 'aigc' ? 'Production Images' : 'Screens'}
               </span>
             </div>
 
             <div className={`divide-y ${divideLine}`}>
               {showcaseBlocks.map((block, bIdx) => {
-                const isWide = block.layout === 'wide'
+                const isWide = block.layout === 'wide' || block.layout === 'grid'
                 const reverseOrder = !isWide && bIdx % 2 === 1
 
                 const stageCardClass = isDark
@@ -641,6 +643,16 @@ export function PortfolioApp({
 
                 const visualNode = (
                   <div className={`rounded-xl border p-3 sm:p-4 ${stageCardClass}`}>
+                    {block.layout === 'grid' && (
+                      <div className="grid grid-cols-1 items-start gap-4 sm:grid-cols-2">
+                        {block.images.map((img) => (
+                          <div key={img.src} className="space-y-2">
+                            {renderClickableImage(img)}
+                            <p className="text-xs leading-relaxed text-[#8a8a93]">{img.caption[lang]}</p>
+                          </div>
+                        ))}
+                      </div>
+                    )}
                     {block.layout === 'dual-portrait' && block.images.length >= 2 && (
                       <div className="space-y-3">
                         <div className="grid grid-cols-2 items-start gap-3">
@@ -806,45 +818,6 @@ export function PortfolioApp({
           </div>
         )}
 
-        {/* Embedded Video Section (for landscape 16:9 videos; 9:16 videos play directly in Hero above) */}
-        {selected.video && selected.video.aspect !== '9:16' && (
-          <div className={`border-b py-6 ${borderLine}`}>
-            <div className="mb-4 flex items-center justify-between">
-              <h3 className="flex items-center gap-2 font-mono text-[11px] font-medium tracking-wider uppercase text-[#71717a]">
-                <Film className={`h-3.5 w-3.5 ${accentText}`} />
-                <span>{lang === 'zh' ? '成片视频播放' : 'Video Showcase'}</span>
-              </h3>
-              <span
-                className={`rounded-md border px-2 py-0.5 font-mono text-[10px] ${
-                  isDark
-                    ? 'border-[#7db096]/25 bg-[#182620] text-[#88b89f]'
-                    : 'border-[#3e785d]/20 bg-[#e3efe8] text-[#2f634c]'
-                }`}
-              >
-                {selected.video.aspect} · {selected.video.duration}
-              </span>
-            </div>
-            <div
-              className={`flex flex-col items-center rounded-xl border p-4 ${
-                isDark ? 'border-white/[0.08] bg-[#0b0c0e]' : 'border-zinc-900/[0.08] bg-[#efece6]'
-              }`}
-            >
-              <video
-                src={selected.video.src}
-                poster={selected.video.poster}
-                controls
-                playsInline
-                controlsList="nodownload"
-                onContextMenu={(e) => e.preventDefault()}
-                className="aspect-video w-full max-w-3xl rounded-lg bg-[#0b0c0e] shadow-xl"
-              />
-              <p className="mt-3 text-center text-xs text-[#71717a]">
-                {selected.video.caption[lang]}
-              </p>
-            </div>
-          </div>
-        )}
-
         {/* Click-to-Zoom Visual Gallery */}
         {galleryItems.length > 0 && (
           <div className={`border-b py-6 ${borderLine}`}>
@@ -960,11 +933,13 @@ export function PortfolioApp({
     )
   }
 
-  // Separate landscape AI products from vertical 9:16 AIGC videos so each format displays in its native ratio
+  // Keep films in AIGC and give each aspect ratio its own grid.
   const videoProjects = filtered.filter(
     (p) => p.category === 'aigc' || p.video?.aspect === '9:16',
   )
   const productProjects = filtered.filter((p) => !videoProjects.includes(p))
+  const landscapeFilms = videoProjects.filter((p) => p.video?.aspect === '16:9')
+  const verticalReels = videoProjects.filter((p) => p.video?.aspect !== '16:9')
 
   const showSplitLead = productProjects.length === 1 || productProjects.length >= 3
   const leadProject = showSplitLead ? productProjects[0] : null
@@ -1184,12 +1159,12 @@ export function PortfolioApp({
         </div>
       )}
 
-      {/* Unified 9:16 Vertical AIGC Video Reels Section (Hover Muted Auto-Preview) */}
+      {/* AIGC films and reels share a count, with separate grids for native framing. */}
       {videoProjects.length > 0 && (
         <div className="pt-6">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <span className="font-mono text-[11px] font-medium tracking-wider uppercase text-[#71717a]">
-              {lang === 'zh' ? 'AIGC 视频 · 9:16 竖屏成片' : 'AIGC Video · 9:16 Vertical Reels'}
+              {lang === 'zh' ? 'AIGC 视频 · 短片与竖屏合集' : 'AIGC Video · Short Films & Reels'}
             </span>
             <span className="font-mono text-[11px] text-[#71717a]">
               {lang === 'zh' ? '鼠标悬停静音预览' : 'Hover for muted preview'}
@@ -1202,18 +1177,26 @@ export function PortfolioApp({
             <span className="text-sm">{lang === 'zh' ? '条视频 · 合集内可切换观看' : 'videos · Open collections to watch more'}</span>
           </p>
 
-          <div className="grid grid-cols-2 gap-5 sm:grid-cols-3">
-            {videoProjects.map((project, idx) => (
-              <VideoReelCard
-                key={project.id}
-                project={project}
-                isDark={isDark}
-                lang={lang}
-                delayMs={idx * 55}
-                onSelect={() => onSelectProject(project.id)}
-              />
-            ))}
-          </div>
+          {[
+            { projects: landscapeFilms, title: lang === 'zh' ? '横屏短片 · 16:9' : 'Short Films · 16:9', grid: 'grid-cols-1 sm:grid-cols-2' },
+            { projects: verticalReels, title: lang === 'zh' ? '竖屏成片与合集 · 9:16' : 'Vertical Reels & Collections · 9:16', grid: 'grid-cols-2 sm:grid-cols-3' },
+          ].filter((group) => group.projects.length > 0).map((group) => (
+            <section key={group.title} className="mb-7 last:mb-0" aria-label={group.title}>
+              <h3 className={`mb-3 text-sm font-medium ${isDark ? 'text-[#d4d4d8]' : 'text-zinc-700'}`}>{group.title}</h3>
+              <div className={`grid gap-5 ${group.grid}`}>
+                {group.projects.map((project, idx) => (
+                  <VideoReelCard
+                    key={project.id}
+                    project={project}
+                    isDark={isDark}
+                    lang={lang}
+                    delayMs={idx * 55}
+                    onSelect={() => onSelectProject(project.id)}
+                  />
+                ))}
+              </div>
+            </section>
+          ))}
         </div>
       )}
     </div>

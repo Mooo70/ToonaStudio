@@ -12,10 +12,12 @@
    - **开源 AI 工具产品（2 项）**：完整呈现界面截图、架构拆解与工程亮点。
      - **`ark-cli / Ark Studio`**：零第三方依赖的火山方舟本地出片控制台 + 无限画布（支持 Seedance / Seedream、余额体检、白模/绿幕预设与离线自检）。
      - **`Toona` Android App**：Kotlin + Jetpack Compose + Chaquopy 内嵌 Python 的跨平台视频与图集下载器。
-   - **AIGC 视频 · 9:16 竖屏展区（6 个项目，共 22 条轻量化成片）**：支持**鼠标悬停静音自动预览**、多集视频合集醒目徽章与详情页一键切换连看：
+   - **AIGC 视频（8 个项目，共 27 条轻量化成片）**：16:9 横屏短片与 9:16 竖屏合集分别展示，支持**鼠标悬停静音自动预览**、合集徽章与详情页切换连看：
+     - 《199.4》77 秒美式公路叙事短片（横屏）：六段 AI 视频、角色与车辆资产锚定、数字仪表与双语字幕后期
+     - 《脉络》12 秒视觉匹配实验短片（横屏）：主干与分支构图跨材质迁移、密集快切与声音设计
      - 《奶蛙的祝福》0 粉自然流量 400W+ 爆款
      - `Meowlogy` 三奶猫原创短视频矩阵（**合集 · 9 条视频**）
-     - `NemoVideo · @meowgic.vibe` 海外 Reels 实战（**合集 · 9 条视频** + Milo / Luna 四视图资产）
+     - `NemoVideo · @meowgic.vibe` 海外 Reels 实战（**合集 · 12 条视频** + Milo / Luna 四视图资产）
      - 《扰民的奶蛙》一镜到底 IP 换角仿拍
      - 《Bureau of Wonders · 天空物业》30s 复古胶片梦核短片
      - 《蛙变》8s A/B 两段式气球爆破变身短片
@@ -38,6 +40,7 @@
 │   └── media/                        # 轻量化 MP4 成片、WebP 封面与产品截图
 └── src/
     ├── data/osData.ts                # 唯一数据真相源（个人名片、作品/多集视频、经历、AI 问答）
+    ├── data/shortFilms.ts            # 横屏 AIGC 短片资料，由 osData 汇总
     ├── components/
     │   ├── apps/                     # 桌面应用窗口（Portfolio / About / Experience / Canvas / AI / PDF）
     │   └── os/                       # OS 外壳与动效（OSWindow / Dock / TopBar / LightRays / Lightbox）
