@@ -1,79 +1,8 @@
 import type { PortfolioProject } from '../types'
+import { FILM_1994 } from './film1994'
 
 export const SHORT_FILM_PROJECTS: PortfolioProject[] = [
-  {
-    id: '199-4',
-    title: { zh: '《199.4》美式公路叙事短片', en: '199.4 — A Salt-Flats Short Film' },
-    subtitle: {
-      zh: '一辆老车、一场三十年前的赌约 · 77 秒胶片质感 AI 叙事',
-      en: 'An aging muscle car, a thirty-year-old promise · A 77-second cinematic AI story',
-    },
-    category: 'aigc',
-    categoryLabel: { zh: 'AIGC 叙事短片', en: 'AIGC Narrative Film' },
-    period: '2026.12',
-    role: { zh: '独立创作 · 剧情 / 分镜 / 资产设定 / AI 生成 / 后期', en: 'Solo Creator · Story, Storyboards, Assets, AI Generation & Editing' },
-    cover: './media/posters/199-4.webp',
-    badge: { zh: '叙事短片 · 77s', en: 'Narrative · 77s' },
-    tags: ['Seedance 2.5', 'Seedream 5.5', '角色一致性', '35mm 胶片', '音画叙事'],
-    metrics: [
-      { value: '77s', label: { zh: '完整叙事成片', en: 'Complete Narrative Film' } },
-      { value: '6', label: { zh: '分段生成与连续剪辑', en: 'Generated Sequences' } },
-      { value: '16:9', label: { zh: '横屏电影构图', en: 'Widescreen Composition' } },
-    ],
-    background: {
-      zh: '老修车工汉克驾驶 77 号肌肉车，在犹他州盐滩挑战 200 英里时速。一次看似逞强的极速冲刺，逐渐揭开他与妻子三十年前的约定。我从故事、分镜和角色设定出发，以六段 AI 视频串起现实与回忆，再通过剪辑、数字仪表、双语字幕与声音完成这部约 77 秒的横屏短片。',
-      en: 'Hank, an aging mechanic, takes his number 77 muscle car onto the Utah salt flats to chase 200 mph. What begins as a reckless speed attempt reveals a promise he made to his wife thirty years earlier. I developed the story, storyboards and character assets, generated six sequences, then brought the film together through editing, digital speed displays, bilingual subtitles and sound.',
-    },
-    achievements: [
-      {
-        title: { zh: '把速度悬念转化为人物情绪', en: 'Turning Speed into an Emotional Story' },
-        detail: {
-          zh: '用不断攀升的时速建立紧迫感，以仪表台刻痕与红丝巾连接现实和回忆；暖金车库与冷白盐滩的色彩切换，让一场极速挑战逐步显露为关于陪伴和告别的故事。',
-          en: 'Rising speed creates urgency, while a dashboard inscription and a red scarf connect the present to a memory. Warm garage scenes contrast with the stark salt flats, gradually revealing a story about companionship and farewell.',
-        },
-      },
-      {
-        title: { zh: '角色、车辆与车舱的跨镜头资产锚定', en: 'Continuity across Characters, Car & Interior' },
-        detail: {
-          zh: '分别建立年轻与年老汉克、妻子、77 号肌肉车及左舵车舱的参考资产，按镜头分配参考职责。用分段生成与局部修正维持人物衣着、车辆外观和关键道具的连续性。',
-          en: 'Built reference assets for young and older Hank, his wife, the number 77 car and its left-hand-drive interior. Assigned references per shot and used sequence-level iteration to maintain wardrobe, vehicle and prop continuity.',
-        },
-      },
-      {
-        title: { zh: '生成与后期分工，控制精确叙事信息', en: 'Precise Storytelling through Post-Production' },
-        detail: {
-          zh: '生成阶段预留测速显示屏，后期叠加点阵 LED 数字并制作中英字幕；将引擎、机械声、音乐切换与结尾留白放回统一时间线处理，让数字与声音都服务于剧情节奏。',
-          en: 'Reserved blank speed displays during generation, then added dot-matrix LED numbers and bilingual subtitles in post. Edited engine sounds, mechanical details, music transitions and the final pause on one timeline to support the story.',
-        },
-      },
-    ],
-    video: {
-      src: './media/videos/199-4.mp4',
-      poster: './media/posters/199-4.webp',
-      aspect: '16:9',
-      duration: '01:17',
-      caption: { zh: '《199.4》完整成片', en: '199.4 — Complete Film' },
-    },
-    showcase: [
-      {
-        eyebrow: { zh: '前期视觉开发', en: 'Visual Development' },
-        title: { zh: '先锁定人和车，再进入多镜头叙事', en: 'Define the Characters and Car before Generating Shots' },
-        description: {
-          zh: '从人物身份、服装和车辆三视图建立可重复引用的视觉基准，配合独立车舱设定，支撑跨年龄闪回与多机位剪辑。以下为项目实际使用的前期参考资产。',
-          en: 'Reusable character and vehicle references, together with a dedicated interior design, support the age transition and multi-angle editing. These are reference assets from the production.',
-        },
-        layout: 'grid',
-        images: [
-          { src: './media/images/199-4-hank.webp', caption: { zh: '老年汉克 · 人物与服装基准', en: 'Older Hank · Character & Wardrobe Reference' } },
-          { src: './media/images/199-4-car.webp', caption: { zh: '77 号肌肉车 · 外观多视图基准', en: 'Number 77 Muscle Car · Multi-View Reference' } },
-        ],
-      },
-    ],
-    gallery: [
-      { src: './media/images/199-4-memory.webp', caption: { zh: '成片剧照 · 暖金色回忆', en: 'Film Still · A Warm Memory' } },
-      { src: './media/images/199-4-finish.webp', caption: { zh: '成片剧照 · 盐滩上的告别', en: 'Film Still · Farewell on the Salt Flats' } },
-    ],
-  },
+  FILM_1994,
   {
     id: 'veins',
     title: { zh: '《脉络》视觉匹配实验短片', en: 'Veins — A Visual Match-Cut Study' },

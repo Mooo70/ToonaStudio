@@ -92,6 +92,7 @@ function VideoReelCard({
   const episodeCount = project.videoEpisodes?.length ?? 0
   const isCollection = episodeCount > 1
   const isLandscape = project.video?.aspect === '16:9'
+  const frameAspect = project.coverAspect === '4:3' ? 'aspect-[4/3]' : isLandscape ? 'aspect-video' : 'aspect-[9/16]'
 
   return (
     <button
@@ -104,7 +105,7 @@ function VideoReelCard({
     >
       {/* Preserve the film's native frame during both poster and video preview. */}
       <div
-        className={`relative ${isLandscape ? 'aspect-video' : 'aspect-[9/16]'} w-full overflow-hidden rounded-xl border transition-colors duration-200 ${
+        className={`relative ${frameAspect} w-full overflow-hidden rounded-xl border transition-colors duration-200 ${
           isCollection
             ? isDark
               ? 'border-[#7db096]/45 bg-[#0b0c0e] shadow-[0_0_0_1px_rgba(125,176,150,0.14)] group-hover:border-[#9bc7b0]'
@@ -120,7 +121,7 @@ function VideoReelCard({
           loading="lazy"
           draggable={false}
           onContextMenu={(e) => e.preventDefault()}
-          className={`media-protected h-full w-full object-cover transition-transform duration-500 ${
+          className={`media-protected h-full w-full ${project.coverFit === 'contain' ? 'object-contain' : 'object-cover'} transition-transform duration-500 ${
             hovering && ready ? 'scale-[1.01]' : 'group-hover:scale-[1.03]'
           }`}
         />
@@ -136,7 +137,7 @@ function VideoReelCard({
             preload="metadata"
             onPlaying={() => setReady(true)}
             onContextMenu={(e) => e.preventDefault()}
-            className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${
+            className={`pointer-events-none absolute inset-0 h-full w-full ${isLandscape ? 'object-contain' : 'object-cover'} transition-opacity duration-300 ${
               hovering ? 'opacity-100' : 'opacity-0'
             }`}
           />
@@ -545,6 +546,26 @@ export function PortfolioApp({
           </p>
         </div>
 
+        {selected.productionProcess && (
+          <section className={`border-b py-6 ${borderLine}`} aria-label={lang === 'zh' ? '完整制作流程' : 'Production Workflow'}>
+            <h3 className={`mb-4 text-base font-semibold ${accentText}`}>
+              {lang === 'zh' ? '从创意到成片：我如何完成这部短片' : 'From Concept to Final Cut: How I Made the Film'}
+            </h3>
+            <ol className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {selected.productionProcess.map((step, index) => (
+                <li key={step.title.en} className={`rounded-xl border p-4 ${isDark ? 'border-white/[0.08] bg-[#171a1f]/60' : 'border-zinc-900/[0.08] bg-[#f7f6f2]'}`}>
+                  <div className="flex items-start gap-3">
+                    <span className={`font-mono text-sm ${accentText}`}>{String(index + 1).padStart(2, '0')}</span>
+                    <h4 className={`text-base font-semibold ${isDark ? 'text-[#f4f4f5]' : 'text-zinc-900'}`}>{step.title[lang]}</h4>
+                  </div>
+                  <p className={`mt-3 text-sm leading-[1.8] ${isDark ? 'text-[#b4b4bc]' : 'text-zinc-600'}`}>{renderInlineCode(step.detail[lang], isDark)}</p>
+                  <p className={`mt-3 text-sm ${accentText}`}>{step.tools.join(' · ')}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+
         {/* Core Achievements (Clean Multi-Column Architectural Grid) */}
         <div className={`border-b py-6 ${borderLine}`}>
           <h3 className={`mb-4 font-mono text-xs font-semibold tracking-wider uppercase ${accentText}`}>
@@ -644,7 +665,7 @@ export function PortfolioApp({
                 const visualNode = (
                   <div className={`rounded-xl border p-3 sm:p-4 ${stageCardClass}`}>
                     {block.layout === 'grid' && (
-                      <div className="grid grid-cols-1 items-start gap-4 sm:grid-cols-2">
+                      <div className={`grid grid-cols-1 items-start gap-4 ${block.imageColumns === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
                         {block.images.map((img) => (
                           <div key={img.src} className="space-y-2">
                             {renderClickableImage(img)}
@@ -733,6 +754,15 @@ export function PortfolioApp({
                     )}
                   </div>
                 )
+
+                if (block.layout === 'grid') {
+                  return (
+                    <section key={bIdx} className={bIdx === 0 ? 'pb-7' : 'py-7 last:pb-0'}>
+                      {textNode}
+                      <div className="mt-5">{visualNode}</div>
+                    </section>
+                  )
+                }
 
                 if (isWide) {
                   return (
@@ -872,6 +902,20 @@ export function PortfolioApp({
               ))}
             </div>
           </div>
+        )}
+
+        {selected.credits && (
+          <section className={`border-b py-6 ${borderLine}`} aria-label={lang === 'zh' ? '制作署名' : 'Production Credits'}>
+            <h3 className={`mb-4 text-base font-semibold ${accentText}`}>{lang === 'zh' ? '制作署名与灵感来源' : 'Production Credits & Inspiration'}</h3>
+            <dl className={`divide-y ${divideLine}`}>
+              {selected.credits.map((credit) => (
+                <div key={credit.label.en} className="grid grid-cols-1 gap-1 py-3 sm:grid-cols-[150px_1fr] sm:gap-5">
+                  <dt className={`text-sm ${isDark ? 'text-[#8a8a93]' : 'text-zinc-500'}`}>{credit.label[lang]}</dt>
+                  <dd className={`text-sm leading-relaxed ${isDark ? 'text-[#d4d4d8]' : 'text-zinc-700'}`}>{credit.value[lang]}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
         )}
 
         {/* Clean PDF Strip */}

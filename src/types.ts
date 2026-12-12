@@ -31,6 +31,7 @@ export interface ProjectShowcaseBlock {
   description: BiText
   bullets?: BiText[]
   layout?: 'split' | 'wide' | 'dual-portrait' | 'portrait-split' | 'grid'
+  imageColumns?: 2 | 3
   images: ProjectGalleryItem[]
 }
 
@@ -54,12 +55,22 @@ export interface PortfolioProject {
   cover: string
   detailCover?: string
   coverFit?: 'cover' | 'contain'
+  coverAspect?: '16:9' | '4:3' | '9:16'
   detailCoverFit?: 'cover' | 'contain'
   badge?: BiText
   tags: string[]
   metrics: ProjectMetric[]
   background: BiText
   achievements: ProjectAchievement[]
+  productionProcess?: {
+    title: BiText
+    detail: BiText
+    tools: string[]
+  }[]
+  credits?: {
+    label: BiText
+    value: BiText
+  }[]
   showcase?: ProjectShowcaseBlock[]
   video?: {
     src: string

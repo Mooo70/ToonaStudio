@@ -13,7 +13,7 @@
      - **`ark-cli / Ark Studio`**：零第三方依赖的火山方舟本地出片控制台 + 无限画布（支持 Seedance / Seedream、余额体检、白模/绿幕预设与离线自检）。
      - **`Toona` Android App**：Kotlin + Jetpack Compose + Chaquopy 内嵌 Python 的跨平台视频与图集下载器。
    - **AIGC 视频（8 个项目，共 27 条轻量化成片）**：16:9 横屏短片与 9:16 竖屏合集分别展示，支持**鼠标悬停静音自动预览**、合集徽章与详情页切换连看：
-     - 《199.4》77 秒美式公路叙事短片（横屏）：六段 AI 视频、角色与车辆资产锚定、数字仪表与双语字幕后期
+     - 《199.4》77 秒美式公路叙事短片（横屏）：完整制作案例，6 阶段涵盖 12 个制作环节，配 27 张探索图、参考资产、样片与成片实帧；含数字视效对照、AI 协作署名与完整 4:3 发布封面
      - 《脉络》12 秒视觉匹配实验短片（横屏）：主干与分支构图跨材质迁移、密集快切与声音设计
      - 《奶蛙的祝福》0 粉自然流量 400W+ 爆款
      - `Meowlogy` 三奶猫原创短视频矩阵（**合集 · 9 条视频**）
@@ -41,6 +41,7 @@
 └── src/
     ├── data/osData.ts                # 唯一数据真相源（个人名片、作品/多集视频、经历、AI 问答）
     ├── data/shortFilms.ts            # 横屏 AIGC 短片资料，由 osData 汇总
+    ├── data/film1994.ts              # 《199.4》完整制作过程与图文案例
     ├── components/
     │   ├── apps/                     # 桌面应用窗口（Portfolio / About / Experience / Canvas / AI / PDF）
     │   └── os/                       # OS 外壳与动效（OSWindow / Dock / TopBar / LightRays / Lightbox）
