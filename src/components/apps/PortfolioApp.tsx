@@ -590,7 +590,9 @@ export function PortfolioApp({
         {selected.productionProcess && (
           <section className={`border-b py-6 ${borderLine}`} aria-label={lang === 'zh' ? '完整制作流程' : 'Production Workflow'}>
             <h3 className={`mb-4 text-base font-semibold ${accentText}`}>
-              {lang === 'zh' ? '从创意到成片：我如何完成这部短片' : 'From Concept to Final Cut: How I Made the Film'}
+              {(selected.videoEpisodes?.length ?? 0) > 1
+                ? lang === 'zh' ? '这个系列如何持续开发与更新' : 'How the Series Evolves'
+                : lang === 'zh' ? '从创意到成片：我如何完成这部短片' : 'From Concept to Final Cut: How I Made the Film'}
             </h3>
             <ol className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {selected.productionProcess.map((step, index) => (
