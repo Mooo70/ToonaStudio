@@ -1,0 +1,12 @@
+/media/videos/199-4-web-v2.mp4
+  Cache-Control: public, max-age=31536000, immutable
+/media/videos/veins-web-v2.mp4
+  Cache-Control: public, max-age=31536000, immutable
+/media/videos/199-4-preview-v1.mp4
+  Cache-Control: public, max-age=31536000, immutable
+/media/videos/veins-preview-v1.mp4
+  Cache-Control: public, max-age=31536000, immutable
+/media/streams/199-4-v1/*
+  Cache-Control: public, max-age=31536000, immutable
+/media/streams/veins-v1/*
+  Cache-Control: public, max-age=31536000, immutable

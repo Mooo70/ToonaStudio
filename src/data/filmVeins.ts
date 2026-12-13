@@ -87,8 +87,8 @@ export const FILM_VEINS: PortfolioProject = {
     {
       title: { zh: '切点验收与 4K 成片交付', en: 'Check the Cuts & Export the 4K Master' },
       detail: {
-        zh: '保存各版时间表、排序总览和验收结果。v05 通过完整解码、35 个切点与末帧检查。最终文件约 11.98 秒，3840 × 2160、60fps、HEVC；网页使用 1280 × 720、H.264 轻量版播放。',
-        en: 'Archived timing sheets, sequence overviews and validation records. The v05 preview passed full decoding, thirty-five cut checks and an ending-frame check. The final master is about 11.98 seconds at 3840 × 2160, 60 fps in HEVC; the website plays a lighter 1280 × 720 H.264 copy.',
+        zh: '保存各版时间表、排序总览和验收结果。v05 通过完整解码、35 个切点与末帧检查。最终文件约 11.98 秒，3840 × 2160、60fps、HEVC；网页提供 480p/720p 自适应分段播放与独立轻量预览。',
+        en: 'Archived timing sheets, sequence overviews and validation records. The v05 preview passed full decoding, thirty-five cut checks and an ending-frame check. The final master is about 11.98 seconds at 3840 × 2160, 60 fps in HEVC; the website provides adaptive 480p/720p streaming and a separate lightweight preview.',
       },
       tools: ['FFmpeg', 'ffprobe'],
     },
@@ -125,7 +125,9 @@ export const FILM_VEINS: PortfolioProject = {
     },
   ],
   video: {
-    src: './media/videos/veins.mp4',
+    src: './media/videos/veins-web-v2.mp4',
+    previewSrc: './media/videos/veins-preview-v1.mp4',
+    hlsSrc: './media/streams/veins-v1/master.m3u8',
     poster: './media/posters/veins.webp',
     aspect: '16:9', duration: '00:12',
     caption: { zh: '《脉络》完整成片 · 网页轻量预览', en: 'Veins — Complete Film · Web Preview' },
@@ -227,7 +229,7 @@ export const FILM_VEINS: PortfolioProject = {
     { label: { zh: '图像生成', en: 'Image Generation' }, value: { zh: 'Google AI Flow · Nano Banana 3；后续部分图片使用 GPT Image', en: 'Google AI Flow · Nano Banana 3; additional images with GPT Image' } },
     { label: { zh: '配乐与制作辅助', en: 'Music & Production Assistance' }, value: { zh: 'Lyria《Veins》；Codex、Python、Pillow、FFmpeg', en: 'Veins, made with Lyria; Codex, Python, Pillow & FFmpeg' } },
     { label: { zh: '雷声音效', en: 'Thunder Sound' }, value: { zh: 'Thunder.ogg — Bidgee / Wikimedia Commons · CC BY 3.0；已裁切、调音量、淡入淡出及混音', en: 'Thunder.ogg — Bidgee / Wikimedia Commons · CC BY 3.0; cropped, gain-adjusted, faded and mixed' } },
-    { label: { zh: '交付与网页预览', en: 'Master & Web Preview' }, value: { zh: '成片：3840 × 2160 / 60fps / HEVC，约 11.98s；网页：1280 × 720 / 30fps / H.264', en: 'Master: 3840 × 2160 / 60 fps / HEVC, approx. 11.98s; web: 1280 × 720 / 30 fps / H.264' } },
+    { label: { zh: '交付与网页预览', en: 'Master & Web Preview' }, value: { zh: '成片：3840 × 2160 / 60fps / HEVC，约 11.98s；网页：480p/720p 自适应 H.264，悬停为 360p 静音预览', en: 'Master: 3840 × 2160 / 60 fps / HEVC, approx. 11.98s; web: adaptive 480p/720p H.264, with a silent 360p hover preview' } },
   ],
   links: [
     { label: { zh: '雷声素材来源 · Bidgee', en: 'Thunder Source · Bidgee' }, url: 'https://commons.wikimedia.org/wiki/File:Thunder.ogg' },

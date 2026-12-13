@@ -105,7 +105,8 @@ export const FILM_1994: PortfolioProject = {
     },
   ],
   video: {
-    src: './media/videos/199-4.mp4', poster: './media/posters/199-4-cover.webp',
+    src: './media/videos/199-4-web-v2.mp4', previewSrc: './media/videos/199-4-preview-v1.mp4', poster: './media/posters/199-4-cover.webp',
+    hlsSrc: './media/streams/199-4-v1/master.m3u8',
     aspect: '16:9', duration: '01:17', caption: { zh: '《199.4》完整成片', en: '199.4 — Complete Film' },
   },
   showcase: [

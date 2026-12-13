@@ -75,6 +75,8 @@ export interface PortfolioProject {
   showcase?: ProjectShowcaseBlock[]
   video?: {
     src: string
+    previewSrc?: string
+    hlsSrc?: string
     poster: string
     aspect: '16:9' | '9:16'
     duration: string

@@ -12,6 +12,7 @@ import {
   ZoomIn,
 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
+import { FilmPlayer } from './FilmPlayer'
 import { PROJECT_CATEGORIES, PROJECTS } from '../../data/osData'
 import type {
   Lang,
@@ -66,9 +67,11 @@ function VideoReelCard({
   delayMs = 0,
   onSelect,
 }: VideoReelCardProps) {
+  const cardRef = useRef<HTMLButtonElement | null>(null)
   const videoRef = useRef<HTMLVideoElement | null>(null)
-  const backdropVideoRef = useRef<HTMLVideoElement | null>(null)
+  const backdropCanvasRef = useRef<HTMLCanvasElement | null>(null)
   const previewActiveRef = useRef(false)
+  const [nearViewport, setNearViewport] = useState(false)
   const [hovering, setHovering] = useState(false)
   const [ready, setReady] = useState(false)
 
@@ -77,27 +80,22 @@ function VideoReelCard({
     previewActiveRef.current = true
     setReady(false)
     setHovering(true)
-    for (const video of [videoRef.current, backdropVideoRef.current]) {
-      if (!video) continue
-      video.currentTime = 0
-      video.play().then(() => {
-        // A pending play request may resolve after the pointer has left.
-        if (!previewActiveRef.current) video.pause()
-      }).catch(() => {
-        // Keep the cover visible when autoplay is unavailable.
-      })
-    }
+    const video = videoRef.current
+    if (!video) return
+    video.currentTime = 0
+    video.play().then(() => {
+      if (!previewActiveRef.current) video.pause()
+    }).catch(() => {
+      // Keep the cover visible when autoplay is unavailable.
+    })
   }
 
   const handleLeave = () => {
     previewActiveRef.current = false
     setHovering(false)
     setReady(false)
-    for (const video of [videoRef.current, backdropVideoRef.current]) {
-      if (!video) continue
-      video.pause()
-      video.currentTime = 0
-    }
+    // Avoid an extra seek and range request while the preview fades out.
+    videoRef.current?.pause()
   }
 
   const accentText = isDark ? 'text-[#7db096]' : 'text-[#356950]'
@@ -111,8 +109,50 @@ function VideoReelCard({
       ? 'aspect-[4/3]'
       : isLandscape ? 'aspect-video' : 'aspect-[9/16]'
 
+  useEffect(() => {
+    const card = cardRef.current
+    if (!card) return
+    if (!('IntersectionObserver' in window)) {
+      setNearViewport(true)
+      return
+    }
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return
+      setNearViewport(true)
+      observer.disconnect()
+    }, { rootMargin: '160px' })
+    observer.observe(card)
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    if (!needsBackdrop || !hovering || !ready) return
+    const canvas = backdropCanvasRef.current
+    const video = videoRef.current
+    const context = canvas?.getContext('2d', { alpha: false })
+    if (!canvas || !video || !context) return
+    // Reuse the decoded foreground frame; a blurred backdrop needs only 160px / 10fps.
+    canvas.width = 160
+    canvas.height = project.coverAspect === '3:4' ? 213 : 120
+    let animationFrame = 0
+    let lastDraw = -Infinity
+    const draw = (now: number) => {
+      if (now - lastDraw >= 100 && video.readyState >= 2 && video.videoWidth > 0) {
+        const scale = Math.max(canvas.width / video.videoWidth, canvas.height / video.videoHeight)
+        const width = video.videoWidth * scale
+        const height = video.videoHeight * scale
+        context.drawImage(video, (canvas.width - width) / 2, (canvas.height - height) / 2, width, height)
+        lastDraw = now
+      }
+      animationFrame = requestAnimationFrame(draw)
+    }
+    draw(performance.now())
+    return () => cancelAnimationFrame(animationFrame)
+  }, [needsBackdrop, hovering, ready, project.coverAspect])
+
   return (
     <button
+      ref={cardRef}
       type="button"
       onClick={onSelect}
       onMouseEnter={handleEnter}
@@ -150,32 +190,22 @@ function VideoReelCard({
             }`}
           >
             {needsBackdrop && (
-              <video
-                ref={backdropVideoRef}
-                src={project.video.src}
-                poster={project.video.poster}
-                muted
-                loop
-                playsInline
-                preload="none"
+              <canvas
+                ref={backdropCanvasRef}
                 aria-hidden="true"
-                tabIndex={-1}
                 className="absolute inset-0 h-full w-full scale-110 object-cover blur-2xl brightness-75"
               />
             )}
             <video
               ref={videoRef}
-              src={project.video.src}
+              src={project.video.previewSrc ?? project.video.src}
               poster={project.video.poster}
               muted
               loop
               playsInline
-              preload="metadata"
+              preload={nearViewport ? 'metadata' : 'none'}
               onPlaying={() => {
                 if (!previewActiveRef.current) return
-                const backdrop = backdropVideoRef.current
-                const foreground = videoRef.current
-                if (backdrop && foreground) backdrop.currentTime = foreground.currentTime
                 setReady(true)
               }}
               onContextMenu={(e) => e.preventDefault()}
@@ -444,16 +474,12 @@ export function PortfolioApp({
                   isDark ? 'border-white/[0.08] bg-[#0b0c0e]' : 'border-zinc-900/[0.09] bg-[#efece6]'
                 }`}
               >
-                <video
+                <FilmPlayer
                   key={activeSrc}
                   src={activeSrc}
+                  hlsSrc={activeEp ? undefined : selected.video.hlsSrc}
                   poster={activePoster}
-                  controls
-                  playsInline
-                  preload="metadata"
-                  controlsList="nodownload"
-                  onContextMenu={(e) => e.preventDefault()}
-                  className={`rounded-xl bg-[#0b0c0e] shadow-2xl ${selected.video.aspect === '16:9' ? 'aspect-video w-full max-w-3xl' : 'aspect-[9/16] max-h-[500px] w-auto'}`}
+                  aspect={selected.video.aspect}
                 />
                 <p className="mt-3 text-center text-xs text-[#8a8a93]">
                   {activeCaption} · {selected.video.aspect} · {activeDuration}
@@ -590,7 +616,9 @@ export function PortfolioApp({
         {selected.productionProcess && (
           <section className={`border-b py-6 ${borderLine}`} aria-label={lang === 'zh' ? '完整制作流程' : 'Production Workflow'}>
             <h3 className={`mb-4 text-base font-semibold ${accentText}`}>
-              {lang === 'zh' ? '从创意到成片：我如何完成这部短片' : 'From Concept to Final Cut: How I Made the Film'}
+              {(selected.videoEpisodes?.length ?? 0) > 1
+                ? lang === 'zh' ? '这个系列如何持续开发与更新' : 'How the Series Evolves'
+                : lang === 'zh' ? '从创意到成片：我如何完成这部短片' : 'From Concept to Final Cut: How I Made the Film'}
             </h3>
             <ol className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {selected.productionProcess.map((step, index) => (
