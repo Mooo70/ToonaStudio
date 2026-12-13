@@ -23,7 +23,7 @@ export const FILM_VEINS: PortfolioProject = {
   cover: './media/posters/veins-cover.webp',
   coverAspect: '3:4',
   coverFit: 'cover',
-  previewOnHover: false,
+  previewOnHover: true,
   badge: { zh: '视觉实验 · 12s', en: 'Visual Study · 12s' },
   tags: ['Nano Banana 3', 'GPT Image', 'Lyria', 'Codex', 'Python / FFmpeg', 'Match Cut'],
   metrics: [

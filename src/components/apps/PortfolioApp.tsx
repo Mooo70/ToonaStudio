@@ -67,34 +67,44 @@ function VideoReelCard({
   onSelect,
 }: VideoReelCardProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null)
+  const backdropVideoRef = useRef<HTMLVideoElement | null>(null)
+  const previewActiveRef = useRef(false)
   const [hovering, setHovering] = useState(false)
   const [ready, setReady] = useState(false)
 
   const handleEnter = () => {
     if (project.previewOnHover === false) return
+    previewActiveRef.current = true
     setReady(false)
     setHovering(true)
-    const v = videoRef.current
-    if (!v) return
-    v.currentTime = 0
-    v.play().catch(() => {
-      // ignore autoplay rejections
-    })
+    for (const video of [videoRef.current, backdropVideoRef.current]) {
+      if (!video) continue
+      video.currentTime = 0
+      video.play().then(() => {
+        // A pending play request may resolve after the pointer has left.
+        if (!previewActiveRef.current) video.pause()
+      }).catch(() => {
+        // Keep the cover visible when autoplay is unavailable.
+      })
+    }
   }
 
   const handleLeave = () => {
+    previewActiveRef.current = false
     setHovering(false)
     setReady(false)
-    const v = videoRef.current
-    if (!v) return
-    v.pause()
-    v.currentTime = 0
+    for (const video of [videoRef.current, backdropVideoRef.current]) {
+      if (!video) continue
+      video.pause()
+      video.currentTime = 0
+    }
   }
 
   const accentText = isDark ? 'text-[#7db096]' : 'text-[#356950]'
   const episodeCount = project.videoEpisodes?.length ?? 0
   const isCollection = episodeCount > 1
   const isLandscape = project.video?.aspect === '16:9'
+  const needsBackdrop = isLandscape && project.coverAspect != null && project.coverAspect !== '16:9'
   const frameAspect = project.coverAspect === '3:4'
     ? 'aspect-[3/4]'
     : project.coverAspect === '4:3'
@@ -134,20 +144,44 @@ function VideoReelCard({
         />
 
         {project.video && project.previewOnHover !== false && (
-          <video
-            ref={videoRef}
-            src={project.video.src}
-            poster={project.cover}
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            onPlaying={() => setReady(true)}
-            onContextMenu={(e) => e.preventDefault()}
-            className={`pointer-events-none absolute inset-0 h-full w-full ${isLandscape ? 'object-contain' : 'object-cover'} transition-opacity duration-300 ${
+          <div
+            className={`pointer-events-none absolute inset-0 overflow-hidden bg-[#0b0c0e] transition-opacity duration-300 ${
               hovering && ready ? 'opacity-100' : 'opacity-0'
             }`}
-          />
+          >
+            {needsBackdrop && (
+              <video
+                ref={backdropVideoRef}
+                src={project.video.src}
+                poster={project.video.poster}
+                muted
+                loop
+                playsInline
+                preload="none"
+                aria-hidden="true"
+                tabIndex={-1}
+                className="absolute inset-0 h-full w-full scale-110 object-cover blur-2xl brightness-75"
+              />
+            )}
+            <video
+              ref={videoRef}
+              src={project.video.src}
+              poster={project.video.poster}
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              onPlaying={() => {
+                if (!previewActiveRef.current) return
+                const backdrop = backdropVideoRef.current
+                const foreground = videoRef.current
+                if (backdrop && foreground) backdrop.currentTime = foreground.currentTime
+                setReady(true)
+              }}
+              onContextMenu={(e) => e.preventDefault()}
+              className={`relative h-full w-full ${isLandscape ? 'object-contain' : 'object-cover'}`}
+            />
+          </div>
         )}
 
         {/* Prominent top-left collection badge for multi-episode series */}
