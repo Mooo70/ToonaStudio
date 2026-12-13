@@ -7,6 +7,7 @@ import type {
   SkillGroupItem,
 } from '../types'
 import { SHORT_FILM_PROJECTS } from './shortFilms'
+import { MEOWLOGY_PROJECT } from './meowlogy'
 
 /**
  * 公开数据层（2026-12-10 同步自最新定向简历与 Toona Studio 实测资产）
@@ -507,138 +508,7 @@ export const PROJECTS: PortfolioProject[] = [
       { label: { zh: '查看抖音 400W+ 原视频', en: 'Watch 4M+ Video on Douyin' }, url: 'https://www.douyin.com/video/7705039725698482319' },
     ],
   },
-  {
-    id: 'meowlogy',
-    title: {
-      zh: 'Meowlogy · 三奶猫原创短视频矩阵（9 集精选）',
-      en: 'Meowlogy — Original 3-Cat Short Series (9 Clips)',
-    },
-    subtitle: {
-      zh: '100% 原创三奶猫 IP 矩阵 · 海内外三平台自运营 · 内置 6 条工业化出片铁律',
-      en: '100% original 3-cat IP matrix · Cross-platform IG/TikTok/Douyin · 6 codified production rules',
-    },
-    category: 'aigc',
-    categoryLabel: { zh: 'AIGC 视频', en: 'AIGC Video' },
-    period: '2026.11 – 至今',
-    role: { zh: '原创 IP 发起人 · 角色资产 / 剧本 / 视频全案', en: 'IP Creator · Character Assets, Scripts & Gen' },
-    cover: './media/posters/meow-cowboy.webp',
-    badge: { zh: '9 集精选 · 原创IP', en: '9 Clips · Original IP' },
-    tags: ['100% 原创IP', '三视图双形态资产', 'Seedance 2.5', '26mm 手机实拍', '三平台矩阵'],
-    metrics: [
-      { value: '9 条精选', label: { zh: '详情页可一键切换连看', en: 'Switchable Episodes' } },
-      { value: '3 只原创猫', label: { zh: '小花 / 小白 / 小狸双形态', en: 'Dual-Form Cast' } },
-      { value: '6 条铁律', label: { zh: '沉淀为 Agent 生产规范', en: 'Codified Rules' } },
-    ],
-    background: {
-      zh: '`Meowlogy`（`meowlogy.vibe`）是我面向 Instagram Reels、TikTok 与抖音三端自运营的 100% 原创三奶猫短视频矩阵。团队固定班底为三花主控「小花」、雪白大佬「小白」和虎斑白手套「小狸」，专门在深夜书桌、海边黄昏等日常真实场景里演荒诞反差小剧场，并把踩坑经验固化进 `AGENTS.md` 成为 AI 创作流水线铁律。',
-      en: '`Meowlogy` (`meowlogy.vibe`) is my 100% original 3-cat short-video matrix running across Instagram Reels, TikTok, and Douyin. Starring three fixed original cats—Calico Xiaohua, White Boss Xiaobai, and Tabby Xiaoli—it stages deadpan absurd vignettes on everyday desks and beaches, backed by a strict `AGENTS.md` production playbook.',
-    },
-    achievements: [
-      {
-        title: { zh: '双形态原创角色资产库：跨剧集零串脸', en: 'Dual-Form Original Character Asset Library' },
-        detail: {
-          zh: '为小花、小白、小狸分别建立「两头身直立拟人」与「四足自然幼猫」两套高清三视图资产，并在多猫同框分镜中做强身份特征与站位绑定，确保 9 条不同题材成片里角色辨识度高度一致。',
-          en: 'Built dual turnaround sheets (upright 2-head-tall & natural 4-legged) for all three cats with strict multi-cat identity binding, maintaining unmistakable continuity across all 9 episodes.',
-        },
-      },
-      {
-        title: { zh: '反光面精修：26mm 手机实拍与单机位物理因果', en: 'Anti-Gloss 26mm Handheld Realism & Physical Causality' },
-        detail: {
-          zh: '摒弃塑料感棚拍光，强制采用 26mm 手机手持直拍美学，植入笔记本风扇、纸扇、纸牌、多米诺等真实生活桌面物件；锁死单机位物理因果关系与 ≤1.5s 静态上限，让观众一眼信以为真。',
-          en: 'Ditched glossy CGI lighting in favor of 26mm handheld phone realism with tangible desk props (laptop fans, playing cards, dominoes), locking single-camera physical causality and ≤1.5s static caps.',
-        },
-      },
-      {
-        title: { zh: '6 条工业化铁律沉淀与反套路喜剧收尾', en: '6 Codified Production Rules & Anti-Cliché Endings' },
-        detail: {
-          zh: '在真实出片中跑通 Seedance 2.5 延长与编辑的边界分工，建立「去油腻反套路结局」模板（如纸牌局翻车、多米诺骨牌塌房、笔记本散热口烤小鱼），单集 9–15 秒高密反转，支持持续批量连载。',
-          en: 'Codified Seedance 2.5 extend-vs-edit boundaries and anti-cliché punchline templates (poker reveals, domino mishaps, laptop-fan fish BBQ) for repeatable 9–15s serialized production.',
-        },
-      },
-    ],
-    video: {
-      src: './media/videos/meow-cowboy.mp4',
-      poster: './media/posters/meow-cowboy.webp',
-      aspect: '9:16',
-      duration: '00:12',
-      caption: { zh: 'EP.01 海边黄昏牛仔猫弹尤克里里', en: 'EP.01 Sunset Beach Cowboy Cat on Ukulele' },
-    },
-    videoEpisodes: [
-      {
-        id: 'meow-cowboy',
-        title: { zh: '海边牛仔猫', en: 'Beach Cowboy' },
-        duration: '00:12',
-        src: './media/videos/meow-cowboy.mp4',
-        poster: './media/posters/meow-cowboy.webp',
-        caption: { zh: 'EP.01 海边黄昏牛仔猫弹尤克里里', en: 'EP.01 Sunset Beach Cowboy Cat on Ukulele' },
-      },
-      {
-        id: 'meow-band',
-        title: { zh: '深夜摇滚乐队', en: 'Midnight Band' },
-        duration: '00:15',
-        src: './media/videos/meow-band.mp4',
-        poster: './media/posters/meow-band.webp',
-        caption: { zh: 'EP.02 深夜客厅摇滚猫乐队现场', en: 'EP.02 Late-Night Living Room Rock Band Cats' },
-      },
-      {
-        id: 'meow-fish',
-        title: { zh: '游戏本烧烤摊', en: 'Laptop Fish BBQ' },
-        duration: '00:09',
-        src: './media/videos/meow-fish.mp4',
-        poster: './media/posters/meow-fish.webp',
-        caption: { zh: 'EP.03 深夜游戏本散热口烤小鱼干（纯环境拟音版）', en: 'EP.03 Late-Night Laptop Fan Fish BBQ (Pure Ambient Foley)' },
-      },
-      {
-        id: 'meow-cards',
-        title: { zh: '三奶猫纸牌局', en: 'Cat Poker Night' },
-        duration: '00:11',
-        src: './media/videos/meow-cards.mp4',
-        poster: './media/posters/meow-cards.webp',
-        caption: { zh: 'EP.04 深夜书桌三奶猫纸牌对决', en: 'EP.04 Late-Night Desk 3-Cat Poker Showdown' },
-      },
-      {
-        id: 'meow-domino',
-        title: { zh: '工程队多米诺', en: 'Domino Crew' },
-        duration: '00:12',
-        src: './media/videos/meow-domino.mp4',
-        poster: './media/posters/meow-domino.webp',
-        caption: { zh: 'EP.05 三奶猫工程队·多米诺连锁翻车现场', en: 'EP.05 3-Cat Construction Crew Domino Chain Collapse' },
-      },
-      {
-        id: 'meow-banana',
-        title: { zh: '剥出小香蕉猫', en: 'Banana Kitten' },
-        duration: '00:10',
-        src: './media/videos/meow-banana.mp4',
-        poster: './media/posters/meow-banana.webp',
-        caption: { zh: 'EP.06 手剥香蕉惊现打哈欠小奶猫', en: 'EP.06 Peeling a Banana to Reveal a Yawning Kitten' },
-      },
-      {
-        id: 'meow-unplug',
-        title: { zh: '合力拔充电线', en: 'Charger Tug-of-War' },
-        duration: '00:10',
-        src: './media/videos/meow-unplug.mp4',
-        poster: './media/posters/meow-unplug.webp',
-        caption: { zh: 'EP.07 深夜床头柜三奶猫合力拔手机充电线', en: 'EP.07 Three Kittens Playing Tug-of-War with a Phone Charger' },
-      },
-      {
-        id: 'meow-ricecooker',
-        title: { zh: '电饭煲炖三猫', en: 'Rice Cooker Spa' },
-        duration: '00:10',
-        src: './media/videos/meow-ricecooker.mp4',
-        poster: './media/posters/meow-ricecooker.webp',
-        caption: { zh: 'EP.08 打开电饭煲惊现三只小奶猫泡排骨玉米汤', en: 'EP.08 Opening the Rice Cooker to Find 3 Kittens Soaking in Soup' },
-      },
-      {
-        id: 'meow-piano',
-        title: { zh: '钢琴里藏三猫', en: 'Piano Hammer Cats' },
-        duration: '00:11',
-        src: './media/videos/meow-piano.mp4',
-        poster: './media/posters/meow-piano.webp',
-        caption: { zh: 'EP.09 掀开钢琴盖抓包三只小奶猫躺在琴槌上', en: 'EP.09 Lifting the Piano Lid to Catch 3 Kittens on the Hammers' },
-      },
-    ],
-    gallery: [],
-  },
+  MEOWLOGY_PROJECT,
   {
     id: 'nemovideo-reels',
     title: {
@@ -1068,12 +938,12 @@ export const EXPERIENCES: ExperienceItem[] = [
         metric: '400W+ / 30W+ 赞',
       },
       {
-        title: { zh: 'Meowlogy 三平台起号与 59 条竞品拆解', en: 'Meowlogy 3-Platform Launch & 59 Teardowns' },
+        title: { zh: 'Meowlogy 系列内容与十猫资产开发', en: 'Meowlogy Series & Ten-Cat Asset Development' },
         desc: {
-          zh: '同步运营抖音 / TikTok / IG（meowlogy.vibe）；逐帧拆解 59 条海外对标爆款，产出原创三猫双套四视图与 15 条剧情库，沉淀 6 条创作铁律。',
-          en: 'Analyzed 59 viral overseas pet reels frame-by-frame, building 3 original cat turnarounds, 15 scripts, and 6 production iron rules.',
+          zh: '基于 59 条海外对标拆解持续开发日常、冬季节日与音乐短片，网站收录 14 条精选；创意档案扩展到 66 条，新版十猫四视图与四套统一圣诞装共 40 张素材已齐备，造型、动作和发布状态分别跟踪。',
+          en: 'Developed everyday, seasonal and music shorts informed by 59 reference teardowns, with 14 selected videos on the site. Expanded the idea archive to 66 concepts and the new cast to 10 turnaround sheets plus 40 Christmas costume sheets, tracking design, motion and publication separately.',
         },
-        metric: '59 条竞品拆解',
+        metric: '10 角色 / 40 套装图',
       },
     ],
     tags: ['自然增长', 'IP 孵化', 'Seedance 2.5', 'Remotion', 'Badcase 归因'],
