@@ -1291,7 +1291,7 @@ export function PortfolioApp({
           </p>
 
           {[
-            { projects: landscapeFilms, title: lang === 'zh' ? '横屏短片 · 16:9' : 'Short Films · 16:9', grid: 'grid-cols-1 sm:grid-cols-2' },
+            { projects: landscapeFilms, title: lang === 'zh' ? '横屏短片 · 16:9' : 'Short Films · 16:9', grid: landscapeFilms.length >= 3 ? 'grid-cols-1 sm:grid-cols-3' : 'grid-cols-1 sm:grid-cols-2' },
             { projects: verticalReels, title: lang === 'zh' ? '竖屏成片与合集 · 9:16' : 'Vertical Reels & Collections · 9:16', grid: 'grid-cols-2 sm:grid-cols-3' },
           ].filter((group) => group.projects.length > 0).map((group) => (
             <section key={group.title} className="mb-7 last:mb-0" aria-label={group.title}>
