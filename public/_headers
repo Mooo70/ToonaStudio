@@ -1,3 +1,9 @@
+/media/videos/leaf-falls-web-v3.mp4
+  Cache-Control: public, max-age=31536000, immutable
+/media/videos/leaf-falls-preview-v2.mp4
+  Cache-Control: public, max-age=31536000, immutable
+/media/streams/leaf-falls-v2/*
+  Cache-Control: public, max-age=31536000, immutable
 /media/videos/leaf-falls-web-v2.mp4
   Cache-Control: public, max-age=31536000, immutable
 /media/videos/199-4-web-v2.mp4

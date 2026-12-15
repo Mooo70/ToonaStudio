@@ -10,8 +10,8 @@ export const FILM_LEAF_FALLS: PortfolioProject = {
   id: 'leaf-falls',
   title: { zh: '《一叶未落》风格化水粉武士短片', en: 'Before the Leaf Falls — Stylized Gouache Samurai Short' },
   subtitle: {
-    zh: '法式无描边水粉画风 × 92.3 BPM 冷锋爵士 · 从秋日枯山水破阵到冬夜雪桥宿敌对决的 43 秒卡点成片',
-    en: 'Lineless gouache animation × 92.3 BPM jazz · A 43-second beat-synced short moving from an autumn courtyard to a snowy bridge duel',
+    zh: '法式无描边水粉画风 × 92.3 BPM 冷锋爵士 · 从秋日枯山水破阵到冬夜雪桥宿敌对决，约 46 秒中文水印终版',
+    en: 'Lineless gouache animation × 92.3 BPM jazz · From an autumn courtyard to a snowy bridge duel, in the 46-second Chinese-watermarked final',
   },
   category: 'aigc',
   categoryLabel: { zh: 'AIGC 风格化动画短片', en: 'AIGC Stylized Animation' },
@@ -24,16 +24,16 @@ export const FILM_LEAF_FALLS: PortfolioProject = {
   coverAspect: '3:4',
   coverFit: 'cover',
   previewOnHover: true,
-  badge: { zh: '风格化动画 · 43s', en: 'Stylized · 43s' },
+  badge: { zh: '中文水印终版 · 46s', en: 'Watermarked Final · 46s' },
   tags: ['Seedance 2.5', 'Nano Banana 3', 'Seedream 5.5', 'Python / PIL', 'FFmpeg', '92.3 BPM'],
   metrics: [
-    { value: '43s', label: { zh: '1080p 24fps 卡点成片', en: '1080p 24fps Master' } },
+    { value: '46s', label: { zh: '1080p 24fps 中文水印终版', en: '1080p 24fps Watermarked Final' } },
     { value: '4', label: { zh: '分段生成 + 毫秒对拍合片', en: 'Generated Sequences' } },
     { value: '2', label: { zh: '秋冬双幕视觉与宿敌叙事', en: 'Seasonal Acts & Duel' } },
   ],
   background: {
-    zh: '《一叶未落》是一部 43 秒的 2D 风格化几何水粉动画武士短片。最初围绕 92.3 BPM 配乐《冷锋爵士》搭建“秋日枯山水一叶未落、热茶未凉”的庭院破阵，随后在制作中延展为秋冬双幕结构：前两段在暖米白与朱红枫叶间完成五刺客破阵，经红枫擦屏转入深靛蓝冬夜雪桥，与银发白衣女剑客隔桥对峙并正面交锋，最终在 40.75 秒最强铜管峰以全屏朱红反相一闪收束，与 10.44 秒首次爆发首尾呼应。',
-    en: 'Before the Leaf Falls is a 43-second stylized 2D gouache samurai short timed to a 92.3 BPM jazz track. What began as an autumn karesansui courtyard sequence expanded into two seasonal acts: after breaking a five-assassin ambush among warm white gravel and vermilion maple leaves, a full-screen maple wipe shifts the story to a midnight-indigo snowy bridge for a duel with a silver-haired rival, resolving on the 40.75-second brass peak with a vermilion-and-black impact frame that echoes the 10.44-second opening drop.',
+    zh: '《一叶未落》是一部 2D 风格化几何水粉动画武士短片，网页展示约 46 秒的中文水印终版，含片尾署名。最初围绕 92.3 BPM 配乐《冷锋爵士》搭建“秋日枯山水一叶未落、热茶未凉”的庭院破阵，随后在制作中延展为秋冬双幕结构：前两段在暖米白与朱红枫叶间完成五刺客破阵，经红枫擦屏转入深靛蓝冬夜雪桥，与银发白衣女剑客隔桥对峙并正面交锋，最终在 40.75 秒最强铜管峰以全屏朱红反相一闪收束，与 10.44 秒首次爆发首尾呼应。',
+    en: 'Before the Leaf Falls is a stylized 2D gouache samurai short timed to a 92.3 BPM jazz track. The website presents the 46-second Chinese-watermarked final, including closing credits. What began as an autumn karesansui courtyard sequence expanded into two seasonal acts: after breaking a five-assassin ambush among warm white gravel and vermilion maple leaves, a full-screen maple wipe shifts the story to a midnight-indigo snowy bridge for a duel with a silver-haired rival, resolving on the 40.75-second brass peak with a vermilion-and-black impact frame that echoes the 10.44-second opening drop.',
   },
   productionProcess: [
     {
@@ -109,13 +109,13 @@ export const FILM_LEAF_FALLS: PortfolioProject = {
     },
   ],
   video: {
-    src: './media/videos/leaf-falls-web-v2.mp4',
-    previewSrc: './media/videos/leaf-falls-preview-v1.mp4',
-    hlsSrc: './media/streams/leaf-falls-v1/master.m3u8',
+    src: './media/videos/leaf-falls-web-v3.mp4',
+    previewSrc: './media/videos/leaf-falls-preview-v2.mp4',
+    hlsSrc: './media/streams/leaf-falls-v2/master.m3u8',
     poster: './media/posters/leaf-falls.webp',
     aspect: '16:9',
-    duration: '00:43',
-    caption: { zh: '《一叶未落》完整成片 · 网页轻量预览', en: 'Before the Leaf Falls — Complete Film · Web Preview' },
+    duration: '00:46',
+    caption: { zh: '《一叶未落》中文水印终版 · 网页自适应播放', en: 'Before the Leaf Falls — Chinese-Watermarked Final · Adaptive Web Playback' },
   },
   showcase: [
     {
