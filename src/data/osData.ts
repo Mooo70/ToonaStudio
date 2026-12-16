@@ -98,8 +98,8 @@ export const SOCIAL_PROFILES: SocialProfileLink[] = [
     label: { zh: 'TikTok 主页', en: 'TikTok' },
     accounts: [
       {
-        handle: '@toonacrush7',
-        url: 'https://www.tiktok.com/@toonacrush7',
+        handle: '@meowlogyy',
+        url: 'https://www.tiktok.com/@meowlogyy',
       },
       {
         handle: '@awakish',
