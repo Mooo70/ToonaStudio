@@ -100,13 +100,13 @@ export const FILM_RINGS: PortfolioProject = {
     },
   ],
   video: {
-    src: './media/videos/rings-web-v1.mp4',
-    previewSrc: './media/videos/rings-preview-v1.mp4',
-    hlsSrc: './media/streams/rings-v1/master.m3u8',
+    src: './media/videos/rings-web-v2.mp4',
+    previewSrc: './media/videos/rings-preview-v2.mp4',
+    hlsSrc: './media/streams/rings-v2/master.m3u8',
     poster: './media/posters/rings.webp',
     aspect: '16:9',
     duration: '00:12',
-    caption: { zh: '《环》完整成片 · 网页轻量预览', en: 'Rings — Complete Film · Web Preview' },
+    caption: { zh: '《环》完整成片 · 中文水印终版', en: 'Rings — Complete Film · Watermarked Final' },
   },
   showcase: [
     {
