@@ -6,6 +6,10 @@ const image = (name: string, zh: string, en: string): ProjectGalleryItem => ({
 })
 
 const WINTER_EPISODES: ProjectVideoEpisode[] = [
+  { id: 'meow-croissant', title: { zh: '小猫可颂', en: 'Croissant Kittens' }, duration: '00:09', src: './media/videos/meow-croissant.mp4', poster: './media/posters/meow-croissant.webp', caption: { zh: '日常篇 · 掰开酥脆可颂惊现小猫抬头', en: 'Everyday Series · Kittens Peeking Out of a Croissant' } },
+  { id: 'meow-fries', title: { zh: '小猫吃薯条', en: 'French Fries Kittens' }, duration: '00:10', src: './media/videos/meow-fries.mp4', poster: './media/posters/meow-fries.webp', caption: { zh: '日常篇 · 薯条盒里的小猫偷吃现场', en: 'Everyday Series · Kittens Snacking on French Fries' } },
+  { id: 'meow-slippers', title: { zh: '圣诞棉拖鞋搬运队', en: 'Christmas Slipper Crew' }, duration: '00:09', src: './media/videos/meow-slippers.mp4', poster: './media/posters/meow-slippers.webp', caption: { zh: '冬季篇 · 圣诞棉拖鞋小猫搬运队', en: 'Winter Series · The Christmas Slipper Delivery Crew' } },
+  { id: 'meow-tailblanket', title: { zh: '巨型猫尾挡风被', en: 'Snowy Night Tail Blanket' }, duration: '00:11', src: './media/videos/meow-tailblanket.mp4', poster: './media/posters/meow-tailblanket.webp', caption: { zh: '冬季篇 · 大雪深夜的巨型猫尾挡风被', en: 'Winter Series · Giant Cat-Tail Blanket on a Snowy Night' } },
   { id: 'meow-tree', title: { zh: '开灯圣诞树', en: 'Christmas Tree Lights' }, duration: '00:08', src: './media/videos/meow-tree.mp4', poster: './media/posters/meow-tree.webp', caption: { zh: '冬季篇 · 小猫开灯圣诞树', en: 'Winter Series · Kittens & Christmas Tree Lights' } },
   { id: 'meow-gifts', title: { zh: '圣诞送礼小队', en: 'Christmas Gift Crew' }, duration: '00:11', src: './media/videos/meow-gifts.mp4', poster: './media/posters/meow-gifts.webp', caption: { zh: '冬季篇 · 小猫圣诞送礼', en: 'Winter Series · The Christmas Gift Crew' } },
   { id: 'meow-bedtime', title: { zh: '小猫陪睡', en: 'Bedtime Companions' }, duration: '00:10', src: './media/videos/meow-bedtime.mp4', poster: './media/posters/meow-bedtime.webp', caption: { zh: '日常篇 · 小猫陪睡', en: 'Everyday Series · Bedtime Companions' } },
@@ -25,7 +29,7 @@ export const MEOWLOGY_PROJECT: PortfolioProject = {
   category: 'aigc', categoryLabel: { zh: 'AIGC 原创系列', en: 'Original AIGC Series' },
   period: '2026.11 – 至今',
   role: { zh: '原创系列主理人 · 选题、角色开发、脚本、生成与剪辑', en: 'Series Creator · Concepts, Characters, Scripts, Generation & Editing' },
-  cover: './media/posters/meow-tree.webp',
+  cover: './media/posters/meow-croissant.webp',
   badge: { zh: `${EPISODES.length} 条精选 · 持续更新`, en: `${EPISODES.length} Clips · Ongoing Series` },
   tags: ['Original IP', '10-Cat Cast', 'Character Development', 'Seedance', 'Seasonal Stories'],
   metrics: [
@@ -34,8 +38,8 @@ export const MEOWLOGY_PROJECT: PortfolioProject = {
     { value: '40', label: { zh: '四套圣诞装 × 十猫静态素材', en: 'Costume Sheets · 4 Looks × 10 Cats' } },
   ],
   background: {
-    zh: 'Meowlogy（meowlogy.vibe）是我持续开发的原创猫咪短片系列，面向 Instagram、TikTok、抖音与小红书的内容表达。早期以小花、小白、小狸三只猫的日常微缩喜剧起步，现已加入陪睡、羽绒服、堆雪人、圣诞送礼和开灯圣诞树等内容，并保留海边演唱等音乐特别篇。角色开发也从早期双形态与三周龄资产，推进到更紧凑、拟人化的十猫家族。上方合集收录实际完成的视频，下方展示新版角色、统一换装和动作复盘；新资产与既有成片分阶段推进。',
-    en: 'Meowlogy (meowlogy.vibe) is my ongoing original cat short-video series, developed for Instagram, TikTok, Douyin and Xiaohongshu. It began with miniature everyday comedy starring Xiaohua, Xiaobai and Xiaoli, and now includes bedtime, puffer-jacket, snowman and Christmas stories alongside music specials. Character development has progressed from the early dual-form and newborn references to a compact, more anthropomorphic ten-cat family. The collection above contains completed videos; the case study below documents newer character assets, shared costumes and motion reviews as separate stages of development.',
+    zh: 'Meowlogy（meowlogy.vibe）是我持续开发的原创猫咪短片系列，面向 Instagram、TikTok、抖音与小红书的内容表达。早期以小花、小白、小狸三只猫的日常微缩喜剧起步，现已扩展到可颂、吃薯条、圣诞棉拖鞋搬运队、大雪深夜猫尾挡风被、陪睡、羽绒服、堆雪人、圣诞送礼与开灯圣诞树等 18 条精选成片，并保留海边演唱等音乐特别篇。角色开发也从早期双形态与三周龄资产，推进到更紧凑、拟人化的十猫家族。上方合集收录实际完成的视频，下方展示新版角色、统一换装和动作复盘；新资产与既有成片分阶段推进。',
+    en: 'Meowlogy (meowlogy.vibe) is my ongoing original cat short-video series, developed for Instagram, TikTok, Douyin and Xiaohongshu. It began with miniature everyday comedy starring Xiaohua, Xiaobai and Xiaoli, and now spans 18 selected clips—including croissant and french-fries surprises, Christmas slipper movers, snowy-night giant tail blanket, bedtime, puffer-jacket, snowman and holiday stories alongside music specials. Character development has progressed from the early dual-form and newborn references to a compact, more anthropomorphic ten-cat family. The collection above contains completed videos; the case study below documents newer character assets, shared costumes and motion reviews as separate stages of development.',
   },
   video: {
     src: WINTER_EPISODES[0].src, poster: WINTER_EPISODES[0].poster, aspect: '9:16',
@@ -127,12 +131,13 @@ export const MEOWLOGY_PROJECT: PortfolioProject = {
     {
       eyebrow: { zh: '新近视频 · 日常与冬季场景', en: 'Recent Videos · Everyday & Winter Settings' },
       title: { zh: '系列内容从桌面喜剧延伸到生活仪式感', en: 'Expand the Series into Everyday Rituals' },
-      description: { zh: '圣诞树、送礼与陪睡等新内容，为系列增加不同的场景和情绪。上方 14 条视频合集可直接切换观看，新增五条排在前面；既有音乐篇和早期日常短片仍保留。作品展示与新版静态资产开发分别呈现。', en: 'Christmas lights, gift-giving and bedtime add new settings and moods. The fourteen-video collection above places five newer clips first while retaining the music special and earlier everyday shorts. The video showcase and newer static asset development are presented as separate strands.' },
-      layout: 'grid', imageColumns: 3,
+      description: { zh: '新增小猫可颂、吃薯条、圣诞棉拖鞋搬运队与大雪深夜巨型猫尾挡风被四条超分成片，连同圣诞树、送礼与陪睡，为系列拓展更多生活与冬夜仪式感。上方 18 条视频合集可直接切换观看，最新九条排在前面；既有音乐篇和早期日常短片仍保留。', en: 'Added four newly upscaled clips—Croissant Kittens, French Fries Kittens, Christmas Slipper Crew and Snowy Night Tail Blanket—expanding the series alongside Christmas lights, gifts and bedtime. All 18 clips above can be switched directly, with the newest nine placed first.' },
+      layout: 'grid', imageColumns: 2,
       images: [
-        { src: './media/posters/meow-tree.webp', caption: { zh: '成片实帧 · 开灯圣诞树', en: 'Video Frame · Christmas Tree Lights' } },
-        { src: './media/posters/meow-gifts.webp', caption: { zh: '成片实帧 · 圣诞送礼', en: 'Video Frame · Christmas Gift Crew' } },
-        { src: './media/posters/meow-bedtime.webp', caption: { zh: '成片实帧 · 小猫陪睡', en: 'Video Frame · Bedtime Companions' } },
+        { src: './media/posters/meow-croissant.webp', caption: { zh: '成片实帧 · 小猫可颂', en: 'Video Frame · Croissant Kittens' } },
+        { src: './media/posters/meow-fries.webp', caption: { zh: '成片实帧 · 小猫吃薯条', en: 'Video Frame · French Fries Kittens' } },
+        { src: './media/posters/meow-slippers.webp', caption: { zh: '成片实帧 · 圣诞棉拖鞋搬运队', en: 'Video Frame · Christmas Slipper Crew' } },
+        { src: './media/posters/meow-tailblanket.webp', caption: { zh: '成片实帧 · 大雪深夜的巨型猫尾挡风被', en: 'Video Frame · Snowy Night Tail Blanket' } },
       ],
     },
   ],

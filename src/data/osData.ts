@@ -939,8 +939,8 @@ export const EXPERIENCES: ExperienceItem[] = [
       {
         title: { zh: 'Meowlogy 系列内容与十猫资产开发', en: 'Meowlogy Series & Ten-Cat Asset Development' },
         desc: {
-          zh: '基于 59 条海外对标拆解持续开发日常、冬季节日与音乐短片，网站收录 14 条精选；创意档案扩展到 66 条，新版十猫四视图与四套统一圣诞装共 40 张素材已齐备，造型、动作和发布状态分别跟踪。',
-          en: 'Developed everyday, seasonal and music shorts informed by 59 reference teardowns, with 14 selected videos on the site. Expanded the idea archive to 66 concepts and the new cast to 10 turnaround sheets plus 40 Christmas costume sheets, tracking design, motion and publication separately.',
+          zh: '基于 59 条海外对标拆解持续开发日常、冬季节日与音乐短片，网站收录 18 条精选；创意档案扩展到 66 条，新版十猫四视图与四套统一圣诞装共 40 张素材已齐备，造型、动作和发布状态分别跟踪。',
+          en: 'Developed everyday, seasonal and music shorts informed by 59 reference teardowns, with 18 selected videos on the site. Expanded the idea archive to 66 concepts and the new cast to 10 turnaround sheets plus 40 Christmas costume sheets, tracking design, motion and publication separately.',
         },
         metric: '10 角色 / 40 套装图',
       },
