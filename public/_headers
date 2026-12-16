@@ -1,3 +1,9 @@
+/media/videos/rings-web-v1.mp4
+  Cache-Control: public, max-age=31536000, immutable
+/media/videos/rings-preview-v1.mp4
+  Cache-Control: public, max-age=31536000, immutable
+/media/streams/rings-v1/*
+  Cache-Control: public, max-age=31536000, immutable
 /media/videos/leaf-falls-web-v3.mp4
   Cache-Control: public, max-age=31536000, immutable
 /media/videos/leaf-falls-preview-v2.mp4
