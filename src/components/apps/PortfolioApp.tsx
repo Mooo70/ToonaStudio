@@ -2,6 +2,7 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
+  ChevronDown,
   Download,
   FileText,
   Film,
@@ -13,7 +14,8 @@ import {
 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { FilmPlayer } from './FilmPlayer'
-import { PROJECT_CATEGORIES, PROJECTS } from '../../data/osData'
+import { PROJECT_CATEGORIES, PROJECTS, SOCIAL_PROFILES } from '../../data/osData'
+import type { SocialProfileLink } from '../../data/osData'
 import type {
   Lang,
   LightboxPayload,
@@ -29,6 +31,124 @@ interface PortfolioAppProps {
   onSelectProject: (projectId: string | null) => void
   onOpenLightbox: (payload: LightboxPayload) => void
   onOpenPdfWindow: () => void
+}
+
+function SocialIcon({ id }: { id: SocialProfileLink['id'] }) {
+  if (id === 'douyin' || id === 'tiktok') {
+    return (
+      <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0 fill-current" aria-hidden="true">
+        <path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z" />
+      </svg>
+    )
+  }
+  if (id === 'instagram') {
+    return (
+      <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0 fill-none stroke-current" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+      </svg>
+    )
+  }
+  return (
+    <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0 fill-current" aria-hidden="true">
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    </svg>
+  )
+}
+
+function SocialProfilesBar({ isDark, lang }: { isDark: boolean; lang: Lang }) {
+  const [openId, setOpenId] = useState<string | null>(null)
+  const containerRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (!openId) return
+    const handlePointerDown = (event: MouseEvent) => {
+      if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
+        setOpenId(null)
+      }
+    }
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpenId(null)
+    }
+    document.addEventListener('mousedown', handlePointerDown)
+    document.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown)
+      document.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [openId])
+
+  const pillClass = isDark
+    ? 'border-white/[0.09] bg-white/[0.03] text-[#d4d4d8] hover:border-[#8eb8a2]/40 hover:bg-[#182620]/70 hover:text-[#f4f4f5]'
+    : 'border-zinc-900/[0.1] bg-zinc-900/[0.025] text-zinc-700 hover:border-[#3d7a5e]/35 hover:bg-[#e8f2ec] hover:text-zinc-950'
+
+  const menuClass = isDark
+    ? 'border-white/[0.1] bg-[#131917]/95 text-[#e4e4e7] shadow-[0_12px_32px_rgba(0,0,0,0.45)]'
+    : 'border-zinc-900/[0.1] bg-white/95 text-zinc-800 shadow-[0_12px_32px_rgba(15,23,42,0.12)]'
+
+  const itemHoverClass = isDark ? 'hover:bg-white/[0.07]' : 'hover:bg-zinc-900/[0.05]'
+
+  return (
+    <div ref={containerRef} className="flex flex-wrap items-center gap-1.5">
+      {SOCIAL_PROFILES.map((profile) => {
+        const hasMultiple = profile.accounts.length > 1
+        if (!hasMultiple) {
+          const account = profile.accounts[0]
+          return (
+            <a
+              key={profile.id}
+              href={account.url}
+              target="_blank"
+              rel="noreferrer"
+              title={account.handle}
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-all duration-150 active:scale-[0.97] ${pillClass}`}
+            >
+              <SocialIcon id={profile.id} />
+              <span>{profile.label[lang]}</span>
+              <ArrowUpRight className="h-3 w-3 opacity-60" />
+            </a>
+          )
+        }
+
+        const isOpen = openId === profile.id
+        return (
+          <div key={profile.id} className="relative">
+            <button
+              type="button"
+              onClick={() => setOpenId(isOpen ? null : profile.id)}
+              aria-expanded={isOpen}
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-all duration-150 active:scale-[0.97] ${pillClass}`}
+            >
+              <SocialIcon id={profile.id} />
+              <span>{profile.label[lang]}</span>
+              <ChevronDown className={`h-3 w-3 opacity-65 transition-transform duration-150 ${isOpen ? 'rotate-180' : ''}`} />
+            </button>
+
+            {isOpen && (
+              <div
+                className={`absolute right-0 z-30 mt-1.5 min-w-[172px] overflow-hidden rounded-xl border p-1 backdrop-blur-md ${menuClass}`}
+              >
+                {profile.accounts.map((account) => (
+                  <a
+                    key={account.url}
+                    href={account.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={() => setOpenId(null)}
+                    className={`flex items-center justify-between gap-3 rounded-lg px-2.5 py-2 text-xs font-medium transition-colors ${itemHoverClass}`}
+                  >
+                    <span className="truncate">{account.handle}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-60" />
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+        )
+      })}
+    </div>
+  )
 }
 
 function renderInlineCode(text: string, isDark: boolean) {
@@ -1084,9 +1204,7 @@ export function PortfolioApp({
           })}
         </div>
 
-        <span className="font-mono text-[11px] text-[#71717a]">
-          {filtered.length} {lang === 'zh' ? '项精选作品' : 'Selected Works'}
-        </span>
+        <SocialProfilesBar isDark={isDark} lang={lang} />
       </div>
 
       {/* Landscape AI Products Section */}
@@ -1274,16 +1392,7 @@ export function PortfolioApp({
 
       {/* AIGC films and reels share a count, with separate grids for native framing. */}
       {videoProjects.length > 0 && (
-        <div className="pt-6">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-            <span className="font-mono text-[11px] font-medium tracking-wider uppercase text-[#71717a]">
-              {lang === 'zh' ? 'AIGC 视频 · 短片与竖屏合集' : 'AIGC Video · Short Films & Reels'}
-            </span>
-            <span className="font-mono text-[11px] text-[#71717a]">
-              {lang === 'zh' ? '鼠标悬停静音预览' : 'Hover for muted preview'}
-            </span>
-          </div>
-
+        <div className="pt-5">
           <p className={`mb-5 flex flex-wrap items-baseline gap-x-2 gap-y-1 ${isDark ? 'text-[#d4d4d8]' : 'text-zinc-700'}`}>
             <span className="text-sm">{lang === 'zh' ? `${videoProjects.length} 个项目，共` : `${videoProjects.length} projects featuring`}</span>
             <strong className={`text-2xl font-bold tabular-nums ${accentText}`}>{videoProjects.reduce((total, project) => total + Math.max(1, project.videoEpisodes?.length ?? 0), 0)}</strong>

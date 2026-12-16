@@ -56,6 +56,65 @@ export const OS_PROFILE = {
   ] as BiText[],
 }
 
+export interface SocialProfileAccount {
+  handle: string
+  url: string
+  note?: BiText
+}
+
+export interface SocialProfileLink {
+  id: 'douyin' | 'instagram' | 'tiktok' | 'x'
+  label: BiText
+  accounts: SocialProfileAccount[]
+}
+
+export const SOCIAL_PROFILES: SocialProfileLink[] = [
+  {
+    id: 'douyin',
+    label: { zh: '抖音主页', en: 'Douyin' },
+    accounts: [
+      {
+        handle: '被叫醒的装睡人',
+        url: 'https://www.douyin.com/user/MS4wLjABAAAAwXnoCoBN-UXF2Gsu7vprU0TKWV4yP7ei6_OHqakcftU',
+      },
+    ],
+  },
+  {
+    id: 'instagram',
+    label: { zh: 'Instagram 主页', en: 'Instagram' },
+    accounts: [
+      {
+        handle: '@meowlogy.vibe',
+        url: 'https://www.instagram.com/meowlogy.vibe/',
+      },
+    ],
+  },
+  {
+    id: 'tiktok',
+    label: { zh: 'TikTok 主页', en: 'TikTok' },
+    accounts: [
+      {
+        handle: '@toonacrush7',
+        url: 'https://www.tiktok.com/@toonacrush7',
+      },
+      {
+        handle: '@awakish',
+        url: 'https://www.tiktok.com/@awakish',
+      },
+    ],
+  },
+  {
+    id: 'x',
+    label: { zh: 'X 主页', en: 'X' },
+    accounts: [
+      {
+        handle: '@Toonacrush',
+        url: 'https://x.com/Toonacrush',
+      },
+    ],
+  },
+]
+
 export const PROJECT_CATEGORIES: { id: ProjectCategory; label: BiText }[] = [
   { id: 'aigc', label: { zh: 'AIGC 视频', en: 'AIGC Video' } },
   { id: 'product', label: { zh: 'AI 产品', en: 'AI Products' } },
