@@ -18,8 +18,9 @@ export const FILM_1994: PortfolioProject = {
   period: '2026.12',
   role: { zh: '独立制作 · 创意、剧本、分镜、视觉、AI 生成与后期统筹', en: 'Solo Creator · Story, Directing, Visual Development, AI Generation & Post-Production' },
   cover: './media/posters/199-4-cover.webp',
-  coverAspect: '4:3',
-  coverFit: 'contain',
+  coverAspect: '3:4',
+  coverFit: 'cover',
+  previewOnHover: true,
   badge: { zh: '叙事短片 · 77s', en: 'Narrative · 77s' },
   tags: ['Seedance 2.5', 'Seedream / GPT-Image / Nano Banana', 'CapCut', 'Codex', 'Lyria'],
   metrics: [
@@ -78,7 +79,7 @@ export const FILM_1994: PortfolioProject = {
         zh: '沿用同一辆 77 号车，为盐湖冲刺、车内情感、极简俯拍、赛车档案和后视镜五个方向编写封面提示词，明确参考职责、4:3 构图与标题位置。作品集采用盐湖赛车与大号「199.4」标题的封面。',
         en: 'Reused the number 77 car to write five cover briefs: salt-flat sprint, cabin emotion, minimal overhead, racing archive and rearview mirror. Each specified reference roles, 4:3 composition and title placement. This portfolio uses the salt-flat car artwork with the large 199.4 title.',
       },
-      tools: ['Nano Banana 3', '4:3 Cover'],
+      tools: ['Nano Banana 3', '3:4 Poster'],
     },
   ],
   achievements: [
@@ -105,7 +106,7 @@ export const FILM_1994: PortfolioProject = {
     },
   ],
   video: {
-    src: './media/videos/199-4-web-v2.mp4', previewSrc: './media/videos/199-4-preview-v1.mp4', poster: './media/posters/199-4-cover.webp',
+    src: './media/videos/199-4-web-v2.mp4', previewSrc: './media/videos/199-4-preview-v1.mp4', poster: './media/posters/199-4.webp',
     hlsSrc: './media/streams/199-4-v1/master.m3u8',
     aspect: '16:9', duration: '01:17', caption: { zh: '《199.4》完整成片', en: '199.4 — Complete Film' },
   },
