@@ -87,6 +87,10 @@ export const SOCIAL_PROFILES: SocialProfileLink[] = [
         handle: '@meowlogy.vibe',
         url: 'https://www.instagram.com/meowlogy.vibe/',
       },
+      {
+        handle: '@awakish.vibe',
+        url: 'https://www.instagram.com/awakish.vibe/',
+      },
     ],
   },
   {
