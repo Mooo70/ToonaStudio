@@ -57,9 +57,8 @@ export const OS_PROFILE = {
 }
 
 export const PROJECT_CATEGORIES: { id: ProjectCategory; label: BiText }[] = [
-  { id: 'all', label: { zh: '全部', en: 'All' } },
-  { id: 'product', label: { zh: 'AI 产品', en: 'AI Products' } },
   { id: 'aigc', label: { zh: 'AIGC 视频', en: 'AIGC Video' } },
+  { id: 'product', label: { zh: 'AI 产品', en: 'AI Products' } },
 ]
 
 export const PROJECTS: PortfolioProject[] = [

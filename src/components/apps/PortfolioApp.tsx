@@ -342,7 +342,7 @@ export function PortfolioApp({
   onOpenPdfWindow,
 }: PortfolioAppProps) {
   const isDark = theme === 'dark'
-  const [category, setCategory] = useState<ProjectCategory>('all')
+  const [category, setCategory] = useState<ProjectCategory>('aigc')
   const [activeEpisodeIdx, setActiveEpisodeIdx] = useState(0)
   const selected = selectedProjectId
     ? PROJECTS.find((p) => p.id === selectedProjectId) ?? null
