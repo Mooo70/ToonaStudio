@@ -559,7 +559,7 @@ export const PROJECTS: PortfolioProject[] = [
       },
     ],
     video: {
-      src: './media/videos/naiwa-blessing.mp4',
+      src: './media/videos/naiwa-blessing-v2.mp4',
       poster: './media/posters/naiwa-blessing-v2.webp',
       aspect: '9:16',
       duration: '00:12',
