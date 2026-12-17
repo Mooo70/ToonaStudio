@@ -737,64 +737,6 @@ export const PROJECTS: PortfolioProject[] = [
     ],
   },
   {
-    id: 'raomin-naiwa',
-    title: {
-      zh: '《扰民的奶蛙》Seedance 2.5 一镜到底仿拍',
-      en: 'Late-Night Naiwa — Seedance 2.5 One-Take Remake',
-    },
-    subtitle: {
-      zh: 'A/桥接/B 合规拆段架构 · 零人脸参考 + 6.280s 毫秒级无缝对拍',
-      en: 'Compliant 3-stage split architecture · Zero-face ref + 6.280s beat-synced one-take',
-    },
-    category: 'aigc',
-    categoryLabel: { zh: 'AIGC 视频', en: 'AIGC Video' },
-    period: '2026.11',
-    role: { zh: '导演与工程管线 · 拆段生成 / 混音对拍', en: 'Director & Pipeline · Split Gen & FFmpeg Sync' },
-    cover: './media/posters/raomin-naiwa-v2.webp',
-    badge: { zh: '一镜到底 · 13s', en: 'One-Take · 13s' },
-    tags: ['Seedance 2.5', '首尾帧桥接', '零人脸参考', 'FFmpeg 对拍', '480p 样片工作流'],
-    metrics: [
-      { value: '3 段合片', label: { zh: 'A 段 + 桥接 + B 段', en: 'Split & Bridged' } },
-      { value: '6.280s', label: { zh: '毫秒级音画无缝切点', en: 'Beat-Sync Cut' } },
-      { value: '0 拦截', label: { zh: '合规拆段规避人脸风控', en: 'Zero Policy Blocks' } },
-    ],
-    background: {
-      zh: '将 13 秒夜拍爆款原片换角重拍为「豆姐 + 3 色奶蛙」版本时，直接上传含第三方真人脸的参考视频会触发平台隐私拦截，同时还面临跨物种形态漂移（奶蛙长出尾巴/猫耳）、画外音音色断裂与残余字幕等痛点。我基于本地工作台 `ark-cli` 与 Seedance 2.5 跑通了一套合规拆段与毫秒级对拍合片流，并沉淀为可复用 Skill。',
-      en: 'Remaking a 13s viral night-shot clip with custom characters runs straight into third-party face privacy blocks, cross-species drift, voice mismatch, and baked-in subtitles. Using `ark-cli` and Seedance 2.5, I engineered a compliant 3-stage split-and-bridge pipeline with millisecond FFmpeg beat-syncing.',
-    },
-    achievements: [
-      {
-        title: { zh: '合规拆段架构：A 段 + 首尾帧桥接 + B 段', en: 'Compliant 3-Stage Split & Bridge Architecture' },
-        detail: {
-          zh: '放弃直传含真人脸原片，拆为「A 段私域虚拟人像双图锚定独立生成 + 纯首尾帧窗边推进桥接段 + B 段裁剪零人脸纯院子参考视频」，规避风控并稳住一镜到底空间连贯性。',
-          en: 'Replaced direct face-video upload with an independent Segment A (dual-anchor portrait), a first/last-frame window transition bridge, and a zero-face Segment B yard reference.',
-        },
-      },
-      {
-        title: { zh: '跨物种防漂移与角色音色统一', en: 'Cross-Species Anti-Drift & Voice Consistency' },
-        detail: {
-          zh: '通过轻量参考图与边界约束消除猫耳、尾巴与结尾猫叫干扰，稳住绿/蓝/黄三色奶蛙直立形态；结合 `2.5s` 音色样本让第 10 秒抓包喊声与前段人物声线自然统一、全程零字幕。',
-          en: 'Eliminated animal-feature drift and unwanted audio artifacts across all three frogs while locking voice identity with a `2.5s` audio reference and zero burned-in captions.',
-        },
-      },
-      {
-        title: { zh: 'FFmpeg 毫秒级卡点混音与节奏压缩', en: 'Millisecond FFmpeg Beat-Sync & Pacing Compression' },
-        detail: {
-          zh: '先以 `480p` Draft 样片低成本锁定 A/B 镜头；对前段原轨做局部 `240Hz` 低通滤除残留人声，压缩甩镜与桥接时长（`5.12s + 0.36s + 0.80s + 7.07s = 13.35s`），死卡 `6.280s` 无缝接进院子舞曲。',
-          en: 'Locked shots cheaply via `480p` draft mode, applied localized `240Hz` low-pass vocal cleanup, and compressed whip-pan pacing (`13.35s` total) to hit the exact `6.280s` music drop.',
-        },
-      },
-    ],
-    video: {
-      src: './media/videos/raomin-naiwa-v2.mp4',
-      poster: './media/posters/raomin-naiwa-v2.webp',
-      aspect: '9:16',
-      duration: '00:13',
-      caption: { zh: '《扰民的奶蛙》13.35s 一镜到底对拍成片（480p 样片锁定版）', en: 'Late-Night Naiwa — 13.35s Beat-Synced One-Take Final (480p Draft Lock)' },
-    },
-    gallery: [],
-  },
-  {
     id: 'bureau-sky',
     title: {
       zh: '《Bureau of Wonders · 天空物业》复古梦核短片',
@@ -849,6 +791,64 @@ export const PROJECTS: PortfolioProject[] = [
       aspect: '9:16',
       duration: '00:30',
       caption: { zh: '《Bureau of Wonders》系列 1《天空物业·冬季运维部》完整终版', en: 'Bureau of Wonders Ep.1 — Sky Maintenance Dept. Final Cut' },
+    },
+    gallery: [],
+  },
+  {
+    id: 'raomin-naiwa',
+    title: {
+      zh: '《扰民的奶蛙》Seedance 2.5 一镜到底仿拍',
+      en: 'Late-Night Naiwa — Seedance 2.5 One-Take Remake',
+    },
+    subtitle: {
+      zh: 'A/桥接/B 合规拆段架构 · 零人脸参考 + 6.280s 毫秒级无缝对拍',
+      en: 'Compliant 3-stage split architecture · Zero-face ref + 6.280s beat-synced one-take',
+    },
+    category: 'aigc',
+    categoryLabel: { zh: 'AIGC 视频', en: 'AIGC Video' },
+    period: '2026.11',
+    role: { zh: '导演与工程管线 · 拆段生成 / 混音对拍', en: 'Director & Pipeline · Split Gen & FFmpeg Sync' },
+    cover: './media/posters/raomin-naiwa-v2.webp',
+    badge: { zh: '一镜到底 · 13s', en: 'One-Take · 13s' },
+    tags: ['Seedance 2.5', '首尾帧桥接', '零人脸参考', 'FFmpeg 对拍', '480p 样片工作流'],
+    metrics: [
+      { value: '3 段合片', label: { zh: 'A 段 + 桥接 + B 段', en: 'Split & Bridged' } },
+      { value: '6.280s', label: { zh: '毫秒级音画无缝切点', en: 'Beat-Sync Cut' } },
+      { value: '0 拦截', label: { zh: '合规拆段规避人脸风控', en: 'Zero Policy Blocks' } },
+    ],
+    background: {
+      zh: '将 13 秒夜拍爆款原片换角重拍为「豆姐 + 3 色奶蛙」版本时，直接上传含第三方真人脸的参考视频会触发平台隐私拦截，同时还面临跨物种形态漂移（奶蛙长出尾巴/猫耳）、画外音音色断裂与残余字幕等痛点。我基于本地工作台 `ark-cli` 与 Seedance 2.5 跑通了一套合规拆段与毫秒级对拍合片流，并沉淀为可复用 Skill。',
+      en: 'Remaking a 13s viral night-shot clip with custom characters runs straight into third-party face privacy blocks, cross-species drift, voice mismatch, and baked-in subtitles. Using `ark-cli` and Seedance 2.5, I engineered a compliant 3-stage split-and-bridge pipeline with millisecond FFmpeg beat-syncing.',
+    },
+    achievements: [
+      {
+        title: { zh: '合规拆段架构：A 段 + 首尾帧桥接 + B 段', en: 'Compliant 3-Stage Split & Bridge Architecture' },
+        detail: {
+          zh: '放弃直传含真人脸原片，拆为「A 段私域虚拟人像双图锚定独立生成 + 纯首尾帧窗边推进桥接段 + B 段裁剪零人脸纯院子参考视频」，规避风控并稳住一镜到底空间连贯性。',
+          en: 'Replaced direct face-video upload with an independent Segment A (dual-anchor portrait), a first/last-frame window transition bridge, and a zero-face Segment B yard reference.',
+        },
+      },
+      {
+        title: { zh: '跨物种防漂移与角色音色统一', en: 'Cross-Species Anti-Drift & Voice Consistency' },
+        detail: {
+          zh: '通过轻量参考图与边界约束消除猫耳、尾巴与结尾猫叫干扰，稳住绿/蓝/黄三色奶蛙直立形态；结合 `2.5s` 音色样本让第 10 秒抓包喊声与前段人物声线自然统一、全程零字幕。',
+          en: 'Eliminated animal-feature drift and unwanted audio artifacts across all three frogs while locking voice identity with a `2.5s` audio reference and zero burned-in captions.',
+        },
+      },
+      {
+        title: { zh: 'FFmpeg 毫秒级卡点混音与节奏压缩', en: 'Millisecond FFmpeg Beat-Sync & Pacing Compression' },
+        detail: {
+          zh: '先以 `480p` Draft 样片低成本锁定 A/B 镜头；对前段原轨做局部 `240Hz` 低通滤除残留人声，压缩甩镜与桥接时长（`5.12s + 0.36s + 0.80s + 7.07s = 13.35s`），死卡 `6.280s` 无缝接进院子舞曲。',
+          en: 'Locked shots cheaply via `480p` draft mode, applied localized `240Hz` low-pass vocal cleanup, and compressed whip-pan pacing (`13.35s` total) to hit the exact `6.280s` music drop.',
+        },
+      },
+    ],
+    video: {
+      src: './media/videos/raomin-naiwa-v2.mp4',
+      poster: './media/posters/raomin-naiwa-v2.webp',
+      aspect: '9:16',
+      duration: '00:13',
+      caption: { zh: '《扰民的奶蛙》13.35s 一镜到底对拍成片（480p 样片锁定版）', en: 'Late-Night Naiwa — 13.35s Beat-Synced One-Take Final (480p Draft Lock)' },
     },
     gallery: [],
   },
