@@ -19,8 +19,8 @@ export const OS_PROFILE = {
   name: { zh: '孟赛', en: 'Sai Meng' } as BiText,
   handle: 'Toona',
   role: {
-    zh: 'AI BUILDER · AIGC 创作者',
-    en: 'AI BUILDER · AIGC CREATOR',
+    zh: 'AIGC 创作者 · AI BUILDER',
+    en: 'AIGC CREATOR · AI BUILDER',
   } as BiText,
   bio: {
     zh: '独立开发并开源 Ark Studio 创作工作台与 Toona 安卓素材工具，完成从创意、分镜、角色资产到 AI 生成、剪辑与发布的内容全流程。代表作零投流获 400 万+ 播放、30 万+ 点赞，持续运营原创 IP，并沉淀 15+ 可复用 Skill 与制作流程。',
