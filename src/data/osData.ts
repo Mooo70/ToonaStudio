@@ -181,17 +181,17 @@ export const PROJECTS: PortfolioProject[] = [
       {
         eyebrow: { zh: '01 · 视频控制台与导演级参数', en: '01 · Video Console & Director Controls' },
         title: {
-          zh: 'Seedance 全系模型、导演预设与透明算费',
-          en: 'Full Seedance Lineup, Director Presets & Transparent Pricing',
+          zh: '5 大厂商 20 款视频模型、导演预设与透明算费',
+          en: '5 Providers, 20 Video Models, Director Presets & Transparent Pricing',
         },
         description: {
-          zh: '把高频视频创作动作全部收进同一侧边栏：输入框支持 `@` 引用项目资产、一键「优化提示词」与内置导演模板；下拉覆盖 Seedance 全系 5 款模型，并直观展示 480p 到 4K 的每秒透明单价、样片升清与批量预算上限。',
-          en: 'Everything for rapid video iteration lives in one calm sidebar: cite project assets with `@`, apply built-in director presets, switch across all 5 Seedance models, inspect 480p–4K per-second pricing, and enforce batch budget caps.',
+          zh: '把高频视频创作动作全部收进同一侧边栏：顶部厂商栏一键切换火山方舟、阿里云百炼、快手可灵、海螺 MiniMax 与 Runway；输入框支持 `@` 引用项目资产、一键「优化提示词」与内置导演模板；下拉覆盖 20 款主流视频模型，并直观展示 480p 到 4K 的每秒透明单价、样片升清与批量预算上限。',
+          en: 'Switch across Volcengine, DashScope, Kling, MiniMax and Runway from one top provider bar; cite project assets with `@`, apply director presets, choose from 20 mainstream video models, and inspect 480p–4K per-second pricing and batch budget caps.',
         },
         bullets: [
           {
-            zh: '完整覆盖 Seedance 2.5 / 2.5-flash / 2.0 / 2.0-fast / 2.0-mini 五档视频模型，共用唯一参数事实表',
-            en: 'Switches seamlessly across all 5 Seedance models backed by one canonical parameter truth table',
+            zh: '统一调度 5 大厂商共 20 款视频模型：火山 Seedance 2.5/2.0、百炼 HappyWan/Wan 3.0/2.6、可灵 Kling 4.5/4.0/3.0/Omni、海螺 MiniMax-H3 全系与 Runway Gen-4.5/Turbo，共用唯一参数事实表',
+            en: 'Unifies 20 video models across 5 providers—Seedance, HappyWan/Wan, Kling, MiniMax-H3/Hailuo and Runway Gen-4.5/Turbo—backed by one canonical parameter truth table',
           },
           {
             zh: '内置「白模参考 · 3D 预演→实拍质感」「绿幕生成」「绿幕换实景」预设，配合 0/30 参考图、首尾帧与音视频素材区',
@@ -226,10 +226,10 @@ export const PROJECTS: PortfolioProject[] = [
             },
           },
           {
-            src: './media/images/ark-video-models.webp',
+            src: './media/images/ark-video-models-v2.webp',
             caption: {
-              zh: '全系 5 款 Seedance 视频模型一键切换',
-              en: 'One-click selector across all 5 Seedance video models',
+              zh: '5 大厂商切换栏与 20 款主流视频模型一键切换（火山 / 百炼 / 可灵 / 海螺 / Runway）',
+              en: '5-provider switcher & 20-model selector (Volcengine / DashScope / Kling / MiniMax / Runway)',
             },
           },
         ],
