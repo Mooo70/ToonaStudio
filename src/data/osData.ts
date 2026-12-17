@@ -141,7 +141,7 @@ export const PROJECTS: PortfolioProject[] = [
     period: '2026.08 – 至今',
     role: { zh: '独立作者 · 产品设计与全栈开发', en: 'Solo Creator · Product & Full-Stack' },
     cover: './media/images/ark-studio-apple-white.svg',
-    detailCover: './media/images/ark-studio-ui-v2.webp',
+    detailCover: './media/images/ark-studio-ui-v3.webp',
     badge: { zh: '开源主力', en: 'Open Source' },
     tags: ['Node.js Zero-Deps', '5 大模型厂商', '20 视频 + 6 生图模型', 'Infinite Canvas', '50 项离线自检'],
     metrics: [
