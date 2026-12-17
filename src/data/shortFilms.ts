@@ -5,4 +5,4 @@ import { FILM_RINGS } from './filmRings'
 import { FILM_VEINS } from './filmVeins'
 import { FILM_CANDLE } from './filmCandle'
 
-export const SHORT_FILM_PROJECTS: PortfolioProject[] = [FILM_LEAF_FALLS, FILM_1994, FILM_RINGS, FILM_VEINS, FILM_CANDLE]
+export const SHORT_FILM_PROJECTS: PortfolioProject[] = [FILM_LEAF_FALLS, FILM_1994, FILM_CANDLE, FILM_RINGS, FILM_VEINS]

@@ -1400,22 +1400,48 @@ export function PortfolioApp({
           </p>
 
           {[
-            { projects: landscapeFilms, title: lang === 'zh' ? '横屏短片 · 16:9' : 'Short Films · 16:9', grid: landscapeFilms.length === 4 ? 'grid-cols-2 lg:grid-cols-4' : landscapeFilms.length >= 3 ? 'grid-cols-1 sm:grid-cols-3' : 'grid-cols-1 sm:grid-cols-2' },
-            { projects: verticalReels, title: lang === 'zh' ? '竖屏成片与合集 · 9:16' : 'Vertical Reels & Collections · 9:16', grid: 'grid-cols-2 sm:grid-cols-3' },
+            {
+              projects: landscapeFilms,
+              title: lang === 'zh' ? '横屏短片 · 16:9' : 'Short Films · 16:9',
+              centeredFive: landscapeFilms.length === 5,
+              grid: landscapeFilms.length === 5
+                ? 'grid-cols-1 sm:grid-cols-6'
+                : landscapeFilms.length === 4
+                  ? 'grid-cols-2 lg:grid-cols-4'
+                  : landscapeFilms.length >= 3
+                    ? 'grid-cols-1 sm:grid-cols-3'
+                    : 'grid-cols-1 sm:grid-cols-2',
+            },
+            {
+              projects: verticalReels,
+              title: lang === 'zh' ? '竖屏成片与合集 · 9:16' : 'Vertical Reels & Collections · 9:16',
+              centeredFive: false,
+              grid: 'grid-cols-2 sm:grid-cols-3',
+            },
           ].filter((group) => group.projects.length > 0).map((group) => (
             <section key={group.title} className="mb-7 last:mb-0" aria-label={group.title}>
               <h3 className={`mb-3 text-sm font-medium ${isDark ? 'text-[#d4d4d8]' : 'text-zinc-700'}`}>{group.title}</h3>
               <div className={`grid gap-5 ${group.grid}`}>
-                {group.projects.map((project, idx) => (
-                  <VideoReelCard
-                    key={project.id}
-                    project={project}
-                    isDark={isDark}
-                    lang={lang}
-                    delayMs={idx * 55}
-                    onSelect={() => onSelectProject(project.id)}
-                  />
-                ))}
+                {group.projects.map((project, idx) => {
+                  const spanClass = group.centeredFive
+                    ? idx === 3
+                      ? 'sm:col-span-2 sm:col-start-2'
+                      : idx === 4
+                        ? 'sm:col-span-2 sm:col-start-4'
+                        : 'sm:col-span-2'
+                    : ''
+                  return (
+                    <div key={project.id} className={spanClass}>
+                      <VideoReelCard
+                        project={project}
+                        isDark={isDark}
+                        lang={lang}
+                        delayMs={idx * 55}
+                        onSelect={() => onSelectProject(project.id)}
+                      />
+                    </div>
+                  )
+                })}
               </div>
             </section>
           ))}
