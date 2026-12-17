@@ -6,6 +6,9 @@ const image = (name: string, zh: string, en: string): ProjectGalleryItem => ({
 })
 
 const WINTER_EPISODES: ProjectVideoEpisode[] = [
+  { id: 'meow-ginkgo', title: { zh: '银杏叶隐身猫', en: 'Ginkgo Leaf Camouflage' }, duration: '00:07', src: './media/videos/meow-ginkgo.mp4', poster: './media/posters/meow-ginkgo.webp', caption: { zh: '秋日篇 · 银杏叶里隐身的小猫队列', en: 'Autumn Series · Kittens Hiding Under Ginkgo Leaves' } },
+  { id: 'meow-birthday', title: { zh: '吹生日蜡烛', en: 'Birthday Candle Kittens' }, duration: '00:07', src: './media/videos/meow-birthday.mp4', poster: './media/posters/meow-birthday.webp', caption: { zh: '日常篇 · 五只小猫齐吹生日蜡烛', en: 'Everyday Series · Five Kittens Blowing Out Birthday Candles' } },
+  { id: 'meow-coconut', title: { zh: '小猫大青椰', en: 'Coconut Spa Kittens' }, duration: '00:09', src: './media/videos/meow-coconut.mp4', poster: './media/posters/meow-coconut.webp', caption: { zh: '日常篇 · 戴草帽泡在大青椰里的三只小猫', en: 'Everyday Series · Three Kittens Chilling Inside a Fresh Coconut' } },
   { id: 'meow-croissant', title: { zh: '小猫可颂', en: 'Croissant Kittens' }, duration: '00:09', src: './media/videos/meow-croissant.mp4', poster: './media/posters/meow-croissant.webp', caption: { zh: '日常篇 · 掰开酥脆可颂惊现小猫抬头', en: 'Everyday Series · Kittens Peeking Out of a Croissant' } },
   { id: 'meow-fries', title: { zh: '小猫吃薯条', en: 'French Fries Kittens' }, duration: '00:10', src: './media/videos/meow-fries.mp4', poster: './media/posters/meow-fries.webp', caption: { zh: '日常篇 · 薯条盒里的小猫偷吃现场', en: 'Everyday Series · Kittens Snacking on French Fries' } },
   { id: 'meow-slippers', title: { zh: '圣诞棉拖鞋搬运队', en: 'Christmas Slipper Crew' }, duration: '00:09', src: './media/videos/meow-slippers.mp4', poster: './media/posters/meow-slippers.webp', caption: { zh: '冬季篇 · 圣诞棉拖鞋小猫搬运队', en: 'Winter Series · The Christmas Slipper Delivery Crew' } },
@@ -38,8 +41,8 @@ export const MEOWLOGY_PROJECT: PortfolioProject = {
     { value: '40', label: { zh: '四套圣诞装 × 十猫静态素材', en: 'Costume Sheets · 4 Looks × 10 Cats' } },
   ],
   background: {
-    zh: 'Meowlogy（meowlogy.vibe）是我持续开发的原创猫咪短片系列，面向 Instagram、TikTok、抖音与小红书的内容表达。早期以小花、小白、小狸三只猫的日常微缩喜剧起步，现已扩展到可颂、吃薯条、圣诞棉拖鞋搬运队、大雪深夜猫尾挡风被、陪睡、羽绒服、堆雪人、圣诞送礼与开灯圣诞树等 18 条精选成片，并保留海边演唱等音乐特别篇。角色开发也从早期双形态与三周龄资产，推进到更紧凑、拟人化的十猫家族。上方合集收录实际完成的视频，下方展示新版角色、统一换装和动作复盘；新资产与既有成片分阶段推进。',
-    en: 'Meowlogy (meowlogy.vibe) is my ongoing original cat short-video series, developed for Instagram, TikTok, Douyin and Xiaohongshu. It began with miniature everyday comedy starring Xiaohua, Xiaobai and Xiaoli, and now spans 18 selected clips—including croissant and french-fries surprises, Christmas slipper movers, snowy-night giant tail blanket, bedtime, puffer-jacket, snowman and holiday stories alongside music specials. Character development has progressed from the early dual-form and newborn references to a compact, more anthropomorphic ten-cat family. The collection above contains completed videos; the case study below documents newer character assets, shared costumes and motion reviews as separate stages of development.',
+    zh: 'Meowlogy（meowlogy.vibe）是我持续开发的原创猫咪短片系列，面向 Instagram、TikTok、抖音与小红书的内容表达。早期以小花、小白、小狸三只猫的日常微缩喜剧起步，现已扩展到银杏叶隐身、吹生日蜡烛、小猫大青椰、可颂、吃薯条、圣诞棉拖鞋搬运队、大雪深夜猫尾挡风被、陪睡、羽绒服、堆雪人、圣诞送礼与开灯圣诞树等 21 条精选成片，并保留海边演唱等音乐特别篇。角色开发也从早期双形态与三周龄资产，推进到更紧凑、拟人化的十猫家族。上方合集收录实际完成的视频，下方展示新版角色、统一换装和动作复盘；新资产与既有成片分阶段推进。',
+    en: 'Meowlogy (meowlogy.vibe) is my ongoing original cat short-video series, developed for Instagram, TikTok, Douyin and Xiaohongshu. It began with miniature everyday comedy starring Xiaohua, Xiaobai and Xiaoli, and now spans 21 selected clips—including ginkgo-leaf camouflage, birthday candles, fresh coconut spa, croissant and french-fries surprises, Christmas slipper movers, snowy-night giant tail blanket, bedtime, puffer-jacket, snowman and holiday stories alongside music specials. Character development has progressed from the early dual-form and newborn references to a compact, more anthropomorphic ten-cat family. The collection above contains completed videos; the case study below documents newer character assets, shared costumes and motion reviews as separate stages of development.',
   },
   video: {
     src: WINTER_EPISODES[0].src, poster: WINTER_EPISODES[0].poster, aspect: '9:16',
@@ -131,13 +134,12 @@ export const MEOWLOGY_PROJECT: PortfolioProject = {
     {
       eyebrow: { zh: '新近视频 · 日常与冬季场景', en: 'Recent Videos · Everyday & Winter Settings' },
       title: { zh: '系列内容从桌面喜剧延伸到生活仪式感', en: 'Expand the Series into Everyday Rituals' },
-      description: { zh: '新增小猫可颂、吃薯条、圣诞棉拖鞋搬运队与大雪深夜巨型猫尾挡风被四条超分成片，连同圣诞树、送礼与陪睡，为系列拓展更多生活与冬夜仪式感。上方 18 条视频合集可直接切换观看，最新九条排在前面；既有音乐篇和早期日常短片仍保留。', en: 'Added four newly upscaled clips—Croissant Kittens, French Fries Kittens, Christmas Slipper Crew and Snowy Night Tail Blanket—expanding the series alongside Christmas lights, gifts and bedtime. All 18 clips above can be switched directly, with the newest nine placed first.' },
-      layout: 'grid', imageColumns: 2,
+      description: { zh: '最新追加银杏叶隐身、吹生日蜡烛与大青椰三条精剪超分成片，连同可颂、薯条、圣诞棉拖鞋搬运队与大雪深夜猫尾挡风被，合集已扩展至 21 条视频可直接切换观看。', en: 'Added three new clips—Ginkgo Leaf Camouflage, Birthday Candle Kittens and Coconut Spa Kittens—expanding the playable collection above to 21 videos alongside croissant, fries and winter holiday stories.' },
+      layout: 'grid', imageColumns: 3,
       images: [
-        { src: './media/posters/meow-croissant.webp', caption: { zh: '成片实帧 · 小猫可颂', en: 'Video Frame · Croissant Kittens' } },
-        { src: './media/posters/meow-fries.webp', caption: { zh: '成片实帧 · 小猫吃薯条', en: 'Video Frame · French Fries Kittens' } },
-        { src: './media/posters/meow-slippers.webp', caption: { zh: '成片实帧 · 圣诞棉拖鞋搬运队', en: 'Video Frame · Christmas Slipper Crew' } },
-        { src: './media/posters/meow-tailblanket.webp', caption: { zh: '成片实帧 · 大雪深夜的巨型猫尾挡风被', en: 'Video Frame · Snowy Night Tail Blanket' } },
+        { src: './media/posters/meow-ginkgo.webp', caption: { zh: '成片实帧 · 银杏叶隐身猫', en: 'Video Frame · Ginkgo Leaf Camouflage' } },
+        { src: './media/posters/meow-birthday.webp', caption: { zh: '成片实帧 · 吹生日蜡烛', en: 'Video Frame · Birthday Candle Kittens' } },
+        { src: './media/posters/meow-coconut.webp', caption: { zh: '成片实帧 · 小猫大青椰', en: 'Video Frame · Coconut Spa Kittens' } },
       ],
     },
   ],

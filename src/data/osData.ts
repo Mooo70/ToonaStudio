@@ -129,12 +129,12 @@ export const PROJECTS: PortfolioProject[] = [
   {
     id: 'ark-cli',
     title: {
-      zh: 'Ark Studio本地创作工作台',
-      en: 'Ark Studio — Local Creation Workbench',
+      zh: 'Ark Studio 多厂商本地创作工作台',
+      en: 'Ark Studio — Multi-Provider Local Creation Workbench',
     },
     subtitle: {
-      zh: '零第三方依赖 Node.js CLI + macOS 风格单文件网页控制台 + 无限画布',
-      en: 'Zero-dependency Node.js CLI + single-file macOS web console + infinite node canvas',
+      zh: '零第三方依赖 Node.js CLI + 5 大视频/生图厂商统一控制台 + 无限画布 + 永久成片库',
+      en: 'Zero-dependency Node.js CLI + 5-provider unified web console + infinite canvas + permanent local media library',
     },
     category: 'product',
     categoryLabel: { zh: 'AI 产品', en: 'AI Product' },
@@ -143,36 +143,36 @@ export const PROJECTS: PortfolioProject[] = [
     cover: './media/images/ark-studio-apple-white.svg',
     detailCover: './media/images/ark-studio-ui.webp',
     badge: { zh: '开源主力', en: 'Open Source' },
-    tags: ['Node.js Zero-Deps', 'Seedance 2.5', 'Seedream 5.5', 'Infinite Canvas', '48 自检'],
+    tags: ['Node.js Zero-Deps', '5 大模型厂商', '20 视频 + 6 生图模型', 'Infinite Canvas', '50 项离线自检'],
     metrics: [
-      { value: '0 依赖', label: { zh: '无 npm / 无构建打包', en: 'Zero npm Packages' } },
-      { value: '11+5', label: { zh: '接入视频/生图/对话模型', en: 'Models Integrated' } },
-      { value: '48 项', label: { zh: '不耗额度离线自动检查', en: 'Offline Self-Tests' } },
+      { value: '5 厂商', label: { zh: '火山 / 百炼 / 可灵 / 海螺 / Runway', en: '5 AI Video & Image Providers' } },
+      { value: '20 + 6', label: { zh: '视频与生图模型统一调度', en: 'Video & Image Models Unified' } },
+      { value: '50 项', label: { zh: '零成本离线自检全通过', en: 'Offline Self-Tests Passing' } },
     ],
     background: {
-      zh: '第三方 AI 视频平台普遍按月订阅且额度绑死，官方网页控制台又缺乏多模型横评、首尾帧无限画布串联与透明算费。为了把出片主动权握在自己手里，我用 Vibe Coding 从 0 搭建了零依赖的本地前端与命令行工作台，每天用于自己的短视频与图像生产。',
-      en: 'Third-party AIGC platforms lock users into subscriptions while official consoles lack side-by-side model testing, node canvas chaining, and real-time cost transparency. I built a zero-dependency local CLI + Studio UI from scratch to power my daily production.',
+      zh: '第三方 AI 视频平台普遍按月订阅且额度绑死，单厂商官方控制台又无法跨平台比模型、串联无限画布或防止云端成片 24 小时过期。我用 Vibe Coding 从 0 搭建了零依赖的本地工作台，现已从火山方舟扩展为覆盖火山方舟、阿里云百炼（HappyWan / Wan）、快手可灵（Kling）、海螺（MiniMax H3）与 Runway 五大厂商的统一创作中枢，本地永久成片库已稳定留存 109+ 条成片，直接驱动《烛火未灭》与 Meowlogy 等日常生产。',
+      en: 'Third-party AIGC platforms lock users into subscriptions while single-vendor consoles lack cross-provider comparisons, node canvas chaining, and 24h anti-expiry archiving. Built from scratch with zero dependencies, Ark Studio has expanded into a 5-provider local creation hub—unifying Volcengine (Seedance/Seedream), Alibaba DashScope (HappyWan/Wan), Kling, MiniMax H3 and Runway—with 109+ archived local clips powering daily films like Before the Candle Dies and Meowlogy.',
     },
     achievements: [
       {
-        title: { zh: '双端共用校验链路 + 无限画布', en: 'Unified Validation & Infinite Canvas' },
+        title: { zh: '五大厂商 26+ 模型统一适配与原生鉴权', en: '5-Provider Adapter Layer & Native Auth' },
         detail: {
-          zh: '网页服务端直接复用 CLI 的参数校验与模型事实表，接入 Seedance 2.5（支持 4K 与 480p 样片两段式升清）、Seedream 5.5 等 11 个视觉模型，并通过 `canvas.html` 节点画布打通「生图 → 视频 → 尾帧续拍」。',
-          en: 'Shared one validation truth source across CLI & Web UI, supporting 11 visual models (Seedance 2.5 4K/draft-upscale & Seedream 5.5) plus a node canvas chaining Image → Video → Last-Frame Continuation.',
+          zh: '通过独立 `providers.js` 注册表与 `adapters.js` 适配器层，零依赖接入火山方舟（Seedance 2.5/2.0 & Seedream 5.5）、阿里云百炼（HappyWan 1.0/Prime 45s、Wan 3.0/2.6）、快手可灵（Kling 4.5/4.0/3.0/Omni + 原生 HS256 JWT 签名）、海螺（MiniMax-H3 全系）与 Runway（Gen-4.5/Turbo），前后端共用唯一参数事实表。',
+          en: 'Built a zero-dependency provider registry (`providers.js`) and adapter layer (`adapters.js`) unifying Volcengine, DashScope HappyWan/Wan, Kling (native HS256 JWT auth), MiniMax H3 and Runway across 20 video and 6 image models from one canonical schema.',
         },
       },
       {
-        title: { zh: '手写火山签名 v4 与 24h 防过期落盘', en: 'Hand-Rolled SigV4 & Auto-Persist' },
+        title: { zh: '永久成片库、24h 防过期落盘与一键启动', en: 'Permanent Media Library, Auto-Persist & One-Click Launch' },
         detail: {
-          zh: '纯原生 `node:crypto` 实现火山签名 v4 直查真实余额与模型开通状态；重构浅/暗双主题工作台 UI，支持按像素实时算费、云端成片 24h 过期前自动同步落盘与路径自愈（本地库已稳定留存 35+ 条成片）。',
-          en: 'Implemented Volcengine SigV4 via native `node:crypto` for live balance checks, real-time pixel-tier cost estimation, light/dark studio UI, and automatic local archiving before 24h cloud expiry.',
+          zh: '纯原生 `node:crypto` 实现火山签名 v4 余额体检；升级永久成片库支持全目录扫描、子目录挪动路径自愈、按 `taskId` 幂等去重与 24h 链接过期前自动落盘（已稳定留存 109+ 条成片）；配套 `launch-workbench.vbs` 桌面无黑框一键启动器。',
+          en: 'Added Volcengine SigV4 balance checks, a self-healing permanent local library (directory scan, path recovery, `taskId` deduplication, 24h pre-expiry download across 109+ clips), and a silent Windows desktop launcher (`launch-workbench.vbs`).',
         },
       },
       {
-        title: { zh: '48 项离线自检防 AI 改崩与防误扣费', en: '48 Offline Self-Tests & Billing Guard' },
+        title: { zh: '50 项离线自检防 AI 改崩与防误扣费', en: '50 Offline Self-Tests & Billing Guard' },
         detail: {
-          zh: '配套项目规范（AGENTS）与 48 项不联网自动检查（`--selftest`）及空跑预览（`--dry-run`），严禁自动重试 POST 建任务请求，把「改代码 → 1 秒跑自检 → 真机抽查」固化为稳健协作流。',
-          en: 'Built 48 offline assertions (`--selftest`), `--dry-run` preview, and strict no-POST-retry billing protection so every AI code edit is verified in 1 second before spending a cent.',
+          zh: '配套项目规范（AGENTS）与 50 项不联网自动检查（`--selftest`）及空跑预览（`--dry-run`），覆盖多厂商离线组包、参数边界（HappyWan 45s / Kling JWT / MiniMax / Runway）与永久成片库去重，严禁自动重试 POST 建任务请求防误扣费。',
+          en: 'Expanded offline self-tests (`--selftest`) to 50 assertions covering multi-provider payload assembly, parameter bounds, JWT signing and library deduplication, paired with strict no-POST-retry billing protection.',
         },
       },
     ],
@@ -1002,8 +1002,8 @@ export const EXPERIENCES: ExperienceItem[] = [
       {
         title: { zh: 'Meowlogy 系列内容与十猫资产开发', en: 'Meowlogy Series & Ten-Cat Asset Development' },
         desc: {
-          zh: '基于 59 条海外对标拆解持续开发日常、冬季节日与音乐短片，网站收录 18 条精选；创意档案扩展到 66 条，新版十猫四视图与四套统一圣诞装共 40 张素材已齐备，造型、动作和发布状态分别跟踪。',
-          en: 'Developed everyday, seasonal and music shorts informed by 59 reference teardowns, with 18 selected videos on the site. Expanded the idea archive to 66 concepts and the new cast to 10 turnaround sheets plus 40 Christmas costume sheets, tracking design, motion and publication separately.',
+          zh: '基于 59 条海外对标拆解持续开发日常、冬季节日与音乐短片，网站收录 21 条精选；创意档案扩展到 66 条，新版十猫四视图与四套统一圣诞装共 40 张素材已齐备，造型、动作和发布状态分别跟踪。',
+          en: 'Developed everyday, seasonal and music shorts informed by 59 reference teardowns, with 21 selected videos on the site. Expanded the idea archive to 66 concepts and the new cast to 10 turnaround sheets plus 40 Christmas costume sheets, tracking design, motion and publication separately.',
         },
         metric: '10 角色 / 40 套装图',
       },
@@ -1120,8 +1120,8 @@ export const AI_PRESETS: AiPresetQA[] = [
     chip: { zh: '核心代表作', en: 'Top Works' },
     keywords: ['作品', '代表', '项目', '什么', 'work', 'project', 'best', 'portfolio'],
     answer: {
-      zh: '孟赛最能直接验证一手能力的 3 条主线：\n\n1. **开源 AI 产品**：零依赖火山方舟工作台 `ark-cli / Ark Studio`（48 项离线自检 + 无限画布）与小米 15 真机日用的 5 平台下载器 `Toona Android App`。\n2. **内容创作与增长**：《奶蛙的祝福》零投流跑出 **400 万+ 播放、30 万+ 点赞**；曾任北京即剪网络科技有限公司 AI 内容创作岗（2026.08 - 2026.12），并自营三平台原创 IP「Meowlogy」。\n3. **工作流与 Skill 资产**：自建 15+ 跨 Agent 共享 Skill（含 FFmpeg 一键拼 CTA 发布流、双图角色锚定规范、Watch to Action 防幻觉视频笔记系统）。',
-      en: 'Three verifiable pillars of Sai Meng’s work:\n\n1. **Open-Source AI Products**: Zero-dependency `ark-cli / Ark Studio` (48 offline tests + infinite canvas) and `Toona` 5-platform on-device Android downloader.\n2. **Organic Content Growth**: 4M+ views & 300K+ likes with zero ad spend ("Naiwa Blessing"), plus global IG ops for NemoVideo (`@meowgic.vibe`) and 3-platform matrix `Meowlogy`.\n3. **Agent Skill Automation**: 15+ shared Skills covering FFmpeg CTA packaging, dual-anchor character locking, and Watch to Action local video-to-Obsidian notes.',
+      zh: '孟赛最能直接验证一手能力的 3 条主线：\n\n1. **开源 AI 产品**：零依赖多厂商本地创作工作台 `ark-cli / Ark Studio`（统一接入火山/百炼/可灵/海螺/Runway 5 大厂商、50 项离线自检 + 无限画布 + 109+ 本地永久成片库）与小米 15 真机日用的 5 平台下载器 `Toona Android App`。\n2. **内容创作与增长**：《奶蛙的祝福》零投流跑出 **400 万+ 播放、30 万+ 点赞**；曾任北京即剪网络科技有限公司 AI 内容创作岗（2026.08 - 2026.12），独立导演《一叶未落》《烛火未灭》《199.4》《环》《脉络》等短片，并自营三平台原创 IP「Meowlogy」。\n3. **工作流与 Skill 资产**：自建 15+ 跨 Agent 共享 Skill（含 FFmpeg 一键拼 CTA 发布流、双图角色锚定规范、Watch to Action 防幻觉视频笔记系统）。',
+      en: 'Three verifiable pillars of Sai Meng’s work:\n\n1. **Open-Source AI Products**: Zero-dependency 5-provider `ark-cli / Ark Studio` (Volcengine/DashScope/Kling/MiniMax/Runway, 50 offline tests + infinite canvas + 109+ archived clips) and `Toona` 5-platform on-device Android downloader.\n2. **Organic Content Growth**: 4M+ views & 300K+ likes with zero ad spend ("Naiwa Blessing"), plus global IG ops for NemoVideo (`@meowgic.vibe`), original short films and 3-platform matrix `Meowlogy`.\n3. **Agent Skill Automation**: 15+ shared Skills covering FFmpeg CTA packaging, dual-anchor character locking, and Watch to Action local video-to-Obsidian notes.',
     },
     actionWindow: 'portfolio',
     actionLabel: { zh: '打开作品集窗口', en: 'Open Portfolio' },
@@ -1131,8 +1131,8 @@ export const AI_PRESETS: AiPresetQA[] = [
     chip: { zh: 'Vibe Coding 工作流', en: 'Vibe Coding Flow' },
     keywords: ['codex', 'agent', 'coding', 'vibe', '工作流', '怎么写', 'skill', '防崩', 'workflow'],
     answer: {
-      zh: '日常主力引擎是 **Codex + Antigravity + WorkBuddy**，核心纪律是「先立规矩再动手，人盯结果、AI 干杂活」：\n\n• **项目规范先行**：每个项目先建 `AGENTS` 规范与唯一参数事实表，防止模型凭记忆瞎猜 API 字段。\n• **不烧钱离线校验**：像 `ark-cli` 写了 **48 项不联网自动检查（--selftest）** 和 `--dry-run`，每次 AI 改完 1 秒跑校验，不报错、不重复扣费再真机调接口。\n• **高频动作 Skill 化**：把拼片尾 CTA、三平台文案、角色锚定图和定向改简历全做成可复用 Skill。',
-      en: 'Powered daily by **Codex, Antigravity & WorkBuddy** with a strict engineering loop:\n\n• **Spec First**: Maintain project `AGENTS` rules & canonical parameter tables so agents never hallucinate API fields.\n• **Zero-Cost Offline Checks**: 48 offline self-tests (`--selftest`) + `--dry-run` verify every edit in 1s before calling paid APIs.\n• **Codify Repeatable Work**: Package video CTA stitching, copywriting, character anchoring, and resume tailoring into reusable Skills.',
+      zh: '日常主力引擎是 **Codex + Antigravity + WorkBuddy**，核心纪律是「先立规矩再动手，人盯结果、AI 干杂活」：\n\n• **项目规范先行**：每个项目先建 `AGENTS` 规范与唯一参数事实表，防止模型凭记忆瞎猜 API 字段。\n• **不烧钱离线校验**：像 `ark-cli` 写了 **50 项不联网自动检查（--selftest）** 和 `--dry-run`，每次 AI 改完 1 秒跑校验，不报错、不重复扣费再真机调接口。\n• **高频动作 Skill 化**：把拼片尾 CTA、三平台文案、角色锚定图和定向改简历全做成可复用 Skill。',
+      en: 'Powered daily by **Codex, Antigravity & WorkBuddy** with a strict engineering loop:\n\n• **Spec First**: Maintain project `AGENTS` rules & canonical parameter tables so agents never hallucinate API fields.\n• **Zero-Cost Offline Checks**: 50 offline self-tests (`--selftest`) + `--dry-run` verify every edit in 1s before calling paid APIs.\n• **Codify Repeatable Work**: Package video CTA stitching, copywriting, character anchoring, and resume tailoring into reusable Skills.',
     },
     actionWindow: 'canvas',
     actionLabel: { zh: '浏览成果无限画布', en: 'Explore Infinite Canvas' },
