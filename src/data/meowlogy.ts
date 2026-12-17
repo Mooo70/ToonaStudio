@@ -6,7 +6,7 @@ const image = (name: string, zh: string, en: string): ProjectGalleryItem => ({
 })
 
 const WINTER_EPISODES: ProjectVideoEpisode[] = [
-  { id: 'meow-ginkgo', title: { zh: '银杏叶隐身猫', en: 'Ginkgo Leaf Camouflage' }, duration: '00:07', src: './media/videos/meow-ginkgo.mp4', poster: './media/posters/meow-ginkgo.webp', caption: { zh: '秋日篇 · 银杏叶里隐身的小猫队列', en: 'Autumn Series · Kittens Hiding Under Ginkgo Leaves' } },
+  { id: 'meow-ginkgo', title: { zh: '银杏叶隐身猫', en: 'Ginkgo Leaf Camouflage' }, duration: '00:09', src: './media/videos/meow-ginkgo.mp4', poster: './media/posters/meow-ginkgo.webp', caption: { zh: '秋日篇 · 银杏叶里隐身的小猫队列', en: 'Autumn Series · Kittens Hiding Under Ginkgo Leaves' } },
   { id: 'meow-birthday', title: { zh: '吹生日蜡烛', en: 'Birthday Candle Kittens' }, duration: '00:07', src: './media/videos/meow-birthday.mp4', poster: './media/posters/meow-birthday.webp', caption: { zh: '日常篇 · 五只小猫齐吹生日蜡烛', en: 'Everyday Series · Five Kittens Blowing Out Birthday Candles' } },
   { id: 'meow-coconut', title: { zh: '小猫大青椰', en: 'Coconut Spa Kittens' }, duration: '00:09', src: './media/videos/meow-coconut.mp4', poster: './media/posters/meow-coconut.webp', caption: { zh: '日常篇 · 戴草帽泡在大青椰里的三只小猫', en: 'Everyday Series · Three Kittens Chilling Inside a Fresh Coconut' } },
   { id: 'meow-croissant', title: { zh: '小猫可颂', en: 'Croissant Kittens' }, duration: '00:09', src: './media/videos/meow-croissant.mp4', poster: './media/posters/meow-croissant.webp', caption: { zh: '日常篇 · 掰开酥脆可颂惊现小猫抬头', en: 'Everyday Series · Kittens Peeking Out of a Croissant' } },
