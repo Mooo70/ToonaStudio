@@ -1,3 +1,15 @@
+/media/videos/glass-bubbles-web-v1.mp4
+  Cache-Control: public, max-age=31536000, immutable
+/media/videos/glass-bubbles-preview-v1.mp4
+  Cache-Control: public, max-age=31536000, immutable
+/media/streams/glass-bubbles-v1/*
+  Cache-Control: public, max-age=31536000, immutable
+/media/videos/crimson-thief-web-v2.mp4
+  Cache-Control: public, max-age=31536000, immutable
+/media/videos/crimson-thief-preview-v2.mp4
+  Cache-Control: public, max-age=31536000, immutable
+/media/streams/crimson-thief-v2/*
+  Cache-Control: public, max-age=31536000, immutable
 /media/videos/crimson-thief-web-v1.mp4
   Cache-Control: public, max-age=31536000, immutable
 /media/videos/crimson-thief-preview-v1.mp4

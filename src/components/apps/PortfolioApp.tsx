@@ -15,6 +15,7 @@ import {
 import { useEffect, useRef, useState } from 'react'
 import { FilmPlayer } from './FilmPlayer'
 import { PROJECT_CATEGORIES, PROJECTS, SOCIAL_PROFILES } from '../../data/osData'
+import { SHORT_FILM_PROJECTS } from '../../data/shortFilms'
 import type { SocialProfileLink } from '../../data/osData'
 import type {
   Lang,
@@ -1171,8 +1172,9 @@ export function PortfolioApp({
     (p) => p.category === 'aigc' || p.video?.aspect === '9:16',
   )
   const productProjects = filtered.filter((p) => !videoProjects.includes(p))
-  const landscapeFilms = videoProjects.filter((p) => p.video?.aspect === '16:9')
-  const verticalReels = videoProjects.filter((p) => p.video?.aspect !== '16:9')
+  const shortFilmIds = new Set(SHORT_FILM_PROJECTS.map((p) => p.id))
+  const featuredShortFilms = videoProjects.filter((p) => shortFilmIds.has(p.id))
+  const verticalReels = videoProjects.filter((p) => !shortFilmIds.has(p.id))
 
   const showSplitLead = productProjects.length === 1 || productProjects.length >= 3
   const leadProject = showSplitLead ? productProjects[0] : null
@@ -1401,21 +1403,27 @@ export function PortfolioApp({
 
           {[
             {
-              projects: landscapeFilms,
-              title: lang === 'zh' ? '横屏短片 · 16:9' : 'Short Films · 16:9',
-              centeredFive: landscapeFilms.length === 5,
-              grid: landscapeFilms.length === 5
-                ? 'grid-cols-1 sm:grid-cols-6'
-                : landscapeFilms.length === 4
-                  ? 'grid-cols-2 lg:grid-cols-4'
-                  : landscapeFilms.length >= 3
-                    ? 'grid-cols-1 sm:grid-cols-3'
-                    : 'grid-cols-1 sm:grid-cols-2',
+              projects: featuredShortFilms,
+              title: lang === 'zh' ? '原创短片 · 电影海报墙' : 'Original Short Films',
+              layoutMode: featuredShortFilms.length === 7
+                ? 'centered-seven'
+                : featuredShortFilms.length === 5
+                  ? 'centered-five'
+                  : 'standard',
+              grid: featuredShortFilms.length === 7
+                ? 'grid-cols-2 sm:grid-cols-8'
+                : featuredShortFilms.length === 5
+                  ? 'grid-cols-1 sm:grid-cols-6'
+                  : featuredShortFilms.length === 4
+                    ? 'grid-cols-2 lg:grid-cols-4'
+                    : featuredShortFilms.length >= 3
+                      ? 'grid-cols-1 sm:grid-cols-3'
+                      : 'grid-cols-1 sm:grid-cols-2',
             },
             {
               projects: verticalReels,
               title: lang === 'zh' ? '竖屏成片与合集 · 9:16' : 'Vertical Reels & Collections · 9:16',
-              centeredFive: false,
+              layoutMode: 'standard',
               grid: 'grid-cols-2 sm:grid-cols-3',
             },
           ].filter((group) => group.projects.length > 0).map((group) => (
@@ -1423,13 +1431,21 @@ export function PortfolioApp({
               <h3 className={`mb-3 text-sm font-medium ${isDark ? 'text-[#d4d4d8]' : 'text-zinc-700'}`}>{group.title}</h3>
               <div className={`grid gap-5 ${group.grid}`}>
                 {group.projects.map((project, idx) => {
-                  const spanClass = group.centeredFive
-                    ? idx === 3
+                  const spanClass = group.layoutMode === 'centered-seven'
+                    ? idx === 4
                       ? 'sm:col-span-2 sm:col-start-2'
-                      : idx === 4
+                      : idx === 5
                         ? 'sm:col-span-2 sm:col-start-4'
-                        : 'sm:col-span-2'
-                    : ''
+                        : idx === 6
+                          ? 'sm:col-span-2 sm:col-start-6'
+                          : 'sm:col-span-2'
+                    : group.layoutMode === 'centered-five'
+                      ? idx === 3
+                        ? 'sm:col-span-2 sm:col-start-2'
+                        : idx === 4
+                          ? 'sm:col-span-2 sm:col-start-4'
+                          : 'sm:col-span-2'
+                      : ''
                   return (
                     <div key={project.id} className={spanClass}>
                       <VideoReelCard

@@ -23,7 +23,7 @@ export const FILM_CRIMSON_THIEF: PortfolioProject = {
   coverAspect: '3:4',
   coverFit: 'cover',
   previewOnHover: true,
-  badge: { zh: '都市追逐 · 38s', en: 'Heist Chase · 38s' },
+  badge: { zh: '中印英字 · 38s', en: 'Subtitled Final · 38s' },
   tags: ['Kling 4.5 Preview', 'Nano Banana 3', 'Google Lyria', '无描边水粉', '480p→1080p', 'FFmpeg'],
   metrics: [
     { value: '38s', label: { zh: '1080p / 24fps 最终配乐成片', en: '1080p / 24fps Final Master' } },
@@ -92,13 +92,13 @@ export const FILM_CRIMSON_THIEF: PortfolioProject = {
     },
   ],
   video: {
-    src: './media/videos/crimson-thief-web-v1.mp4',
-    previewSrc: './media/videos/crimson-thief-preview-v1.mp4',
-    hlsSrc: './media/streams/crimson-thief-v1/master.m3u8',
+    src: './media/videos/crimson-thief-web-v2.mp4',
+    previewSrc: './media/videos/crimson-thief-preview-v2.mp4',
+    hlsSrc: './media/streams/crimson-thief-v2/master.m3u8',
     poster: './media/posters/crimson-thief.webp',
     aspect: '16:9',
     duration: '00:38',
-    caption: { zh: '《红裙大盗》最终配乐成片 · 1080p 24fps', en: 'The Crimson Thief — Final Master · 1080p 24fps' },
+    caption: { zh: '《红裙大盗》英文字幕中文水印版 v2 · 1080p 24fps', en: 'The Crimson Thief — English-Subtitled Final v2 · 1080p 24fps' },
   },
   showcase: [
     {
