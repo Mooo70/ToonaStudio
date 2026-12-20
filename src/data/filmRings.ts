@@ -19,7 +19,7 @@ export const FILM_RINGS: PortfolioProject = {
     zh: '独立创作 · 创意、同心圆骨架规则、AI 生图与筛选、卡点剪辑、配乐及封面包装',
     en: 'Solo Creator · Concept, Concentric Rules, AI Images, Curation, Beat-Sync Editing, Music & Cover Design',
   },
-  cover: './media/posters/rings-cover.webp',
+  cover: './media/posters/rings-cover-en.webp',
   coverAspect: '3:4',
   coverFit: 'cover',
   previewOnHover: true,
@@ -193,11 +193,11 @@ export const FILM_RINGS: PortfolioProject = {
       eyebrow: { zh: '06 / 发布包装', en: '06 / Release Artwork' },
       title: { zh: '瞳孔、藻井与日环食，三重嵌套成一张海报', en: 'Iris, Caisson & Eclipse Nested into One Poster' },
       description: {
-        zh: '作品集采用定稿中文版 3:4 竖版封面：极致微距瞳孔包裹殿堂藻井与日环食金环，下方以拉丝香槟金建筑细线体落款“环”，与 16:9 横屏正片形成呼应。',
-        en: 'This portfolio features the finalized Chinese 3:4 theatrical poster—layering a macro iris, temple caisson ceiling and solar eclipse above brushed champagne-gold typography—paired with the 16:9 widescreen film.',
+        zh: '作品集采用定稿英文版 3:4 竖版电影海报（RINGS · EVERYTHING RETURNS TO THE CIRCLE）：极致微距瞳孔包裹殿堂藻井与日环食金环，下方以拉丝香槟金建筑细线体落款片名，与 16:9 横屏正片形成呼应。',
+        en: 'This portfolio features the finalized English 3:4 theatrical poster (RINGS · EVERYTHING RETURNS TO THE CIRCLE)—layering a macro iris, temple caisson ceiling and solar eclipse above brushed champagne-gold typography—paired with the 16:9 widescreen film.',
       },
       layout: 'portrait-split',
-      images: [{ src: './media/posters/rings-cover.webp', caption: { zh: '《环》中文版封面 · 1152 × 1536', en: 'Rings · Chinese Cover · 1152 × 1536' } }],
+      images: [{ src: './media/posters/rings-cover-en.webp', caption: { zh: '《环》英文版 3:4 电影海报 · 1152 × 1536', en: 'Rings · English 3:4 Poster · 1152 × 1536' } }],
     },
   ],
   credits: [

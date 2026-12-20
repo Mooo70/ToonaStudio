@@ -20,7 +20,7 @@ export const FILM_LEAF_FALLS: PortfolioProject = {
     zh: '独立制作 · 创意、节拍分镜、视觉设定、AI 影像生成、程序化转场与后期混音',
     en: 'Solo Creator · Concept, Beat Storyboard, Visual Development, AI Footage, Procedural Transitions & Mixing',
   },
-  cover: './media/posters/leaf-falls-cover.webp',
+  cover: './media/posters/leaf-falls-cover-en.webp',
   coverAspect: '3:4',
   coverFit: 'cover',
   previewOnHover: true,
@@ -195,14 +195,14 @@ export const FILM_LEAF_FALLS: PortfolioProject = {
       eyebrow: { zh: '06 / 发布包装', en: '06 / Release Artwork' },
       title: { zh: '斜切双幕构图，把秋冬宿敌收进一张封面', en: 'One Diagonal Split Bringing Both Seasons Together' },
       description: {
-        zh: '采用项目归档的中文版竖版封面：上方暖米白纸面呈现枯枝、孤叶与黑衣武士，下方深靛蓝雪月夜呈现撑朱红伞的银发女剑客，以一道水粉白笔触斜切分隔两幕时空，与横屏正片共同构成完整呈现。',
-        en: 'Uses the archived Chinese portrait cover: warm off-white paper with a bare branch, falling maple leaf and black-clad samurai above a diagonal gouache slash, mirrored by the moonlit snowy night and silver-haired rival below.',
+        zh: '采用英文版 3:4 电影海报（UNFALLEN · BEFORE THE LEAF FALLS）：上方暖米白纸面呈现枯枝、孤叶与黑衣武士，下方深靛蓝雪月夜呈现撑朱红伞的银发女剑客，以一道水粉白笔触斜切分隔两幕时空，与横屏正片共同构成完整呈现。',
+        en: 'Uses the English 3:4 theatrical poster (UNFALLEN · BEFORE THE LEAF FALLS): warm off-white paper with a bare branch, falling maple leaf and black-clad samurai above a diagonal gouache slash, mirrored by the moonlit snowy night and silver-haired rival below.',
       },
       layout: 'portrait-split',
       images: [
         {
-          src: './media/posters/leaf-falls-cover.webp',
-          caption: { zh: '《一叶未落》中文版封面 · 1152 × 1536', en: 'Before the Leaf Falls · Chinese Cover · 1152 × 1536' },
+          src: './media/posters/leaf-falls-cover-en.webp',
+          caption: { zh: '《一叶未落》英文版 3:4 电影海报 · 1152 × 1536', en: 'Before the Leaf Falls · English 3:4 Poster · 1152 × 1536' },
         },
       ],
     },
