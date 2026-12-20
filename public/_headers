@@ -1,3 +1,9 @@
+/media/videos/crimson-thief-web-v1.mp4
+  Cache-Control: public, max-age=31536000, immutable
+/media/videos/crimson-thief-preview-v1.mp4
+  Cache-Control: public, max-age=31536000, immutable
+/media/streams/crimson-thief-v1/*
+  Cache-Control: public, max-age=31536000, immutable
 /media/videos/candle-web-v1.mp4
   Cache-Control: public, max-age=31536000, immutable
 /media/videos/candle-preview-v1.mp4

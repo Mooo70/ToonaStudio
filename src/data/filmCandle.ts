@@ -19,7 +19,7 @@ export const FILM_CANDLE: PortfolioProject = {
     zh: '独立导演与制作 · 剧本反转、法式水粉美术设定、节拍拆解、HappyWan 生成与后期卡点合片',
     en: 'Solo Director & Producer · Story Twist, Gouache Art Direction, Beat Mapping, HappyWan Generation & Compositing',
   },
-  cover: './media/posters/candle-cover.webp',
+  cover: './media/posters/candle-cover-en.webp',
   coverAspect: '3:4',
   coverFit: 'cover',
   previewOnHover: true,
@@ -148,11 +148,11 @@ export const FILM_CANDLE: PortfolioProject = {
       eyebrow: { zh: '04 / 发布包装', en: '04 / Release Artwork' },
       title: { zh: '一支白烛、破碎彩窗与深渊凝视，浓缩为 3:4 电影海报', en: 'Candle, Shattered Glass & Abyssal Gaze in One Poster' },
       description: {
-        zh: '中文版 3:4 封面将女猎手轻捻烛焰的瞬间与背后破碎钴蓝彩窗中的深渊巨眼并置，直接点明“烛火未灭，封印尚存”的核心意象。',
-        en: 'The Chinese 3:4 theatrical poster juxtaposes the hunter pinching the flame against the awakening eyes in the shattered cobalt rose window.',
+        zh: '英文版 3:4 电影海报（BEFORE THE CANDLE DIES · THE FLAME WAS THE SEAL）将手执微燃白烛的白发女猎手与风衣下方的哥特圣堂、破碎钴蓝彩窗及深渊巨眼并置，直接点明“烛火即是封印”的核心反转。',
+        en: 'The English 3:4 theatrical poster (BEFORE THE CANDLE DIES · THE FLAME WAS THE SEAL) juxtaposes the silver-haired hunter holding the lit candle against the cathedral nave and awakening eyes beneath her coat, distilling the core twist.',
       },
       layout: 'portrait-split',
-      images: [{ src: './media/posters/candle-cover.webp', caption: { zh: '《烛火未灭》中文版 3:4 封面 · 1152 × 1536', en: 'Before the Candle Dies · Chinese 3:4 Cover · 1152 × 1536' } }],
+      images: [{ src: './media/posters/candle-cover-en.webp', caption: { zh: '《烛火未灭》英文版 3:4 电影海报 · 864 × 1152', en: 'Before the Candle Dies · English 3:4 Poster · 864 × 1152' } }],
     },
   ],
   credits: [
